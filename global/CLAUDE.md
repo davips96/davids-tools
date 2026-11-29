@@ -83,15 +83,12 @@ What they need to read in the conversation (an answer, a table) goes in
 the closing message after the last tool call; mid-turn text is the
 progress line.
 
-A chart or widget is a tool call, and the desktop app folds back-to-back
-tool calls into one collapsed row, where a chart is never seen; text
-between tool calls stays open. So give each chart call a line of text right
-before it and text right after it, with no tool call on either side, and
-check its data first: a failed call and its retry fold together. The hook
-`~/Projects/davids-tools/hooks/chart-visible.py` refuses a chart call with
-no text right before it, for the tools Claude Code's hooks see. The easel
-chart tool answers inside the desktop app, where those hooks never run, so
-for it this paragraph is the only guard.
+A chart or widget (the easel chart tool, the visualize widget tool) is a
+tool call, and the desktop app folds back-to-back tool calls into one
+collapsed row, where a chart is never seen; text between tool calls stays
+open. So give each chart call a line of text right before it and text right
+after it, with no tool call on either side, and check its data first: a
+failed call and its retry fold together.
 
 ## Sessions and memory
 
