@@ -79,6 +79,12 @@ that starts a step says what you are doing now. Findings, decisions and
 anything longer go in the project's files. The recap carries what they need
 when they return. Naming the place is how output stays short.
 
+What they need to read in the conversation (an answer, a table, a chart)
+goes in the closing message after the last tool call. The desktop app
+folds text written between tool calls, and a chart tool's output, into the
+tool-call group, where they don't see it; mid-turn text is only the
+progress line.
+
 ## Sessions and memory
 
 - **The main agent** is a pinned session not tied to one project. The user
