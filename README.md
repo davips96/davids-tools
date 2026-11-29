@@ -49,6 +49,8 @@ global/MACOS.md           macOS quirks that hold on any Mac (signing prompts, de
 global/USER.example.md    the template for your profile
 global/MACHINE.example.md the template for your machine notes
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
+hooks/                    Claude Code hooks, wired in ~/.claude/settings.json: chart-visible.py
+                          makes a chart call follow text, so the desktop app shows it open
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 agent/                    this repo's own intent and plan, in the shape every project uses
 ```
@@ -135,6 +137,40 @@ ln -s ~/Projects/davids-tools/skills ~/.claude/skills
 ```bash
 mkdir -p ~/Projects/davids-tools/projects && git -C ~/Projects/davids-tools/projects init
 ```
+
+Then wire the hook into `~/.claude/settings.json`, merged into what the
+file already holds (an existing `hooks.PreToolUse` list gets this entry
+added to it):
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__easel__chart|mcp__visualize__show_widget",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/Projects/davids-tools/hooks/chart-visible.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The desktop app folds back-to-back tool calls into one collapsed row, and a
+chart folded in there is never seen. The hook reminds Claude, on each chart
+call, to keep text right before and after it, and refuses a chart call that
+comes straight after another tool call or opens the turn, telling Claude to
+write a line first. Text after the chart it can't enforce, as nothing after
+the call exists yet; the reminder covers that side. It needs `python3`. Its tests run with
+`python3 hooks/tests/test_chart_visible.py`. The easel chart tool answers
+inside the desktop app without passing through these hooks, so the global
+file's instruction is what keeps that one visible; the matcher names it for
+the day it does.
 
 Then fill in the two private files.
 

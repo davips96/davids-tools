@@ -151,6 +151,16 @@ ln -s ~/Projects/davids-tools/skills ~/.claude/skills
 mkdir -p ~/Projects/davids-tools/projects && git -C ~/Projects/davids-tools/projects init
 ```
 
+Then the hook, which runs on `python3`. Check `xcode-select -p` first: on a
+Mac without the Command Line Tools, `python3` is a stub that opens an
+install dialog on every chart call, so there skip the hook and tell the
+user why. Otherwise read `~/.claude/settings.json` (it may not exist),
+merge in the `hooks` block from `README.md`'s Install, keeping everything
+already there, and show the user the result before writing it. Check the
+merged file parses with `python3 -m json.tool ~/.claude/settings.json` and
+that `python3 ~/Projects/davids-tools/hooks/tests/test_chart_visible.py`
+ends with `failures: 0`.
+
 Check each with `ls -la ~/.claude` and `git -C ~/Projects/davids-tools
 check-ignore global/USER.md global/MACHINE.md projects/now.md`, which
 must list all three: the private side stays out of the repo.
