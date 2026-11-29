@@ -69,6 +69,9 @@ keeps them recoverable.
   questions so they can answer each in one line. The main agent asks with
   a mid-turn question card instead while the user is on their phone (see
   "Sessions and memory").
+- While they are away, a question that blocks no work waits for their
+  return: list it in the recap, since a card or a turn-ending question
+  reaches them wherever they are.
 - Ask them for small hands-on steps (starting an app, recording something,
   trying a build) the moment one would save a workaround.
 - Keep screenshots and recordings of the work in the project, and say in the
@@ -133,6 +136,14 @@ failed call and its retry fold together.
   working there, the main agent starts one. When the session declines the
   job, the main agent takes the decline to the user rather than running
   the job itself.
+- **A project's `CLAUDE.md`, review skill and settings change from inside
+  its session.** The session changes them itself when the slip is its own
+  (see "Build, check, review"). The app has a session decline such an edit
+  when another session asks for it, and the user's approval quoted in a
+  message doesn't count. So when the main agent sees one needs a change,
+  it queues the wording in that project's `projects/<name>.md` as an item
+  that blocks nothing, and the user OKs the project's batch in its session
+  at their next sitting.
 - **Work sessions** do the work inside projects. The main agent starts each
   one in the project's folder with a brief: the task, what it is for, and
   the user's words quoted verbatim wherever they bear on it, since a
@@ -178,11 +189,11 @@ failed call and its retry fold together.
   agent holds the brief ready and asks them to send one message from the
   Mac, or to open the session themselves with that brief. A session the
   user opens themselves isn't nested, so that brief tells it to message
-  the main agent at each turn end. When the main agent needs them while
-  they are on their phone, it asks with a question card in the middle of
-  its turn rather than ending the turn on the question: their answer stays
-  inside that turn, while a typed reply would open a Remote Control turn
-  that can't start sessions.
+  the main agent at each turn end. When the main agent is blocked on them
+  while they are on their phone, it asks with a question card in the
+  middle of its turn rather than ending the turn on the question: their
+  answer stays inside that turn, while a typed reply would open a Remote
+  Control turn that can't start sessions.
 - **A session told to queue windowed runs** runs headless checks as usual
   and queues each run that opens a window while it does everything else.
   When only queued runs are left, it stops and lists them in its turn-end
@@ -266,7 +277,8 @@ and check it, and points to `agent/`.
    change. When three rounds in a row still have such findings, rethink the
    approach instead of looping on, note the new approach in the plan, and
    mention it in the recap. A finding that keeps coming back is fixed at
-   its source: the review skill, a lint rule, or the project's `CLAUDE.md`.
+   its source, by the session that meets it: the review skill, a lint
+   rule, or the project's `CLAUDE.md`.
 5. **A phase ends with `/code-review high`.** As the phase's final check,
    run Claude Code's built-in review over the phase's commits:
    `/code-review high <base>..HEAD`, with `<base>` the commit before the
