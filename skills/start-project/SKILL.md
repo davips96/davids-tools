@@ -12,9 +12,9 @@ ends when you understand the product well enough to plan and build it
 without asking them anything, and they have heard it read back.
 
 It runs in a session in the project's folder (an empty one for a new
-project) that the user talks to directly. Usually the main agent started
-it; sometimes the user opened it themselves. When the folder isn't a git repo yet,
-run `git init` first.
+project) that the user talks to directly. Usually a main-agent
+conversation started it; sometimes the user opened it themselves. When the
+folder isn't a git repo yet, run `git init` first.
 
 ## Three ways in
 
@@ -116,9 +116,11 @@ same commit, remove the draft mark, and commit.
   that the path is tracked: a local exclude can hide `.claude/`.
 - **The plan:** write `agent/PLAN.md` without the user, as the global file's
   "How projects run" describes. Its first phase builds the checks.
-- **Tell the main agent** that the project is set up, with where the plan
-  starts. A session the main agent started tells it by ending its turn; a
-  session the user opened sends it a message, as the global file's "Sessions
+- **Record the project in `projects/`** with where the plan starts. A
+  session the user opened is a main agent, so it writes
+  `projects/<name>.md` and the line in `projects/now.md` itself; a session
+  another conversation started says so in its turn-end report, for the
+  conversation that reads it to record, as the global file's "Sessions
   and memory" describes.
 - **Then carry on into the plan's first task.** The session that held the
   conversation is the one that builds. It starts without asking and keeps
@@ -146,7 +148,8 @@ onboarding reconciles them.
 5. **Give every existing doc a home, section by section.** Rules for this
    project go to its `CLAUDE.md`, product decisions to the intent, design
    and specs to their files, where things stand to the plan, evidence to
-   reports, cross-project lessons to the main agent. An
+   reports, cross-project lessons to the queue in
+   `projects/davids-tools.md`. An
    existing design document stays a design document. A finished old plan
    whose item numbers the code or docs cite stays as a roadmap file rather
    than being summarized away. A process the old docs repeat (a bug-report

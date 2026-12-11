@@ -23,7 +23,8 @@ code. Two kinds of attempt showed where this breaks:
 - **The user**, who directs: they set the parameters, have the final
   call, and steer from what they see.
 - **Claude sessions** on their machine, which read the global file and
-  load the skills.
+  load the skills: Claude Code sessions, and Claude Duet when it is
+  connected to the Mac. Either one can set the toolkit up and run it.
 - **Anyone the user shares it with.** The shared side names no person and
   no project, so another person clones it, runs `setup-toolkit`, and gets
   their own private side.
@@ -42,28 +43,32 @@ code. Two kinds of attempt showed where this breaks:
 - **Skills** (`skills/`, symlinked as `~/.claude/skills`), each carrying
   knowledge for one situation: `start-project` for the conversation that
   starts, extends or onboards a project, with the base for each project's
-  review skill; `main-agent-succession` for handing the main agent's work
-  to a fresh session; `tech-debt-pass` for a review of existing code when
-  the user asks.
+  review skill; `tech-debt-pass` for a review of existing code when the
+  user asks.
 - **A setup skill** (`.claude/skills/setup-toolkit/`, run from this repo)
   that explains the toolkit, interviews the user for their profile and
   machine notes, and makes the symlinks.
 - **A `projects/` directory, its own local git repo** that this repo
-  ignores, where the main agent keeps one file per project and its working
-  file.
+  ignores: the main agent's notes, one file per project and one for what
+  is live across projects, shared by every conversation.
 
 ## How it should feel to the user
 
-They open their pinned main agent, say "spin up the X project", and get a
-conversation with a partner: both suggest, Claude pushes back on
-contradictions, and they have the final call. Then Claude runs the
-project, asks only what only they can answer, and keeps captures of the
-work for them to see when they ask. They work on every project through the
-main agent. It starts the sessions that dig into a project, build it and
-review it, and keeps its own context thin. They hear from it when work
-starts and when it is done; the sessions are a black box they can open if
-they go digging. They talk to a project's session directly to start a
-project and for design conversations that change what gets built.
+They open a new conversation, in Claude Code or Claude Duet, say "spin up
+the X project" or "where is X at?", and get a partner: both suggest,
+Claude pushes back on contradictions, and they have the final call. Then
+Claude runs the project, asks only what only they can answer, and keeps
+captures of the work for them to see when they ask. Every conversation
+they open is the main agent, and each one handles a question or a request,
+mostly about their Claude Code projects, then ends. It answers from what
+its tools show and from its notes, and writes down only what its tools
+can't show the next conversation: their words, what waits on them, and
+what was checked and how it came out. So no conversation grows long and
+expensive, and none has to remember what another one said. It starts the
+sessions that dig into a project, build it and review it. They hear from
+it when work starts and when it is done; the sessions are a black box they
+can open if they go digging. They talk to a project's session directly to
+start a project and for design conversations that change what gets built.
 
 ## Principles
 
@@ -89,12 +94,15 @@ project and for design conversations that change what gets built.
 - Organizations of agents with roles and tiers.
 - Unattended-session machinery: with a main agent starting the work, a
   session running without the user is the normal case.
+- One long-running main-agent conversation, and the handovers it needs
+  when its context wears out.
 - Prescribed file layouts for planning and reporting.
 
 ## Done looks like
 
-The user starts the main agent, starts and onboards projects in
-conversation with a project session, and builds through the main agent,
-and the global file and `start-project` are enough for that without them
-explaining the workflow. A newcomer gets there from a clone and one run of
-`setup-toolkit`.
+The user opens a conversation whenever they need something, in Claude
+Code or Claude Duet, starts and onboards projects in conversation with a
+project session, and builds through the main agent, and the global file
+and `start-project` are enough for that without them explaining the
+workflow. A newcomer gets there from a clone and one run of
+`setup-toolkit`, from either one.

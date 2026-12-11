@@ -7,9 +7,11 @@ carries into every project to make that work: one global instructions
 file, a few skills, and a shape for each project's planning files.
 
 It grew out of real projects, and the lessons those projects taught are
-written into the files. It assumes Claude Code's **desktop app on a Mac**:
-the main agent starts, messages and archives other sessions through the
-app's session tools, and the machine notes are about macOS.
+written into the files. It assumes a **Mac**, with either Claude Code's
+**desktop app** or **Claude Duet** connected to it: the main agent starts
+and messages other sessions through their session tools, and the machine
+notes are about macOS. Duet support is new and not yet tried end to end:
+the global file's "Claude Duet" says what is known.
 
 **If you are an agent reading this for a newcomer:** read this file, then
 run the setup skill in `.claude/skills/setup-toolkit/SKILL.md` with them.
@@ -17,24 +19,31 @@ Don't make the symlinks or write their profile before that conversation.
 
 ## How the work runs
 
-- **The main agent** is one pinned session, not tied to any project,
-  that you talk to about all your projects. It starts a **work session**
-  in a project's folder for each piece of work, with a brief that quotes
-  you. Each work session reports back to it at the end of every turn; it
-  checks the report, keeps its own notes, and tells you what needs you.
-  Its own context stays thin: deeper reading goes to subagents and
-  sessions.
+- **The main agent is whichever conversation you open.** There is no
+  one long thread to keep alive: you open a new conversation, ask a
+  question or ask for work, and it answers from its tools (which sessions
+  are running, a project's git history and plan) and from the notes in
+  `projects/`. What the tools can't tell the next conversation (your
+  answers and decisions, what waits on you, what was checked and how it
+  came out) it writes into `projects/`. Each conversation starts fresh,
+  so none of them grows long and expensive.
+- **It starts a work session** in a project's folder for each piece of
+  work, with a brief that quotes you. A work session leaves its report in
+  its last message and at the top of the project's plan, so any later
+  conversation can check it, record the result and tell you what needs
+  you.
 - **Work sessions** do the work inside projects: they dig into docs, plan,
   or build. A building session runs a build, check and review loop with a
   reviewer subagent, and keeps going across tasks until something needs
   you. One session writes in a project at a time.
 - **You talk to a project's session directly** to start a project (the
   `start-project` skill) and for design conversations that change what
-  gets built. Everything else goes through the main agent.
+  gets built. When you opened that conversation yourself, it is a main
+  agent too, so it keeps the notes in `projects/` up to date itself.
 
-The global file's "Sessions and memory" section has the details: where
-you are (at the Mac or on your phone over Remote Control), which turns
-can start sessions, and how the main agent keeps its notes.
+The global file's "Sessions and memory" section has the details: what
+goes in the notes, where you are (at the Mac or on your phone), which
+turns can start sessions, and how Claude Duet fits in.
 
 ## The files
 
@@ -63,8 +72,8 @@ global/USER.md      your profile: who you are, in your own words. The global fil
                     imports it, so every session reads it at start.
 global/MACHINE.md   facts about your machine: hardware, signing identities, which
                     tools are installed, how it behaves while you are away
-projects/           the main agent's own local git repo: one file per project with
-                    its view of it, and its working file now.md
+projects/           the main agent's notes, their own local git repo: one file per
+                    project, and now.md for what is live across projects
 ```
 
 Your words stay as quotes in your profile: sessions quote it rather than
@@ -95,13 +104,13 @@ shape.
 |---|---|---|
 | `setup-toolkit` | this repo | Explains the toolkit, interviews you for your profile and machine notes, and makes the symlinks. Run it from this repo's folder. |
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
-| `main-agent-succession` | this repo | Hands the main agent's work to a fresh session when its context has drifted from long use |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install
 
 The paths in the files assume the clone lives at `~/Projects/davids-tools`.
 Clone it there, open Claude Code in that folder, and run `/setup-toolkit`.
+With Claude Duet, see "Using Claude Duet" below first.
 It walks you through everything below, starting with what you already have
 in `~/.claude`.
 
@@ -141,16 +150,38 @@ Then fill in the two private files.
 Sessions read the global file when they start, so a session that was
 already open keeps the old one; open a new session to see the change.
 
-## Starting the main agent
+## Using the main agent
 
-Open a new session in the desktop app with no project folder, name it
-"Main agent", and pin it. Its first prompt:
+Open a new conversation whenever you have a question or something to get
+done: in the desktop app's Code tab, in any folder or none, or in Claude
+Duet. There is nothing to pin. The first time, ask it to set up
+`~/Projects/davids-tools/projects/` with a `now.md` in the shape the
+global file's "Sessions and memory" describes, and to commit it. After
+that, just ask: "where is the X project?", "spin up the Y project",
+"what waits on me?".
 
-```
-You are my main agent. Read ~/.claude/CLAUDE.md, "Sessions and memory" above all, then set up ~/Projects/davids-tools/projects/ with a now.md in the shape it describes, and commit it.
-```
+## Using Claude Duet
 
-Then tell it what you want to build.
+Claude Duet can stand in for the Code tab as the main agent. Duet doesn't
+read `~/.claude/` the way Claude Code does, so it needs pointing at the
+files once, from Duet's Mac app:
+
+1. Allow it to read `~/Projects/davids-tools`, and the folders of your
+   projects under `~/Projects`.
+2. Ask it to remember this, as a standing instruction:
+
+   ```
+   You are my main agent. At the start of every conversation, read ~/Projects/davids-tools/global/CLAUDE.md and the profile it imports, and work as its "Sessions and memory" describes. To write in ~/Projects/davids-tools/projects, message the Claude Code session in that folder (start one when there is none) with the exact lines to write.
+   ```
+
+3. To set up the toolkit from Duet, ask it to start a Claude Code session
+   in the clone that runs `/setup-toolkit`, and answer the interview
+   there.
+
+Duet's folder access only reads, so everything it records goes through a
+Claude Code session on the Mac. Duet support is written from Duet's help
+pages and not yet tried: when Duet can't do a step, it says so and gives
+you what it would have recorded.
 
 ## License
 
