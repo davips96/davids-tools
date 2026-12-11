@@ -1,13 +1,13 @@
 ---
 name: setup-toolkit
-description: Sets up this toolkit for a new user, or redoes their private side. Use when someone has just cloned the repo, asks what it is or how to install it, wants to set it up, or wants to rewrite their profile or machine notes. Explains the repo, the main agent and how the files relate to the user, checks what is already in ~/.claude, interviews the user for their private profile (global/USER.md) and machine notes (global/MACHINE.md), makes the symlinks and the projects/ repo, and ends with how to start the main agent.
+description: Sets up this toolkit for a new user, or redoes their private side. Use when someone has just cloned the repo, asks what it is or how to install it, wants to set it up, or wants to rewrite their profile or machine notes, whether they run it from Claude Code or through Claude Duet. Explains the repo, the main agent and how the files relate to the user, checks what is already in ~/.claude, interviews the user for their private profile (global/USER.md) and machine notes (global/MACHINE.md), makes the symlinks and the projects/ repo, and ends with how to use the main agent from Claude Code or Claude Duet.
 ---
 
 # Setting up the toolkit
 
 A conversation with the person who just cloned this repo. It ends with
 their profile and machine notes written in their words, `~/.claude`
-pointing into the repo, and them knowing how to start their main agent.
+pointing into the repo, and them knowing how to use their main agent.
 `README.md` at the repo root is the reference; this skill is the order to
 go through it in.
 
@@ -31,9 +31,12 @@ Before explaining anything, look, so the explanation fits what you find:
   only what the user wants to change.
 - **The machine.** That it is a Mac, and whether Claude Code runs in the
   desktop app (`CLAUDE_CODE_ENTRYPOINT` and `CLAUDE_CODE_DESKTOP_APP_VERSION`
-  in the environment say so). The main agent needs the desktop app's
-  session tools; without them, say what that leaves: the global file, the
-  skills and the `agent/` files still work, run by hand.
+  in the environment say so). The main agent needs session tools: the
+  desktop app's, or Claude Duet's on a Duet connected to this Mac. Ask
+  which they will use. With neither, say what that leaves: the global
+  file, the skills and the `agent/` files still work, run by hand.
+- **Who started this session.** When Claude Duet started it, the
+  interview runs here all the same; Duet's own setup is step 8.
 
 ## 2. Explain the toolkit
 
@@ -42,10 +45,12 @@ In a few short paragraphs, in conversation, from `README.md`:
 - **What it is:** a way of working where the user talks a project through
   with Claude, then Claude builds, checks and reviews it while they are
   away, and they steer from what they see.
-- **The main agent and work sessions:** one pinned session the user talks
-  to about every project; it starts a work session in a project's folder
-  for each piece of work, and each reports back to it. The user talks to
-  a project's session directly only to start a project and for design
+- **The main agent and work sessions:** every conversation the user
+  opens is the main agent, in the Code tab or in Claude Duet. It answers
+  from its tools and from the notes in `projects/`, and writes there only
+  what the tools can't tell the next conversation. It starts a work
+  session in a project's folder for each piece of work. The user talks to
+  a project's session directly to start a project and for design
   conversations.
 - **How the files relate to the user:**
   - the global file is about working with "the user", whoever that is,
@@ -54,8 +59,8 @@ In a few short paragraphs, in conversation, from `README.md`:
     reads it at start, imported by the global file; it is private;
   - their machine notes are what sessions check before asking them a
     machine fact; private;
-  - `projects/` is the main agent's own notebook about their projects,
-    its own local git repo; private;
+  - `projects/` is the main agent's notes about their projects, shared
+    by every conversation, its own local git repo; private;
   - each project's `agent/` holds that project's intent, plan and their
     reports; the intent changes only with their agreement.
 - **What needs them:** changing a project's intent, unrecoverable
@@ -165,10 +170,11 @@ When it doesn't name them, check that `~/.claude/CLAUDE.md` is the
 symlink and that `global/USER.md` is where the import line in
 `global/CLAUDE.md` says.
 
-## 8. Starting the main agent
+## 8. Using the main agent
 
-Tell them how, from `README.md`'s "Starting the main agent": a new
-session with no project folder, named "Main agent", pinned, and the first
-prompt from there in a code block they can copy. Then the setup is done:
-recap what was written where, and that every private file stays out of
-git.
+Tell them how, from `README.md`'s "Using the main agent": any new
+conversation is the main agent, and the first one sets up `projects/`.
+When they use Claude Duet, walk them through the README's "Using Claude
+Duet": the folder access to allow, and the standing instruction, in a
+code block they can copy. Then the setup is done: recap what was written
+where, and that every private file stays out of git.
