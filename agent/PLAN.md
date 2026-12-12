@@ -3,8 +3,9 @@
 ## Where things stand
 
 The toolkit is in use, and Phase 4 is written with first tries pending:
-every conversation the user opens is the main agent, in Claude Code or
-Claude Duet. Projects run on the `agent/` files, and the lessons from use
+every conversation the user opens is the main agent, in Claude Code, and
+Claude Duet is the front door from the phone that starts one when files
+are involved. Projects run on the `agent/` files, and the lessons from use
 are folded into the global file and the skills. The repo is ready to
 share: the user's profile, their machine notes and `projects/` are private
 and git-ignored, the tracked files name no person or project, and the
@@ -60,19 +61,38 @@ below, or on whatever lesson is queued for this repo.
   from `projects/`, and records only what the tools can't give back. Work
   sessions leave their report in their last message and the top of the
   plan, so any conversation can check it.
-- [x] Claude Duet stands in for the Code tab: it reads the files through
-  the folder access the user allows, and writes `projects/` through a
-  Claude Code session. README "Using Claude Duet", `setup-toolkit` and
-  the intent updated.
+- [x] Claude Duet as the front door, rewritten from what was learned
+  2026-12-12: its main chat can't read or write files in git checkouts on
+  the Mac, run git or commands, or load the global file, and keeps no
+  memory with account memory off; it sees sessions and their transcripts,
+  offers to start a session in a chosen folder (the user presses Start),
+  messages, stops and (with the user's OK) archives sessions, runs cloud
+  helpers that read GitHub, and keeps tasks, reminders and routines. So
+  it starts a main-agent Claude Code session in the toolkit's folder for
+  anything that needs files. README "Using Claude Duet", `setup-toolkit`
+  and the intent updated.
+  Note: the first design had Duet read the files through folder access
+  and keep a standing instruction; neither works.
+- [x] The user's standing OKs get their own file, `projects/standing.md`,
+  which changes only when the user says so in the conversation.
+- [x] Archiving: a Claude Code main agent archives verified sessions
+  without asking; Duet asks the user first. Running small commands is
+  marked Claude Code only.
+- [x] The main-agent-only parts of the global file's "Sessions and
+  memory" move into the `main-agent` skill, loaded on demand: the global
+  file goes from about 26.5 KB to about 17 KB for every work session.
 - [x] `main-agent-succession` retired: with no long conversation, there
   is nothing to hand over.
 - [ ] Exercised by the user (written, not yet tried):
   - a fresh Code-tab conversation answers "what waits on me?" from the
     tools and `projects/` without being told where to look;
-  - Duet set up as the README says, then asked the same; and whether its
-    folder access can write, and whether it can start a Claude Code
-    session in a given folder on the Mac. The Duet facts come from its
-    help article and launch post (2026-12), not from a try;
+  - the `main-agent` skill loads on its own in that conversation (its
+    description is the trigger, with the global file's pointer behind
+    it), and a work session leaves it unloaded;
+  - from Duet: asked to start a main-agent session in the toolkit's
+    folder with "what waits on me?", the session answers from the files
+    and Duet reads its closing message back; and whether that session can
+    start further sessions, or has to hand Duet a brief to start;
   - the old pinned main agent unpinned and archived by the user once a
     new conversation has shown it picks up from the files.
 

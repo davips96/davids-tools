@@ -120,8 +120,8 @@ same commit, remove the draft mark, and commit.
   session the user opened is a main agent, so it writes
   `projects/<name>.md` and the line in `projects/now.md` itself; a session
   another conversation started says so in its turn-end report, for the
-  conversation that reads it to record, as the global file's "Sessions
-  and memory" describes.
+  conversation that reads it to record, as the `main-agent` skill
+  describes.
 - **Then carry on into the plan's first task.** The session that held the
   conversation is the one that builds. It starts without asking and keeps
   going until something waits on the user.

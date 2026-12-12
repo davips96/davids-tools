@@ -31,12 +31,14 @@ Before explaining anything, look, so the explanation fits what you find:
   only what the user wants to change.
 - **The machine.** That it is a Mac, and whether Claude Code runs in the
   desktop app (`CLAUDE_CODE_ENTRYPOINT` and `CLAUDE_CODE_DESKTOP_APP_VERSION`
-  in the environment say so). The main agent needs session tools: the
-  desktop app's, or Claude Duet's on a Duet connected to this Mac. Ask
-  which they will use. With neither, say what that leaves: the global
-  file, the skills and the `agent/` files still work, run by hand.
+  in the environment say so). The main agent is a Claude Code session
+  with the desktop app's session tools. Ask whether they also use Claude
+  Duet as a front door from their phone. Without the desktop app, say
+  what that leaves: the global file, the skills and the `agent/` files
+  still work, run by hand.
 - **Who started this session.** When Claude Duet started it, the
-  interview runs here all the same; Duet's own setup is step 8.
+  interview runs here all the same: Duet can't open the repo's files, so
+  the setup happens in this session.
 
 ## 2. Explain the toolkit
 
@@ -46,9 +48,10 @@ In a few short paragraphs, in conversation, from `README.md`:
   with Claude, then Claude builds, checks and reviews it while they are
   away, and they steer from what they see.
 - **The main agent and work sessions:** every conversation the user
-  opens is the main agent, in the Code tab or in Claude Duet. It answers
-  from its tools and from the notes in `projects/`, and writes there only
-  what the tools can't tell the next conversation. It starts a work
+  opens is the main agent: a Code-tab session, or one Claude Duet starts
+  for them in the toolkit's folder. It loads the `main-agent` skill,
+  answers from its tools and from the notes in `projects/`, and writes
+  there only what the tools can't tell the next conversation. It starts a work
   session in a project's folder for each piece of work. The user talks to
   a project's session directly to start a project and for design
   conversations.
@@ -60,7 +63,9 @@ In a few short paragraphs, in conversation, from `README.md`:
   - their machine notes are what sessions check before asking them a
     machine fact; private;
   - `projects/` is the main agent's notes about their projects, shared
-    by every conversation, its own local git repo; private;
+    by every conversation, its own local git repo; private. Its
+    `standing.md` holds their standing OKs, which change only when they
+    say so;
   - each project's `agent/` holds that project's intent, plan and their
     reports; the intent changes only with their agreement.
 - **What needs them:** changing a project's intent, unrecoverable
@@ -157,8 +162,8 @@ mkdir -p ~/Projects/davids-tools/projects && git -C ~/Projects/davids-tools/proj
 ```
 
 Check each with `ls -la ~/.claude` and `git -C ~/Projects/davids-tools
-check-ignore global/USER.md global/MACHINE.md projects/now.md`, which
-must list all three: the private side stays out of the repo.
+check-ignore global/USER.md global/MACHINE.md projects/now.md
+projects/standing.md`, which must list all four: the private side stays out of the repo.
 
 ## 7. Check it loads
 
@@ -175,6 +180,9 @@ symlink and that `global/USER.md` is where the import line in
 Tell them how, from `README.md`'s "Using the main agent": any new
 conversation is the main agent, and the first one sets up `projects/`.
 When they use Claude Duet, walk them through the README's "Using Claude
-Duet": the folder access to allow, and the standing instruction, in a
-code block they can copy. Then the setup is done: recap what was written
+Duet": Duet needs no setup and doesn't read the files; it answers what
+the session tools show, and for anything that needs files or git it
+starts a Claude Code main-agent session in the toolkit's folder, which
+they start by pressing Start. Give them the example request in a code
+block they can copy. Then the setup is done: recap what was written
 where, and that every private file stays out of git.
