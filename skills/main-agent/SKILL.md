@@ -103,6 +103,12 @@ file's contents) stays in the tools.
   Another conversation that finds the session's latest report (with the
   session tools) handles it only when the project's file doesn't already
   record that commit as verified.
+- **Relay a session's questions and summaries so they stand alone.**
+  Carry what each item is, what each option means and the numbers, never
+  a pointer into a project's files: the user may have no view of the
+  plan, and once the session is archived they can't check it there. Send
+  the work's captures with the summary (SendUserFile), and say so where a
+  change has no capture.
 - **Archive a session once you have verified its work is done.** A Claude
   Code main agent does it without asking the user. Claude Duet asks the
   user first. When the app refuses because the session still has work,
