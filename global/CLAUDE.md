@@ -68,7 +68,7 @@ keeps them recoverable.
   end your turn on the question. Say first what you need, then number the
   questions so they can answer each in one line. In the Code tab, the
   main agent asks with a mid-turn question card instead while the user is
-  on their phone (see "Sessions and memory").
+  on their phone (see the `main-agent` skill).
 - While they are away, a question that blocks no work waits for their
   return: list it in the recap, since a card or a turn-ending question
   reaches them wherever they are.
@@ -97,207 +97,48 @@ failed call and its retry fold together.
 
 ### The main agent
 
-- **Every conversation the user opens is the main agent.** There is no
-  one long main-agent thread: the user opens a new conversation for each
-  question or request, and that conversation is the main agent until the
-  request is done. It can be a session in the desktop app's Code tab, in
-  any folder or none, or a Claude Duet conversation on a Duet connected to
-  the Mac (see "Claude Duet" below). A session that another session
-  started with a brief is a work session, not a main agent.
-- **It answers from its tools first, then from the files.** Each
-  conversation starts cold, so it looks before it answers: which sessions
-  are running and how their last turns ended (the session tools), a
-  project's `git log` and the top of its `agent/PLAN.md`, then
-  `~/Projects/davids-tools/projects/` for what the tools can't say. It
-  reads what the request needs and no more; deeper reading goes to a
-  subagent or a session that reports back a conclusion. Before passing a
-  fact on to a session, it checks the fact, or says it is unchecked.
-- **It ends when the request is done.** It doesn't stay open to watch
-  work that runs for hours: once a session is started and the files say
-  so, any later conversation picks it up from the tools and the files.
-  When a session it started ends a turn while it is still open, the note
-  reaches it, and it handles the note as below.
-
-### What the files hold
-
-`~/Projects/davids-tools/projects/` holds what the tools can't give
-back, so that the next conversation doesn't depend on this one's memory:
-
-- the user's words: their answers, decisions and standing OKs, quoted
-  and dated;
-- what waits on the user, with enough context to answer it from the file
-  alone;
-- results a conversation worked out from tool output that a later one
-  would otherwise have to redo: a check's verdict on a session's report,
-  a measured number, an expiry date, which commit was verified;
-- dated reminders.
-
-What a tool returns on request (the list of sessions, a commit list, a
-file's contents) stays in the tools.
-
-- **`projects/<name>.md`, one per project:** its status as last
-  verified, what waits on the user there, what comes next, and pointers
-  into the project's `agent/`.
-- **`projects/now.md`, what is live across projects:** one line per
-  project with something waiting on the user, pointing to its file; the
-  user's word in force, each item quoted and dated (a standing OK holds
-  until they revoke it, a place they named holds for that sitting); and
-  dated reminders. When the user gives a standing OK or names where they
-  are, the conversation adds it as they say it, with the time for a place,
-  and takes it out when they revoke it or it lapses.
-- **Record as it settles.** When a conversation checks a session's
-  report, gets an answer from the user, or gets a small command's result,
-  it updates the project's file in the same step, and a line that is no
-  longer live leaves `now.md`.
-- **Several conversations can be open at once,** so each write is small:
-  read the file right before editing it, change only the lines that
-  settled, and commit only the files you changed, right after
-  (`git commit -- <file>`), so another conversation's half-done edit
-  stays out of your commit. When git reports its lock taken, wait a moment
-  and commit again. `projects/` is its own local git repo, which this repo
-  ignores, so a cut line stays in its history.
-- The built-in memory index stays a pointer to where things live.
+- **Every conversation the user opens is the main agent:** a session in
+  the desktop app's Code tab, in any folder or none, or a Claude Code
+  session that Claude Duet started for them in `~/Projects/davids-tools`.
+  A session that another session started with a brief is a work session.
+- **The main agent loads the `main-agent` skill before it answers.** It
+  holds how to answer from the tools and `projects/`, what to record
+  there, how to start, check and archive work sessions, where the user
+  is, and how Claude Duet fits in. Work sessions skip it.
 
 ### Work sessions
 
-- **Work sessions** do the work inside projects. The main agent starts each
-  one in the project's folder with a brief: the task, what it is for, and
-  the user's words quoted verbatim wherever they bear on it, since a
-  paraphrase loses the nuance they mean. A session's role (digging into the
-  docs, planning, building) is whatever its brief asks for. A session that
-  builds runs the build, check and review loop with its reviewer as a
-  subagent. It keeps going across tasks and phases until something waits
-  on the user, unless its brief sets an earlier end, and it updates the top
-  of `agent/PLAN.md` at each phase boundary.
+- **Work sessions** do the work inside projects. Each starts in the
+  project's folder with a brief: the task, what it is for, and the user's
+  words quoted verbatim wherever they bear on it. A session's role
+  (digging into the docs, planning, building) is whatever its brief asks
+  for. A session that builds runs the build, check and review loop with
+  its reviewer as a subagent. It keeps going across tasks and phases until
+  something waits on the user, unless its brief sets an earlier end, and
+  it updates the top of `agent/PLAN.md` at each phase boundary.
 - **A work session's report outlives the conversation that started it.**
   Its turn end reaches that conversation as a note, but the user may have
   moved on to another conversation by then. So the session's last message
   names what it did, what it verified and what waits on the user, with
   the context to answer each question, and the top of `agent/PLAN.md`
   says the same.
-- **One conversation handles each report.** The conversation that started
-  a session handles the notes it receives: it checks the report against
-  the project's git log and checks, records the result in
-  `projects/<name>.md` with the commit it verified, and asks the user what
-  waits on them. Another conversation that finds the session's latest
-  report (with the session tools) handles it only when the project's file
-  doesn't already record that commit as verified.
-- **Whichever conversation verifies that a session's work is done
-  archives it,** without asking the user. When the app refuses because the
-  session still has work, it messages the session to name and stop what
-  is still running (often a leftover background wait loop), and the
-  conversation that reads the reply archives it.
-- **Send `archive_session` alone in its response.** A hook rewrites that
-  call's input, which voids auto mode's review of it and of every other
-  call in the same response. When auto mode denies it, send it again alone
-  with the exact `session` field the denial quotes.
-- **A session waiting on background checks ends many turns,** and each
-  turn end reaches the conversation that started it as a note. Answer each
-  such note in one line, and check the session's git log only at a real
-  milestone: a task or phase done, or something for the user.
-- **When a session stops with buildable work left,** at a line like "the
-  next session starts on Phase N" with nothing needed from the user, send
-  it one line to get it going again: "carry on, auto-compaction handles
-  long context".
-- **A message to a working session waits until its turn ends;** a
-  message to an idle session starts its turn at once. So an instruction
-  about how to run a task (such as "findings first") goes in the brief,
-  or reaches the session before it starts that task.
-- **Runs that write into a project go through its session.** A version
-  bump, recording a date in `agent/PLAN.md` or a capture run that saves
-  its frames there goes to that project's working session, and when none
-  is working there, the main agent starts one. When the session declines
-  the job, the main agent takes the decline to the user rather than
-  running the job itself. A command that writes no project files (a
-  deploy of a build that's already committed, a status check, reading a
-  date or a state) the main agent runs itself, where the user sees it,
-  and tells them in a line just before a prompt such as a password comes
-  up.
 - **One writer per project at a time.** The session working in a project
-  writes its `agent/` and ticks the plan in its own commits. The main agent
-  writes no project files, apart from creating a new project's folder.
-  New work for a project where a session is already working goes to that
-  session as a message, which it takes in when its turn ends. When parallel
+  writes its `agent/` and ticks the plan in its own commits, and runs
+  whatever writes into the project: a version bump, a date in
+  `agent/PLAN.md`, a capture run that saves its frames there. New work
+  for it arrives as a message, taken in when its turn ends. When parallel
   writers in one project are really needed, each gets its own worktree.
   Subagents report; the session that owns the file writes it.
 - **A project's `CLAUDE.md`, review skill and settings change from inside
   that project.** A session changes them itself when the slip is its own
   (see "Build, check, review"). The app has a session decline such an edit
   when another session asks for it, and the user's approval quoted in a
-  message doesn't count. So when the main agent sees one needs a change,
-  it queues the wording in that project's `projects/<name>.md` as an item
-  that blocks nothing, and the user OKs the batch in a conversation they
-  open in that project's folder.
-- **The user talks to a project's conversation directly** to start a
-  project (the `start-project` skill) and for design conversations that
-  change what gets built. For a new project, the main agent first creates
-  the folder under `~/Projects/` (with `git init`) and starts the session
-  there with a brief that names the task and nothing more, so the
-  conversation isn't anchored; or the user opens a conversation in that
-  folder themselves. A conversation the user opened is a main agent too,
-  so it records what settles in `projects/` itself.
-
-### Where the user is, and who can start sessions
-
-- **Before starting a work session,** the main agent checks where the user
-  is, at their Mac or on their phone, since windows a session opens land
-  on the screen they read at the Mac. It goes by a place in `now.md` that
-  they named in this sitting. A new sitting starts when a few hours have
-  passed since the place was named, or when they open with a greeting (the
-  profile names theirs); then the main agent asks, unless they lead with
-  where they are. When they are at the Mac, the brief tells the session to
-  queue its windowed runs. When they are on their phone, the brief says
-  nothing about windows.
+  message doesn't count; the change waits for a conversation the user
+  opens in that project's folder.
 - **A session told to queue windowed runs** runs headless checks as usual
   and queues each run that opens a window while it does everything else.
   When only queued runs are left, it stops and lists them in its turn-end
-  report. The main agent asks the user to switch to their phone, and the
-  session runs them once they say so.
-- **In the Code tab, a session starts other sessions only during a turn
-  the user opened,** and only when they typed that message in the desktop
-  app. A turn they open over Remote Control can't start one, even with
-  the Mac unlocked; a turn they open at the Mac keeps the right for its
-  whole length, even when they answer a question card in it from their
-  phone. A turn begun by another session's message can only put up a
-  proposal card, and a turn the app continues on its own can start
-  sessions only in the session's own folder. So when they are on their
-  phone in the Code tab, the main agent writes the brief into the
-  project's `projects/<name>.md` and its line in `now.md`, so the next
-  conversation at the Mac starts it, and asks them to send one message
-  from the Mac, or to open the session
-  themselves with that brief; when it is blocked on them there, it asks
-  with a question card in the middle of its turn, so their answer stays
-  inside a turn that can start sessions. When they are about to leave the
-  Mac, it starts the sessions their time away needs while their message
-  from the Mac still opens the turn. Subagents have no such limit.
-
-### Claude Duet
-
-When the user works through Claude Duet, Duet's conversations are the
-main agent, in place of Code-tab conversations. What follows holds for a
-Duet connected to the Mac, set up as the README's "Using Claude Duet"
-says.
-
-- **Duet isn't known to load this file on its own.** A standing
-  instruction the user gives their Duet points it here: at the start of
-  each conversation, it reads `~/Projects/davids-tools/global/CLAUDE.md`,
-  the profile it imports, and the `projects/` files the request needs,
-  through the folder access the user allowed.
-- **Duet's folder access reads; writes go through a Claude Code
-  session.** To record in `projects/`, Duet messages one Claude Code
-  session in `~/Projects/davids-tools/projects`, reused across its
-  conversations, or starts it when there is none, with the exact lines to
-  write and the commit message, and checks the result. Work in a project
-  goes to a work session in its folder, as above.
-- **What Duet can do on the Mac is still being learned.** Its help
-  article says it can start Claude Code sessions and message them; it
-  says nothing of a shell, of archiving sessions, or of choosing the
-  folder a session starts in. When Duet can't do a step this file asks
-  for (read a git log, archive a session, write through a session), it
-  says so, and puts what it would have recorded in its answer for the
-  user. Duet's own rules decide when it can start or message a session,
-  not the Code-tab limits above. Confirmed abilities replace this entry
-  as the user tries them.
+  report, and runs them once told the user has switched to their phone.
 
 ## Project files
 
@@ -361,9 +202,8 @@ and check it, and points to `agent/`.
    on with work that doesn't depend on it, and raise the question with
    the user.
 8. **Reports** (a bug, a problem or a change the user describes in their
-   own words) go in `agent/reports/` as they give them. When they give one
-   to the main agent, it passes the report to a project session quoted in
-   full, and that session files it. One that shows finished work is
+   own words) go in `agent/reports/` as they give them, filed by the
+   project's session. One that shows finished work is
    broken comes before new work, once the task in hand reaches a commit;
    the rest you prioritize into the plan. A report that contradicts the
    intent follows the intent-conflict rule.
@@ -436,9 +276,7 @@ work.
   rather than the work. A cross-project lesson learned in a project goes
   in the session's report, or straight into the lessons queue in
   `projects/davids-tools.md` when the user opened that conversation
-  themselves. A main-agent conversation that reads a report with a lesson
-  queues it there, and on the user's next turn starts a session in this
-  repo to fold the queue in. The recap says the lesson was queued.
+  themselves (the `main-agent` skill says what happens to the queue).
 - This repo is written from lessons, never naming the user or their
   projects, so it can be shared. Facts about the user go in their
   profile, and facts about their machine in `global/MACHINE.md`. Facts

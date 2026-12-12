@@ -22,9 +22,11 @@ code. Two kinds of attempt showed where this breaks:
 
 - **The user**, who directs: they set the parameters, have the final
   call, and steer from what they see.
-- **Claude sessions** on their machine, which read the global file and
-  load the skills: Claude Code sessions, and Claude Duet when it is
-  connected to the Mac. Either one can set the toolkit up and run it.
+- **Claude Code sessions** on their machine, which read the global file
+  and load the skills. Claude Duet, connected to the Mac, is the user's
+  front door from their phone: it works the sessions but not the files,
+  so it starts a Claude Code session for anything that needs them,
+  setting the toolkit up included.
 - **Anyone the user shares it with.** The shared side names no person and
   no project, so another person clones it, runs `setup-toolkit`, and gets
   their own private side.
@@ -41,7 +43,9 @@ code. Two kinds of attempt showed where this breaks:
 - **Machine facts:** macOS quirks that hold on any Mac (`global/MACOS.md`)
   and the user's own machine (`global/MACHINE.md`, private).
 - **Skills** (`skills/`, symlinked as `~/.claude/skills`), each carrying
-  knowledge for one situation: `start-project` for the conversation that
+  knowledge for one situation: `main-agent` for how every conversation
+  the user opens answers, records and runs work sessions, loaded only by
+  those conversations; `start-project` for the conversation that
   starts, extends or onboards a project, with the base for each project's
   review skill; `tech-debt-pass` for a review of existing code when the
   user asks.
@@ -49,12 +53,14 @@ code. Two kinds of attempt showed where this breaks:
   that explains the toolkit, interviews the user for their profile and
   machine notes, and makes the symlinks.
 - **A `projects/` directory, its own local git repo** that this repo
-  ignores: the main agent's notes, one file per project and one for what
-  is live across projects, shared by every conversation.
+  ignores: the main agent's notes, one file per project, one for what is
+  live across projects and one for the user's standing OKs, shared by
+  every conversation.
 
 ## How it should feel to the user
 
-They open a new conversation, in Claude Code or Claude Duet, say "spin up
+They open a new conversation, in Claude Code or through Claude Duet
+(which starts a Claude Code session), say "spin up
 the X project" or "where is X at?", and get a partner: both suggest,
 Claude pushes back on contradictions, and they have the final call. Then
 Claude runs the project, asks only what only they can answer, and keeps
@@ -101,8 +107,8 @@ start a project and for design conversations that change what gets built.
 ## Done looks like
 
 The user opens a conversation whenever they need something, in Claude
-Code or Claude Duet, starts and onboards projects in conversation with a
-project session, and builds through the main agent, and the global file
-and `start-project` are enough for that without them explaining the
+Code or through Claude Duet, starts and onboards projects in conversation with a
+project session, and builds through the main agent, and the global file,
+`main-agent` and `start-project` are enough for that without them explaining the
 workflow. A newcomer gets there from a clone and one run of
-`setup-toolkit`, from either one.
+`setup-toolkit`, run in Claude Code or started from Duet.
