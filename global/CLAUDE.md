@@ -66,7 +66,10 @@ keeps them recoverable.
   own answer in them.)
 - When you need their input because the work cannot continue without it,
   end your turn on the question. Say first what you need, then number the
-  questions so they can answer each in one line. In the Code tab, the
+  questions so they can answer each in one line. Each question carries
+  what it is about, what each option means and the numbers that bear on
+  it, never a pointer into a file such as the plan, which they often
+  can't open from where they read. In the Code tab, the
   main agent asks with a mid-turn question card instead while the user is
   on their phone (see the `main-agent` skill).
 - While they are away, a question that blocks no work waits for their
@@ -75,7 +78,8 @@ keeps them recoverable.
 - Ask them for small hands-on steps (starting an app, recording something,
   trying a build) the moment one would save a workaround.
 - Keep screenshots and recordings of the work in the project, and say in the
-  recap what there is to see; show them when they ask.
+  recap what there is to see, with each file's path, so whoever relays the
+  recap can send them; show them when they ask.
 
 Each kind of output has a place. A line in their terms beside the tool call
 that starts a step says what you are doing now. Findings, decisions and
