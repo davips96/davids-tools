@@ -1,15 +1,67 @@
 # What changed
 
-What a session tells the user when this repo changes, newest first. Each
-entry starts with an ID: the date, a dot and its number that day. The
-global file's "Toolkit changes" says when to read it: each entry above
-the one the "Toolkit changes seen" line in `context/README.md` names, or
-every entry when that file is missing, is new. A line holding a bare date
-from before the IDs (such as `2026-12-13`) counts as that date's `.1`. Do
-the new entries' steps, oldest first, tell the user what changed in their terms, then set that
-line to the newest entry's ID and commit it in `context/`.
+What a session tells the user when this repo changes, newest first. Every
+change merged to `main` is a release with a version and an entry here.
+Each entry's heading starts with its version and its ID (the date, a dot
+and its number that day); the top entry's version is the toolkit's
+current version.
 
-## 2026-12-13.3: merged changes take effect at the next session
+**Which entries are new.** The "Toolkit version seen" line in
+`context/README.md` names the version the user last heard about; each
+entry with a higher version is new, and every entry is new when that
+file is missing. An older index holds "Toolkit changes seen" with an ID
+instead: each entry above that ID is new, and a bare date from before
+the IDs (such as `2026-12-13`) counts as that date's `.1`. Note the
+version they were on before any step runs, since a step may rewrite the
+line: the line's version, or the version of the entry its ID names, or
+none when the index is missing. Do the new entries' steps, oldest
+first, then tell the user what changed in their terms: the version they
+were on, the one they are on now, and what the bump means for them.
+Then set the line to `Toolkit version seen: <top version>` and commit it
+in `context/`.
+
+**How big each release is,** by its biggest change:
+
+- **Major** (2.0.0): the user has to act or answer setup questions
+  again, such as a step only they can do or a preference to re-choose.
+  Tell them first what they need to do.
+- **Minor** (1.3.0): new or changed behaviour, with any steps done by
+  their Claude. Tell them what works differently.
+- **Patch** (1.2.1): fixes and wording, behaviour unchanged. One line is
+  enough.
+
+A session that opens a PR on the toolkit writes its entry, picks its
+version from the top entry's, and names the version in the PR. When
+another release lands first, the new entries conflict at the top of this
+file; resolve it by re-picking the version above the one that landed,
+in the entry, the PR and its title. Several
+entries can share a version when they ship in one release. The toolkit
+had no versions before 1.0.0, the first release with this file.
+
+## 1.2.0 · 2026-12-13.4: versions, and a status answer that reads in 20 seconds
+
+**Tell the user:**
+
+- The toolkit now has a version: this release is 1.2.0. Each update says
+  how big it is: a major one needs something from you, a minor one
+  changes how things work, a patch only fixes or rewords. Your Claude
+  tells you which versions you went through and what each means for you.
+- "What waits on me?" answers in about 20 seconds: one line with the
+  quickest win, then the few things that need you today with their
+  dates, then the rest. Dormant projects, toolkit lessons and undated
+  reminders each fold into one line.
+- Dates come in your own time zone, and when two notes disagree it goes
+  by the most direct one and the earlier date.
+- It says when your toolkit copy was behind GitHub, so you can tell a
+  stale answer, and closes with the notes it found stale, fixing the
+  ones it can settle from a more direct note.
+
+**Steps,** each skipped when already done:
+
+1. In `context/README.md`, replace the "Toolkit changes seen" or
+   "Toolkit version seen" line with `Toolkit version seen: 1.2.0`, and commit it in `context/`.
+
+## 1.1.0 · 2026-12-13.3: merged changes take effect at the next session
 
 **Tell the user:**
 
@@ -29,7 +81,7 @@ line to the newest entry's ID and commit it in `context/`.
 2. Check it with `jq .hooks.SessionStart ~/.claude/settings.json`: an
    entry runs `hooks/sync-toolkit.sh`.
 
-## 2026-12-13.2: usage preferences for subagents and reviews
+## 1.0.0 · 2026-12-13.2: usage preferences for subagents and reviews
 
 **Tell the user:**
 
@@ -62,7 +114,7 @@ line to the newest entry's ID and commit it in `context/`.
    `context/projects/davids-tools.md`, for their return.
 3. Add the file to the index and commit both in `context/`.
 
-## 2026-12-13.1: no more main agent; notes move to `context/`
+## 1.0.0 · 2026-12-13.1: no more main agent; notes move to `context/`
 
 **Tell the user:**
 
@@ -94,7 +146,7 @@ line to the newest entry's ID and commit it in `context/`.
    on their own, so `git log --follow` keeps each file's history.
 3. Write `context/README.md` from `global/CONTEXT.example.md`, adjusted
    to the files you find, with "Toolkit changes seen" set to this entry's
-   ID.
+   ID (a later entry changes it to a version).
 4. Update paths inside the notes that name `projects/<file>`, and drop
    lines that only instructed the main agent. Leave the user's quoted
    words and the standing word as they are.

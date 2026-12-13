@@ -220,30 +220,34 @@ failed call and its retry fold together.
   standing words in a project's file alike. No session trims, rewords or moves an entry on
   its own judgment, even one that looks stale: ask the user instead.
 - **A reminder leaves when it is delivered:** the session that gives it
-  to the user removes it in the same step, and a past one that no longer
-  applies goes the same way.
+  to the user removes it in the same step, a status report included,
+  and a past one that no longer applies goes the same way.
 - **The layout is advice.** Organize `context/` around what the user
   needs; when a session changes where something lives, it updates the
   index in the same commit, since the status skill reads by it.
 - **Status questions** ("what waits on me?", "where do my projects
-  stand?") load the `what-waits-on-me` skill, which reads `context/` and
-  reports without writing.
+  stand?") load the `what-waits-on-me` skill, which reads `context/`,
+  reports, corrects a stale fact when a more direct note settles it, and
+  removes the reminders it delivers.
 - **Tidying `context/` across projects** (reshaping, cutting stale lines
   in files beyond your own project) is the job of a session in the
-  toolkit repo.
+  toolkit repo, apart from the status skill's fact corrections and
+  delivered reminders, and the `CHANGES.md` steps under "Toolkit
+  changes".
 - The built-in memory index stays a pointer to where things live.
 
 ### Toolkit changes
 
-- **When `context/README.md` is missing, or its "Toolkit changes seen"
-  line names an entry below the top of the toolkit's `CHANGES.md`,** do
-  the new entries' steps, tell the user in their terms what changed, set
-  the line to the top entry's ID, and commit in `context/`. The sync's
+- **When `context/README.md` is missing, or its "Toolkit version seen"
+  line names a version below the top of the toolkit's `CHANGES.md` (or
+  it still holds an older "Toolkit changes seen" ID),** do
+  the new entries' steps, tell the user in their terms what changed and
+  what the size of each version bump means for them, as `CHANGES.md`
+  says, set the line to the top version, and commit in `context/`. The sync's
   line at session start saying `CHANGES.md` has new entries, or a pull
   or merge of the toolkit, is the usual moment to look. The first session to notice does
   it; a session that finds `context/` mid-change waits a minute and
-  looks again. These steps may touch every file in `context/`, the one
-  exception to tidying being a toolkit session's job.
+  looks again. These steps may touch every file in `context/`.
 - **The toolkit checkout follows `origin/main` by itself.** A
   SessionStart hook, `hooks/sync-toolkit.sh`, fast-forwards
   `~/Projects/davids-tools` when it is on a clean `main`, because
@@ -254,6 +258,9 @@ failed call and its retry fold together.
 - **Change the toolkit from a worktree on its own branch,** so the
   checkout stays on a clean `main` and keeps syncing, and so another
   session's start never fast-forwards files under work in progress.
+- **A toolkit PR carries its `CHANGES.md` entry and version:** major
+  when the user has to act or answer setup questions again, minor for
+  new or changed behaviour, patch for fixes and wording.
 - **A session that opens a PR on the toolkit checks it before its last
   report.** Once merged, it runs `~/Projects/davids-tools/hooks/sync-toolkit.sh`
   so the checkout runs the merged version, and says so; while the PR is

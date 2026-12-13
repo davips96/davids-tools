@@ -61,8 +61,11 @@ code. Two kinds of attempt showed where this breaks:
   project's file): how much work runs in parallel, which model takes
   small tasks, and how dense reviews are, each explained with what it
   costs, so the user trades usage against quality knowingly.
-- **A `CHANGES.md`** that a session reads after pulling the toolkit, so
-  the user hears what changed and their private side follows.
+- **A `CHANGES.md` with a semantic version per release** that a session
+  reads after the toolkit updates, so the user knows which version they
+  are on and how big each update is (major needs them to act, minor
+  changes behaviour, patch fixes), hears what changed since the version
+  they last saw, and their private side follows.
 
 ## How it should feel to the user
 

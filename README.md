@@ -36,8 +36,10 @@ Don't make the symlinks or write their profile before that conversation.
   Its `README.md` is the index of what lives where. One file per project
   keeps parallel sessions out of each other's way.
 - **Ask any session "what waits on me?"** or "where do my projects
-  stand?": the `what-waits-on-me` skill reads `context/` and reports,
-  without changing it.
+  stand?": the `what-waits-on-me` skill reads `context/` and answers
+  in about 20 seconds, quickest win first; it only changes a note to
+  correct a fact a more direct note settles, or to remove a reminder it
+  delivered.
 - **You choose how much usage goes to subagents and reviews:** whether
   work runs in sequence (the least usage) or in parallel and how wide,
   whether small tasks go to Sonnet or Haiku (reviewer subagents stay on Opus), and
@@ -54,9 +56,11 @@ The global file's "Sessions, subagents and context" has the details.
 Each session starts by fast-forwarding this checkout to `origin/main`
 (a hook, `hooks/sync-toolkit.sh`), so a change merged on GitHub is what
 the next session runs; it leaves the checkout alone, and says so, when
-it has local changes or is on another branch. When this repo changes in
-a way you should know about, `CHANGES.md` says so, and the first session
-that pulls it tells you.
+it has local changes or is on another branch. Every change merged here
+is a release with a semantic version (major: you need to act; minor:
+something works differently; patch: fixes and wording), and
+`CHANGES.md` says what each one means for you. The first session to see
+a new version tells you what changed since the version you last saw.
 
 ## The files
 
@@ -74,7 +78,7 @@ global/CONTEXT.example.md the template for the index of your context/ repo
 global/PREFERENCES.example.md
                           the template for your usage preferences, with what each
                           choice costs
-CHANGES.md                what changed, for a session to tell you after it pulls
+CHANGES.md                each version and what changed, for a session to tell you
 hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout to
                           origin/main, so a merged change is what the next session runs
 hooks/install.sh          adds that hook to ~/.claude/settings.json
@@ -176,7 +180,7 @@ cp ~/Projects/davids-tools/global/CONTEXT.example.md ~/Projects/davids-tools/con
 ```
 
 Then fill in the two private files, drop the index's comment and set its
-ID to the newest entry in `CHANGES.md`, and commit the index in
+version to the newest entry's in `CHANGES.md`, and commit the index in
 `context/`. `now.md` and `standing.md` come as sessions need them.
 
 ```bash

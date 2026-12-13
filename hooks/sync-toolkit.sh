@@ -43,7 +43,14 @@ done
 git merge --ff-only --quiet "$new" >/dev/null 2>&1 ||
   say "fast-forwarding $TOOLKIT failed (an untracked file in the way, or another git command running), so it stays $behind commit(s) behind origin/main."
 
-msg="fast-forwarded $TOOLKIT from $(git rev-parse --short "$old") to $(git rev-parse --short "$new") ($behind commit(s))."
+# The top CHANGES.md heading's version, or the short commit before versions.
+version() {
+  v=$(git show "$1:CHANGES.md" 2>/dev/null | sed -n 's/^## \([0-9][0-9.]*\) .*/\1/p' | head -n 1)
+  echo "${v:-$(git rev-parse --short "$1")}"
+}
+from=$(version "$old") to=$(version "$new")
+[ "$from" = "$to" ] && to="$to ($(git rev-parse --short "$new"))"
+msg="fast-forwarded $TOOLKIT from $from to $to ($behind commit(s))."
 git diff --quiet "$old" "$new" -- CHANGES.md ||
   msg="$msg CHANGES.md has new entries: see the global file's \"Toolkit changes\"."
 say "$msg"
