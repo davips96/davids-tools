@@ -108,7 +108,9 @@ break_held() {
   if [ "$(field token "$LOCK_DIR/broken.$$/owner")" != "$judged" ]; then
     # Another waiter cleared it first and the next holder took it in
     # between: give that holder its lock back.
-    mv "$LOCK_DIR/broken.$$" "$HELD" 2>/dev/null || rm -rf "$LOCK_DIR/broken.$$"
+    if [ ! -d "$HELD" ] && mv "$LOCK_DIR/broken.$$" "$HELD" 2>/dev/null; then return 0; fi
+    rm -rf "$LOCK_DIR/broken.$$"
+    log "warning: a lock was taken while $desc was being restored; two holders may overlap"
     return 0
   fi
   rm -rf "$LOCK_DIR/broken.$$"

@@ -177,10 +177,11 @@ heavy work the machine to itself; light work never waits. It is not on
   outlasts the Bash tool's timeout is killed, leaving the lock and the
   queue clean, and has run nothing.
 - **For a sequence with judgment between steps** (a rebase, the whole
-  check, a re-record and a merge), `machine-lock hold -l "<what>"` takes
-  it on a 60-minute lease (`-f` sets whole minutes); run the steps, with
+  check, a re-record and a merge),
+  `~/Projects/davids-tools/bin/machine-lock hold -l "<what>"` takes it on
+  a 60-minute lease (`-f` sets whole minutes); run the steps, with
   `machine-lock run` inside going straight through, and
-  `machine-lock release` at the end. Hold again before the lease runs
+  `~/Projects/davids-tools/bin/machine-lock release` at the end. Hold again before the lease runs
   out to renew it, since an expired hold is cleared for the next waiter.
 - **When you would rather not wait,** `-w 0` tries once and exits 75
   when the machine is busy (`-w` takes whole minutes): do light work and
