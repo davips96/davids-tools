@@ -171,7 +171,7 @@ mkdir -p ~/Projects/davids-tools/context/projects && git -C ~/Projects/davids-to
 ```
 
 Copy `global/CONTEXT.example.md` to `context/README.md`, drop its comment,
-and set "Toolkit changes seen" to the ID of the newest entry in
+and set "Toolkit version seen" to the version of the newest entry in
 `CHANGES.md`, so a new user isn't told about changes from before they
 arrived. Write `context/now.md` and `context/standing.md` as the index
 describes them, each a heading and a line saying what it holds, and

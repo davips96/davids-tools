@@ -12,7 +12,10 @@ on the `agent/` files, and the repo is ready to share: the user's
 profile, machine notes and `context/` are private and git-ignored.
 
 Phase 6 makes merged changes take effect at the next session: a
-SessionStart hook fast-forwards the checkout to `origin/main`.
+SessionStart hook fast-forwards the checkout to `origin/main`. Phase 7
+gives the toolkit semantic versions, starting at 1.0.0 for the first
+release with `CHANGES.md`, and ships 1.2.0 with a 20-second
+`what-waits-on-me`.
 
 Next: the user's first tries, listed in Phase 5. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
@@ -140,6 +143,30 @@ repo.
   local changes, untracked file in the way, other branch, ahead,
   diverged, offline over HTTPS and SSH, detached, no checkout, and a
   git-ignored private file that origin now tracks, which it keeps).
+
+## Phase 7: versions, and a 20-second status answer (1.2.0)
+
+- [x] Semantic versions in `CHANGES.md`: every release merged to `main`
+  is an entry headed by its version and ID; the index's "Toolkit version
+  seen" says which entries are new, and an old "Toolkit changes seen" ID
+  still works. Major when the user acts or re-answers setup questions,
+  minor for new or changed behaviour, patch for fixes and wording.
+  Mapped: PR #5 (entries .1 and .2) is 1.0.0, PR #6 (.3) is 1.1.0, this
+  release (.4) is 1.2.0. The sync hook names the version it moves to.
+  Note: an old ID line keeps the "entries above that ID" rule, since .1
+  and .2 share 1.0.0 and a version compare would skip .2.
+- [x] `what-waits-on-me`: quickest win first, then the few items due
+  today with dates, the rest below, folded lines for dormant projects,
+  lessons and undated reminders; says when the checkout was behind;
+  dates in local time, most direct source and earlier date on a
+  conflict; a closing line of stale notes, correcting the ones a more
+  direct note settles.
+  Note: the reported Dec 19 vs Dec 20 expiry was one instant,
+  `2026-12-20T01:57:35Z`, read as a UTC date, hence the local-time rule.
+- [ ] Exercised by the user (written, not yet tried): "what waits on
+  me?" from the phone reads in about 20 seconds and leads with the
+  quickest win; the next session after the merge tells the user they
+  went from 1.1.0 to 1.2.0.
 
 ## Later
 

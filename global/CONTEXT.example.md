@@ -7,12 +7,12 @@ where it lives. Read it first.
 
 <!--
 This is the template. setup-toolkit copies it to context/README.md, in a
-private git repo at ~/Projects/davids-tools/context, and sets the ID
+private git repo at ~/Projects/davids-tools/context, and sets the version
 below. Sessions reshape the layout around the user's needs and keep this
 index in step, in the same commit.
 -->
 
-Toolkit changes seen: [ID of the newest entry in CHANGES.md]
+Toolkit version seen: [version of the newest entry in CHANGES.md]
 
 ## What lives where
 
