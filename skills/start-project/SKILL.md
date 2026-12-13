@@ -120,6 +120,10 @@ same commit, remove the draft mark, and commit.
 - **Record the project in `context/`** with where the plan starts: write
   its file where the context index (`~/Projects/davids-tools/context/README.md`)
   says project files live, so the status report finds it.
+- **Usage preferences:** ask whether this project should differ from the
+  user's defaults in `~/Projects/davids-tools/context/preferences.md`
+  (a prototype might want fewer reviews, a release more), and record any
+  difference under "Preferences" in that project file.
 - **Then carry on into the plan's first task.** The session that held the
   conversation is the one that builds. It starts without asking and keeps
   going until something waits on the user.

@@ -17,7 +17,7 @@ justify.
 - A session never starts one on its own, since a pass that follows from
   idle work loops: its fixes leave the work idle again.
 - The phase-end `/code-review high <base>..HEAD` in the global file is a
-  separate check and runs as before.
+  separate check, run when the "Phase-end review" preference is on.
 
 ## Step 1: the pass
 

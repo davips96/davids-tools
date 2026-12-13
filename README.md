@@ -38,6 +38,14 @@ Don't make the symlinks or write their profile before that conversation.
 - **Ask any session "what waits on me?"** or "where do my projects
   stand?": the `what-waits-on-me` skill reads `context/` and reports,
   without changing it.
+- **You choose how much usage goes to subagents and reviews:** whether
+  work runs in sequence (the least usage) or in parallel and how wide,
+  whether small tasks go to Sonnet or Haiku (reviewer subagents stay on Opus), and
+  how dense reviews are: how often a session reviews and checks by hand,
+  how many rounds a review runs, and whether a phase ends with a review.
+  Turning a setting up catches more and costs more. Tests and scripted
+  runs always run. Your defaults are in `context/preferences.md`, and a
+  project can differ.
 - **You talk to a project's session directly** to start a project (the
   `start-project` skill) and for design conversations that change what
   gets built; the same session then builds it.
@@ -59,6 +67,9 @@ global/MACOS.md           macOS quirks that hold on any Mac (signing prompts, de
 global/USER.example.md    the template for your profile
 global/MACHINE.example.md the template for your machine notes
 global/CONTEXT.example.md the template for the index of your context/ repo
+global/PREFERENCES.example.md
+                          the template for your usage preferences, with what each
+                          choice costs
 CHANGES.md                what changed, for a session to tell you after it pulls
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
@@ -77,7 +88,8 @@ global/MACHINE.md   facts about your machine: hardware, signing identities, whic
                     tools are installed, how it behaves while you are away
 context/            the sessions' notes about your projects, their own private git
                     repo: README.md (the index), projects/<name>.md one per
-                    project, now.md for where you are and dated reminders, and
+                    project, now.md for where you are and dated reminders,
+                    preferences.md for your usage preferences, and
                     standing.md for your standing OKs, which change only when
                     you say so
 ```
@@ -157,8 +169,15 @@ cp ~/Projects/davids-tools/global/CONTEXT.example.md ~/Projects/davids-tools/con
 ```
 
 Then fill in the two private files, drop the index's comment and set its
-date to the newest entry in `CHANGES.md`, and commit the index in
+ID to the newest entry in `CHANGES.md`, and commit the index in
 `context/`. `now.md` and `standing.md` come as sessions need them.
+
+```bash
+cp ~/Projects/davids-tools/global/PREFERENCES.example.md ~/Projects/davids-tools/context/preferences.md
+```
+
+Mark a choice for each setting in it, drop its comment, and commit it in
+`context/`.
 
 Sessions read the global file when they start, so a session that was
 already open keeps the old one; open a new session to see the change.

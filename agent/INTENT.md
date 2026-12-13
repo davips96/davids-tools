@@ -56,6 +56,11 @@ code. Two kinds of attempt showed where this breaks:
   project so parallel sessions rarely touch the same file, an index
   saying what lives where, and the user's standing OKs. Its layout is
   advice that sessions reshape around the user's needs.
+- **Usage preferences** (template `global/PREFERENCES.example.md`, the
+  user's copy in `context/preferences.md`, project overrides in each
+  project's file): how much work runs in parallel, which model takes
+  small tasks, and how dense reviews are, each explained with what it
+  costs, so the user trades usage against quality knowingly.
 - **A `CHANGES.md`** that a session reads after pulling the toolkit, so
   the user hears what changed and their private side follows.
 

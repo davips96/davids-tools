@@ -119,12 +119,14 @@ failed call and its retry fold together.
   way sessions reach each other.
 - **Parallel work goes to subagents.** A session spreads independent
   pieces (reading widely, building parts that touch different files,
-  reviewing) over subagents and keeps their conclusions. Subagents
+  reviewing) over subagents, as many at once as the "Parallel work"
+  preference allows, and keeps their conclusions. Subagents
   report; the session writes the files. When two subagents must change
   the project at once, each works in its own worktree and the session
   merges their branches.
 - **A session that builds** runs the build, check and review loop with
-  its reviewer as a subagent. It keeps going across tasks and phases
+  its reviewer as a subagent, as often as the user's usage preferences
+  say. It keeps going across tasks and phases
   until something waits on the user, and updates the top of
   `agent/PLAN.md` at each phase boundary.
 - **A session's report outlives it.** The user may read it hours later,
@@ -151,6 +153,41 @@ failed call and its retry fold together.
   queue each run that opens a window. When only queued runs are left,
   stop, list them, and run them once they say they have switched to
   their phone. Their standing word on windows, if any, wins.
+
+### Usage preferences
+
+- **The user's usage preferences set how much a session spends on
+  subagents and reviews:** their defaults in `context/preferences.md`,
+  and a project's overrides in the "Preferences" section of its file in
+  `context/projects/`.
+- **Read both at the start,** before the first subagent or review. The
+  project's setting wins where it names one, and a preference wins over
+  a round count or phase-end rule written into a project's review
+  skill.
+- **They govern the work that spends tokens on judgment:** reading code,
+  reviewing, testing by hand, taking and looking at screenshots.
+  Deterministic checks (unit tests, lint, scripted runs) always run.
+- **Parallel work** follows the "Parallel work" setting: sequential means
+  the session works alone or with one subagent at a time; otherwise run
+  at most the number of subagents at once it names.
+- **Small, well-defined subagent tasks** (finding where something lives,
+  a mechanical edit, a summary) run on the model the "Models for small
+  tasks" setting names.
+- **Reviewer subagents always run on Opus,** to catch what a smaller
+  model may have missed. The phase-end review's findings go to one, so
+  they get an Opus check too.
+- **Reviews** follow the three "Review density" settings: how often a
+  session reviews and checks its work by hand, how many rounds a review
+  runs, and whether the phase-end review runs.
+- **A setting with no choice marked** follows these defaults: sequential,
+  the session's model, standard session reviews, up to 3 rounds,
+  phase-end review on.
+- **When `context/preferences.md` is missing,** the `CHANGES.md` entry
+  that brings it asks the user; until then, the defaults above hold.
+- **When the user asks what a setting does, or to change one,** explain
+  it from `global/PREFERENCES.example.md`, whose wording says what each
+  choice costs, and record their choice in the file it belongs to: their
+  defaults, or the project's "Preferences" section.
 
 ### Context
 
@@ -199,9 +236,9 @@ failed call and its retry fold together.
 ### Toolkit changes
 
 - **When `context/README.md` is missing, or its "Toolkit changes seen"
-  date is older than the newest entry in the toolkit's `CHANGES.md`,**
-  do the new entries' steps, tell the user in their terms what changed,
-  set the date, and commit in `context/`. A pull or a merge of the
+  line names an entry below the top of the toolkit's `CHANGES.md`,** do
+  the new entries' steps, tell the user in their terms what changed, set
+  the line to the top entry's ID, and commit in `context/`. A pull or a merge of the
   toolkit is the usual moment to look. The first session to notice does
   it; a session that finds `context/` mid-change waits a minute and
   looks again. These steps may touch every file in `context/`, the one
@@ -247,13 +284,18 @@ and check it, and points to `agent/`.
    stop drawing while their window is covered.
 4. **Build, check, review.** Each task is verified with the project's
    checks, then reviewed by a reviewer subagent using the project's review
-   skill. The loop ends when the review has no findings its bar says need a
-   change. When three rounds in a row still have such findings, rethink the
-   approach instead of looping on, note the new approach in the plan, and
+   skill, as often as the "Session reviews" preference says. A round is a
+   review and the fixes for its findings. The loop ends when a review has
+   no findings its bar says need a change, or when the rounds the "Review
+   rounds" preference allows are used up: N rounds means N reviews. With
+   one round, fix its findings, run the deterministic checks and move on.
+   With more, when the last allowed round's review still has such
+   findings, rethink the approach instead of fixing them, note the new approach in the plan, and
    mention it in the recap. A finding that keeps coming back is fixed at
    its source, by the session that meets it: the review skill, a lint
    rule, or the project's `CLAUDE.md`.
-5. **A phase ends with `/code-review high`.** As the phase's final check,
+5. **A phase ends with `/code-review high`** when the "Phase-end review"
+   preference is on. As the phase's final check,
    run Claude Code's built-in review over the phase's commits:
    `/code-review high <base>..HEAD`, with `<base>` the commit before the
    phase began. It catches what per-task reviews miss across a phase, but

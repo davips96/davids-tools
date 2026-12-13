@@ -102,10 +102,20 @@ repo.
   and `standing.md` at its top, and an index, `context/README.md`
   (template `global/CONTEXT.example.md`). Its layout is advice.
 - [x] `what-waits-on-me` skill: reads only `context/` and reports.
-- [x] `CHANGES.md`, read after a pull against the index's "Toolkit
-  changes seen" date; its first entry moves an old `projects/` to
+- [x] `CHANGES.md`, read against the index's "Toolkit changes seen"
+  entry ID; its first entry moves an old `projects/` to
   `context/`. Setup makes `context/` and teaches the status skill.
+- [x] Usage preferences: five settings (parallel work, models for small
+  tasks, session reviews, review rounds, phase-end review), each
+  explained with what it costs, in `global/PREFERENCES.example.md`; the
+  user's defaults in `context/preferences.md`, a project's overrides in
+  its file. Deterministic checks always run; reviewer subagents always
+  on Opus. A setting with no choice marked follows the global file's
+  defaults. Setup,
+  start-project and a `CHANGES.md` entry ask for them.
 - [ ] Exercised by the user (written, not yet tried):
+  - sessions follow the chosen preferences: how many subagents at once,
+    small tasks on the chosen model, the review settings;
   - a fresh session in any folder asked "what waits on me?" loads
     `what-waits-on-me` on its own and reports from `context/`;
   - from Duet: a session started in the toolkit's folder with the same

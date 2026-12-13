@@ -72,6 +72,8 @@ In a few short paragraphs, in conversation, from `README.md`:
     holds their standing OKs, which change only when they say so;
   - each project's `agent/` holds that project's intent, plan and their
     reports; the intent changes only with their agreement.
+- **Usage preferences:** how much of their Claude Code usage sessions
+  spend on subagents and reviews is theirs to set, in step 7 below.
 - **What needs them:** changing a project's intent, unrecoverable
   deletes, pushing to public repos, installing software. The rest Claude
   decides and tells them about.
@@ -169,7 +171,7 @@ mkdir -p ~/Projects/davids-tools/context/projects && git -C ~/Projects/davids-to
 ```
 
 Copy `global/CONTEXT.example.md` to `context/README.md`, drop its comment,
-and set "Toolkit changes seen" to the date of the newest entry in
+and set "Toolkit changes seen" to the ID of the newest entry in
 `CHANGES.md`, so a new user isn't told about changes from before they
 arrived. Write `context/now.md` and `context/standing.md` as the index
 describes them, each a heading and a line saying what it holds, and
@@ -179,7 +181,25 @@ Check each with `ls -la ~/.claude` and `git -C ~/Projects/davids-tools
 check-ignore global/USER.md global/MACHINE.md context/README.md`, which
 must list all three: the private side stays out of the repo.
 
-## 7. Check it loads
+## 7. Usage preferences
+
+When `context/preferences.md` exists, this is a redo: ask only which
+settings the user wants to change. Otherwise copy
+`global/PREFERENCES.example.md` there and drop its comment. Then walk the
+user through its five settings, one numbered question each, in their
+order: parallel work, models for small tasks, and the
+three review-density settings (session reviews, review rounds, phase-end
+review). For each, say what each choice does and whether it uses more
+or less usage, from the file's explanations: usage grows faster than the
+work as more subagents run in parallel, so sequential is the least; they
+can ask for Sonnet or Haiku for small tasks, while reviewer subagents always run on Opus to catch what a smaller model missed; and each review setting turned
+down saves usage and may let more slip through, turned up costs more and
+catches more. Tests and scripted runs always run. Mark each answer on its
+"Choice:" line (the global file's default when they skip one), and tell
+them a project can differ: its session records
+the override in that project's file. Commit the file in `context/`.
+
+## 8. Check it loads
 
 This session read its instructions when it started, so it can't show the
 change. Ask the user to open a new session in any folder and ask it: "What
@@ -189,7 +209,7 @@ When it doesn't name them, check that `~/.claude/CLAUDE.md` is the
 symlink and that `global/USER.md` is where the import line in
 `global/CLAUDE.md` says.
 
-## 8. Working with sessions
+## 9. Working with sessions
 
 Tell them how, from `README.md`'s "Working with sessions": open a
 session in a project's folder for work there, or anywhere to ask "what
