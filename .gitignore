@@ -1,8 +1,11 @@
 .DS_Store
-# The private side: the user's profile, their machine, and the main
-# agent's own repo. Each is the user's alone and never shared.
+# The private side: the user's profile, their machine, and the context
+# repo of notes about their projects. Each is the user's alone and never
+# shared. projects/ is the context repo's old name, before CHANGES.md
+# moves it.
 global/USER.md
 global/MACHINE.md
+context/
 projects/
 # The user's own skills that stay private.
 skills/frontend-design/

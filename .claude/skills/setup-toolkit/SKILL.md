@@ -1,13 +1,14 @@
 ---
 name: setup-toolkit
-description: Sets up this toolkit for a new user, or redoes their private side. Use when someone has just cloned the repo, asks what it is or how to install it, wants to set it up, or wants to rewrite their profile or machine notes, whether they run it from Claude Code or through Claude Duet. Explains the repo, the main agent and how the files relate to the user, checks what is already in ~/.claude, interviews the user for their private profile (global/USER.md) and machine notes (global/MACHINE.md), makes the symlinks and the projects/ repo, and ends with how to use the main agent from Claude Code or Claude Duet.
+description: Sets up this toolkit for a new user, or redoes their private side. Use when someone has just cloned the repo, asks what it is or how to install it, wants to set it up, or wants to rewrite their profile or machine notes, whether they run it from Claude Code or through Claude Duet. Explains the repo, how sessions work and how the files relate to the user, checks what is already in ~/.claude, interviews the user for their private profile (global/USER.md) and machine notes (global/MACHINE.md), makes the symlinks and the private context/ repo, and ends with how to work in sessions and ask "what waits on me?" from Claude Code or Claude Duet.
 ---
 
 # Setting up the toolkit
 
 A conversation with the person who just cloned this repo. It ends with
 their profile and machine notes written in their words, `~/.claude`
-pointing into the repo, and them knowing how to use their main agent.
+pointing into the repo, their private `context/` repo made, and them
+knowing how sessions work and how to ask where things stand.
 `README.md` at the repo root is the reference; this skill is the order to
 go through it in.
 
@@ -26,13 +27,13 @@ Before explaining anything, look, so the explanation fits what you find:
   `~/.claude/skills`: missing, a symlink (to where), or a real file or
   folder. Read what is there. The symlinks replace both, so their content
   needs a home first (step 5).
-- **The private files.** Whether `global/USER.md` and `global/MACHINE.md`
-  exist. When they do, this is a redo: read them, and in the interview ask
+- **The private files.** Whether `global/USER.md`, `global/MACHINE.md`
+  and `context/` exist, or an older `projects/` folder in place of
+  `context/`. When they do, this is a redo: read them, and in the interview ask
   only what the user wants to change.
 - **The machine.** That it is a Mac, and whether Claude Code runs in the
   desktop app (`CLAUDE_CODE_ENTRYPOINT` and `CLAUDE_CODE_DESKTOP_APP_VERSION`
-  in the environment say so). The main agent is a Claude Code session
-  with the desktop app's session tools. Ask whether they also use Claude
+  in the environment say so). Ask whether they also use Claude
   Duet as a front door from their phone. Without the desktop app, say
   what that leaves: the global file, the skills and the `agent/` files
   still work, run by hand.
@@ -47,14 +48,16 @@ In a few short paragraphs, in conversation, from `README.md`:
 - **What it is:** a way of working where the user talks a project through
   with Claude, then Claude builds, checks and reviews it while they are
   away, and they steer from what they see.
-- **The main agent and work sessions:** every conversation the user
-  opens is the main agent: a Code-tab session, or one Claude Duet starts
-  for them in the toolkit's folder. It loads the `main-agent` skill,
-  answers from its tools and from the notes in `projects/`, and writes
-  there only what the tools can't tell the next conversation. It starts a work
-  session in a project's folder for each piece of work. The user talks to
-  a project's session directly to start a project and for design
-  conversations.
+- **Sessions:** every session works in its own project, the folder the
+  user opens it in or the project they name, and spreads parallel work
+  over subagents; no session starts another. The user opens a session
+  wherever they want work done, at the Mac or from their phone, talks a
+  new project through there (`start-project`), and the same session
+  builds it.
+- **Asking where things stand:** any session answers "what waits on
+  me?" or "where do my projects stand?" with the `what-waits-on-me`
+  skill, which reads the notes in `context/` and reports without
+  changing them.
 - **How the files relate to the user:**
   - the global file is about working with "the user", whoever that is,
     and is the same for everyone who uses the toolkit;
@@ -62,10 +65,11 @@ In a few short paragraphs, in conversation, from `README.md`:
     reads it at start, imported by the global file; it is private;
   - their machine notes are what sessions check before asking them a
     machine fact; private;
-  - `projects/` is the main agent's notes about their projects, shared
-    by every conversation, its own local git repo; private. Its
-    `standing.md` holds their standing OKs, which change only when they
-    say so;
+  - `context/` is the sessions' notes about their projects, its own
+    private git repo apart from the toolkit: one file per project, which
+    the session working there keeps current, and an index,
+    `context/README.md`, saying what lives where. Its `standing.md`
+    holds their standing OKs, which change only when they say so;
   - each project's `agent/` holds that project's intent, plan and their
     reports; the intent changes only with their agreement.
 - **What needs them:** changing a project's intent, unrecoverable
@@ -157,13 +161,23 @@ ln -s ~/Projects/davids-tools/global/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s ~/Projects/davids-tools/skills ~/.claude/skills
 ```
 
+Then the context repo. When an old `projects/` folder exists, follow
+`CHANGES.md` instead, which moves it with its history.
+
 ```bash
-mkdir -p ~/Projects/davids-tools/projects && git -C ~/Projects/davids-tools/projects init
+mkdir -p ~/Projects/davids-tools/context/projects && git -C ~/Projects/davids-tools/context init
 ```
 
+Copy `global/CONTEXT.example.md` to `context/README.md`, drop its comment,
+and set "Toolkit changes seen" to the date of the newest entry in
+`CHANGES.md`, so a new user isn't told about changes from before they
+arrived. Write `context/now.md` and `context/standing.md` as the index
+describes them, each a heading and a line saying what it holds, and
+commit the three in `context/`.
+
 Check each with `ls -la ~/.claude` and `git -C ~/Projects/davids-tools
-check-ignore global/USER.md global/MACHINE.md projects/now.md
-projects/standing.md`, which must list all four: the private side stays out of the repo.
+check-ignore global/USER.md global/MACHINE.md context/README.md`, which
+must list all three: the private side stays out of the repo.
 
 ## 7. Check it loads
 
@@ -175,14 +189,14 @@ When it doesn't name them, check that `~/.claude/CLAUDE.md` is the
 symlink and that `global/USER.md` is where the import line in
 `global/CLAUDE.md` says.
 
-## 8. Using the main agent
+## 8. Working with sessions
 
-Tell them how, from `README.md`'s "Using the main agent": any new
-conversation is the main agent, and the first one sets up `projects/`.
-When they use Claude Duet, walk them through the README's "Using Claude
-Duet": Duet needs no setup and doesn't read the files; it answers what
-the session tools show, and for anything that needs files or git it
-starts a Claude Code main-agent session in the toolkit's folder, which
-they start by pressing Start. Give them the example request in a code
+Tell them how, from `README.md`'s "Working with sessions": open a
+session in a project's folder for work there, or anywhere to ask "what
+waits on me?" or to start a project. When they use Claude Duet, walk
+them through the README's "Using Claude Duet": Duet needs no setup and
+doesn't read the files; it answers what the session tools show, and for
+anything that needs files or git it starts a Claude Code session in the
+right folder, which they start by pressing Start. Give them the example request in a code
 block they can copy. Then the setup is done: recap what was written
 where, and that every private file stays out of git.

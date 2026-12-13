@@ -13,8 +13,7 @@ justify.
 
 ## When
 
-- Run it when the user asks for one, in their own message or in a brief
-  that quotes them.
+- Run it when the user asks for one.
 - A session never starts one on its own, since a pass that follows from
   idle work loops: its fixes leave the work idle again.
 - The phase-end `/code-review high <base>..HEAD` in the global file is a
@@ -22,7 +21,7 @@ justify.
 
 ## Step 1: the pass
 
-1. **Pick the area.** Take the one the brief names. When it names none,
+1. **Pick the area.** Take the one the user names. When they name none,
    pick by risk: the code that changed most lately (`git log --stat`), code
    near one of the user's reports in `agent/reports/`, or code they are
    about to use (the plan's next items). One area per pass.
@@ -57,7 +56,7 @@ justify.
   for the user.
 - The fix commits get the loop's review and no `/code-review`, since that
   would be another pass.
-- Then the session goes on with the rest of its brief. When everything left
+- Then the session goes on with the rest of its work. When everything left
   waits on the user, its recap says which area it reviewed and why, what it
   built, what waits in the plan and what waits on them, and it stops.
 - Another pass runs when the user asks for another.
