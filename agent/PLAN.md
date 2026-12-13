@@ -189,6 +189,12 @@ repo.
   inside it; check-then-move without it let two sessions hold at once.
   A run also records its command's pid, so a hard-killed wrapper whose
   command still runs keeps the machine.
+  Note: the third and last review round still found a break that could
+  clear a hold renewed in the same instant. Rather than patch the token
+  check again, the approach changed: the whole stale judgement now
+  happens inside the guard, so a break acts only on what it has just
+  judged there. Not reviewed again after that change; the scratch suite
+  passes.
 - [x] Global file: "Heavy work and the machine lock" says what is heavy,
   what runs freely, and how to wait politely.
 - [ ] Exercised across real sessions: two projects' checks queue behind

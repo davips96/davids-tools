@@ -83,8 +83,9 @@ stale_reason() {
       # Live while the wrapper or its command runs: a hard-killed wrapper
       # can leave its command running.
       hpid=$(field pid "$owner") cpid=$(field pid "$HELD/child")
-      [ -n "$hpid" ] && [ "$(pid_start "$hpid")" = "$(field pidstart "$owner")" ] && return
-      [ -n "$cpid" ] && [ "$(pid_start "$cpid")" = "$(field pidstart "$HELD/child")" ] && return
+      hstart=$(field pidstart "$owner") cstart=$(field pidstart "$HELD/child")
+      [ -n "$hpid" ] && [ -n "$hstart" ] && [ "$(pid_start "$hpid")" = "$hstart" ] && return
+      [ -n "$cpid" ] && [ -n "$cstart" ] && [ "$(pid_start "$cpid")" = "$cstart" ] && return
       echo "its process ($hpid) is gone"
       ;;
     hold)
@@ -113,8 +114,11 @@ with_guard() {
     tries=$(( tries + 1 ))
     # Guarded steps take milliseconds; a guard older than 10 s was left by
     # a killed process.
-    if [ $(( tries % 50 )) -eq 0 ] && [ $(( $(now) - $(mtime "$GUARD") )) -gt 10 ]; then
-      rmdir "$GUARD" 2>/dev/null
+    if [ $(( tries % 50 )) -eq 0 ] && [ $(( $(now) - $(mtime "$GUARD") )) -gt 10 ] &&
+      mv "$GUARD" "$GUARD.stale.$$" 2>/dev/null; then
+      # Moved aside first, so a guard someone just took goes back to them.
+      if [ $(( $(now) - $(mtime "$GUARD.stale.$$") )) -gt 10 ]; then rmdir "$GUARD.stale.$$"
+      else mv "$GUARD.stale.$$" "$GUARD" 2>/dev/null || rmdir "$GUARD.stale.$$"; fi
     fi
     sleep 0.1
   done
@@ -125,9 +129,12 @@ with_guard() {
 
 # Clears a stale holder. Takes the reason and the token of the holder
 # judged stale, read before judging, so a break never clears a newer one.
+# Without --force (a third argument), the holder is judged stale again
+# inside the guard, so a hold renewed or a lock taken meanwhile stays.
 break_held() { with_guard break_guarded "$@"; }
 break_guarded() {
   [ -d "$HELD" ] && [ "$(field token "$HELD/owner")" = "$2" ] || return 0
+  [ -n "${3:-}" ] || [ -n "$(stale_reason)" ] || return 0
   desc=$(describe_holder)
   mv "$HELD" "$LOCK_DIR/broken.$$" 2>/dev/null || return 0
   rm -rf "$LOCK_DIR/broken.$$"
@@ -140,7 +147,8 @@ prune_queue() {
   for qe in "$QUEUE"/*; do
     [ -f "$qe" ] || continue
     qpid=$(field pid "$qe")
-    [ -n "$qpid" ] && [ "$(pid_start "$qpid")" = "$(field pidstart "$qe")" ] || rm -f "$qe"
+    qstart=$(field pidstart "$qe")
+    [ -n "$qpid" ] && [ -n "$qstart" ] && [ "$(pid_start "$qpid")" = "$qstart" ] || rm -f "$qe"
   done
 }
 
@@ -199,7 +207,9 @@ acquire() {
     fi
     first=$(ls "$QUEUE" | sort | head -n 1)
     if [ ! -d "$HELD" ] && [ "$first" = "$(basename "$entry")" ] && mkdir "$HELD" 2>/dev/null; then
-      write_owner "$mode" "$until"
+      # A break that slipped in before the owner file was written took the
+      # lock away: back in line.
+      write_owner "$mode" "$until" 2>/dev/null || continue
       rm -f "$entry"
       trap - INT TERM HUP
       log "take $(project): $LABEL ($mode, session $(echo "$OWNER_KEY" | cut -c1-8))"
@@ -226,13 +236,12 @@ acquire() {
 # run or hold whose lock was cleared never frees its successor's.
 release_held() { with_guard release_guarded "$1"; }
 release_guarded() {
-  [ -d "$HELD" ] && [ "$(field token "$HELD/owner")" = "$1" ] || return 0
+  [ -d "$HELD" ] && [ "$(field token "$HELD/owner")" = "$1" ] || return 1
   owner="$HELD/owner"
   since=$(field since "$owner") proj=$(field project "$owner") lab=$(field label "$owner")
-  if mv "$HELD" "$LOCK_DIR/released.$$" 2>/dev/null; then
-    rm -rf "$LOCK_DIR/released.$$"
-    log "release $proj: $lab after $(ago "${since:-$(now)}")"
-  fi
+  mv "$HELD" "$LOCK_DIR/released.$$" 2>/dev/null || return 1
+  rm -rf "$LOCK_DIR/released.$$"
+  log "release $proj: $lab after $(ago "${since:-$(now)}")"
 }
 
 # Renews this session's hold, only while it is still the given token's.
@@ -322,8 +331,8 @@ case $cmd in
       say "a run of this session holds the machine; it releases when its command ends (stop the command to free it sooner)."
       exit 1
     fi
-    release_held "$(field token "$HELD/owner")"
-    say "released the machine."
+    if release_held "$(field token "$HELD/owner")"; then say "released the machine."
+    else say "this session's hold was already gone (cleared or released); nothing released."; fi
     ;;
   status)
     quiet=""; [ "${1:-}" = -q ] && quiet=1
@@ -347,7 +356,7 @@ case $cmd in
     judged=$(field token "$HELD/owner")
     reason=$(stale_reason)
     if [ -n "$reason" ]; then break_held "$reason" "$judged"
-    elif [ "${1:-}" = --force ]; then break_held "forced by session $(echo "$OWNER_KEY" | cut -c1-8) from $(project)" "$judged"
+    elif [ "${1:-}" = --force ]; then break_held "forced by session $(echo "$OWNER_KEY" | cut -c1-8) from $(project)" "$judged" force
     else
       say "the holder is live: $(describe_holder). Check its process is really hung, then '$ML break --force'."
       exit 1

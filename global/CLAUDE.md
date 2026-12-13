@@ -195,12 +195,14 @@ spells it out.
   and `machine-lock log` the recent takes, releases and breaks. Say in
   the progress line when a wait starts, with who holds the machine.
 - **A stale holder clears itself:** the next waiter clears a run whose
-  wrapper and command are both gone, a hold whose lease ran out, or anything from before
-  a restart. A live holder that looks hung (far past its usual time)
+  wrapper and command are both gone, a hold whose lease ran out, or
+  anything from before a restart. A live holder that looks hung (far past its usual time)
   goes only after you check its process is stuck, with
   `machine-lock break --force`, and the recap says so.
-- **To stop a heavy run early,** stop its background task; the run
-  releases the lock when its command ends.
+- **To stop a heavy run early,** stop its background task, then check
+  with `machine-lock status` that the machine is free: the run holds it
+  until its command has ended, so stop the command too if it is still
+  running.
 - **A hold doesn't keep the session's own subagents apart:** every run
   from the session goes straight through it, so under a hold give heavy
   steps to one subagent at a time.
