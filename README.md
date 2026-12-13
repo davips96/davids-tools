@@ -82,6 +82,8 @@ CHANGES.md                each version and what changed, for a session to tell y
 hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout to
                           origin/main, so a merged change is what the next session runs
 hooks/install.sh          adds that hook to ~/.claude/settings.json
+bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
+                          benchmarks, captures), so each runs with the machine to itself
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 agent/                    this repo's own intent and plan, in the shape every project uses

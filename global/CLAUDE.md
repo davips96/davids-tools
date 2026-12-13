@@ -154,6 +154,59 @@ failed call and its retry fold together.
   stop, list them, and run them once they say they have switched to
   their phone. Their standing word on windows, if any, wins.
 
+### Heavy work and the machine lock
+
+Sessions in different projects share one machine, and a check that runs
+beside another session's build runs slower and measures wrong. One
+machine-wide queue, `~/Projects/davids-tools/bin/machine-lock`, gives
+heavy work the machine to itself; light work never waits. It is not on
+`PATH`: `machine-lock` below is short for that full path, and every call
+spells it out.
+
+- **Heavy work runs under the lock:** builds, test suites, benchmarks
+  and timing checks, reference or replay checks, soaks, and windowed or
+  capture runs. A project's `CLAUDE.md` names its heavy commands.
+- **Light work runs freely:** reading, searching, planning, writing,
+  git, small edits, lint, and the user's own apps. So does a command
+  that takes a few seconds and measures nothing, such as a no-op
+  incremental build or one unit test.
+- **Wrap each heavy command:**
+  `~/Projects/davids-tools/bin/machine-lock run -l "<what>" -- <command>`
+  waits its turn, runs it, and releases however it ends, with the
+  command's exit status. Run it in the background and do light work
+  meanwhile; you are notified when it ends. In the foreground, the Bash
+  tool's timeout can kill it mid-wait or mid-command, so a killed run may
+  have left its command half done.
+- **When it gives up or is misused,** it prints a `machine-lock:` line
+  and exits 75 or 2, which a wrapped command may also return: read the
+  line to tell "never ran" from "ran and failed".
+- **For a sequence with judgment between steps** (a rebase, the whole
+  check, a re-record and a merge),
+  `~/Projects/davids-tools/bin/machine-lock hold -l "<what>"` takes it on
+  a 60-minute lease (`-f` sets whole minutes); run the steps, with
+  `machine-lock run` inside going straight through, and
+  `~/Projects/davids-tools/bin/machine-lock release` at the end. Hold
+  again before the lease runs out to renew it for the same length, since
+  an expired hold is cleared for the next waiter.
+- **When you would rather not wait,** `-w 0` tries once and exits 75
+  when the machine is busy (`-w` takes whole minutes): do light work and
+  try again later.
+- **`machine-lock status`** says who holds it, since when and who waits,
+  and `machine-lock log` the recent takes, releases and breaks. Say in
+  the progress line when a wait starts, with who holds the machine.
+- **A stale holder clears itself:** the next waiter clears a run whose
+  wrapper and command are both gone, a hold whose lease ran out, or
+  anything from before a restart. A live holder that looks hung (far past its usual time)
+  goes only after you check its process is stuck, with
+  `machine-lock break --force`, and the recap says so.
+- **To stop a heavy run early,** stop its background task, then check
+  with `machine-lock status` that the machine is free: the run holds it
+  until its command has ended, so stop the command too if it is still
+  running.
+- **A hold doesn't keep the session's own subagents apart:** every run
+  from the session goes straight through it, so under a hold give heavy
+  steps to one subagent at a time.
+
 ### Usage preferences
 
 - **The user's usage preferences set how much a session spends on
@@ -380,7 +433,8 @@ and check it, and points to `agent/`.
   workarounds are not.
 - Commit each verified change on its own, with a message that says what
   changed and why. Commit before every pause.
-- Run long builds and tests in the background and keep working. While a
+- Run long builds and tests in the background, under the machine lock
+  ("Heavy work and the machine lock"), and keep working. While a
   check is running on a binary, wait for it to finish before rebuilding, or
   build into a separate folder: a rebuild under a running check swaps the
   binary halfway and wastes its run.
