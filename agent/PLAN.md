@@ -11,6 +11,9 @@ and `CHANGES.md` tells the user what changed after a pull. Projects run
 on the `agent/` files, and the repo is ready to share: the user's
 profile, machine notes and `context/` are private and git-ignored.
 
+Phase 6 makes merged changes take effect at the next session: a
+SessionStart hook fast-forwards the checkout to `origin/main`.
+
 Next: the user's first tries, listed in Phase 5. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
 repo.
@@ -124,6 +127,19 @@ repo.
     without being told;
   - the old pinned main-agent conversation unpinned and archived by
     the user.
+
+## Phase 6: merged changes take effect right away
+
+- [x] `hooks/sync-toolkit.sh`, a SessionStart hook that fast-forwards the
+  checkout to `origin/main` when it is on a clean `main`, and says in a
+  line why when it can't; `hooks/install.sh` adds it to
+  `~/.claude/settings.json`. Setup and a `CHANGES.md` entry install it.
+  The global file: toolkit changes come from a worktree, and a session
+  that opens a toolkit PR fast-forwards the checkout once it merges.
+  Note: checked in a sandbox for each case (behind, `CHANGES.md` changed,
+  local changes, untracked file in the way, other branch, ahead,
+  diverged, offline over HTTPS and SSH, detached, no checkout, and a
+  git-ignored private file that origin now tracks, which it keeps).
 
 ## Later
 

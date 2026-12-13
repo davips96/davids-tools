@@ -9,6 +9,26 @@ from before the IDs (such as `2026-12-13`) counts as that date's `.1`. Do
 the new entries' steps, oldest first, tell the user what changed in their terms, then set that
 line to the newest entry's ID and commit it in `context/`.
 
+## 2026-12-13.3: merged changes take effect at the next session
+
+**Tell the user:**
+
+- When you merge a change to the toolkit on GitHub, the next session
+  already runs it: every session now starts by bringing
+  `~/Projects/davids-tools` up to date with GitHub, with no pull by hand.
+- It only does that when the checkout is on `main` with no local
+  changes. Otherwise (local changes, another branch, offline) it leaves
+  it alone and the session says why.
+- A session that opens a toolkit PR checks it at the end of its work and
+  brings the checkout up to date once you have merged it.
+
+**Steps,** each skipped when already done:
+
+1. Run `~/Projects/davids-tools/hooks/install.sh`, which adds the sync
+   hook to `~/.claude/settings.json` once and leaves the rest as it is.
+2. Check it with `jq .hooks.SessionStart ~/.claude/settings.json`: an
+   entry runs `hooks/sync-toolkit.sh`.
+
 ## 2026-12-13.2: usage preferences for subagents and reviews
 
 **Tell the user:**

@@ -238,11 +238,27 @@ failed call and its retry fold together.
 - **When `context/README.md` is missing, or its "Toolkit changes seen"
   line names an entry below the top of the toolkit's `CHANGES.md`,** do
   the new entries' steps, tell the user in their terms what changed, set
-  the line to the top entry's ID, and commit in `context/`. A pull or a merge of the
-  toolkit is the usual moment to look. The first session to notice does
+  the line to the top entry's ID, and commit in `context/`. The sync's
+  line at session start saying `CHANGES.md` has new entries, or a pull
+  or merge of the toolkit, is the usual moment to look. The first session to notice does
   it; a session that finds `context/` mid-change waits a minute and
   looks again. These steps may touch every file in `context/`, the one
   exception to tidying being a toolkit session's job.
+- **The toolkit checkout follows `origin/main` by itself.** A
+  SessionStart hook, `hooks/sync-toolkit.sh`, fast-forwards
+  `~/Projects/davids-tools` when it is on a clean `main`, because
+  sessions load the global file and skills from that checkout. When it
+  can't (local changes, another branch, offline), it leaves a
+  "Toolkit sync:" line in the session's context: tell the user what
+  holds the checkout back when the work touches the toolkit.
+- **Change the toolkit from a worktree on its own branch,** so the
+  checkout stays on a clean `main` and keeps syncing, and so another
+  session's start never fast-forwards files under work in progress.
+- **A session that opens a PR on the toolkit checks it before its last
+  report.** Once merged, it runs `~/Projects/davids-tools/hooks/sync-toolkit.sh`
+  so the checkout runs the merged version, and says so; while the PR is
+  still open, the report says the next session start picks it up after
+  the merge.
 
 ## Project files
 

@@ -51,8 +51,12 @@ Don't make the symlinks or write their profile before that conversation.
   gets built; the same session then builds it.
 
 The global file's "Sessions, subagents and context" has the details.
-When this repo changes in a way you should know about, `CHANGES.md` says
-so, and the first session that pulls it tells you.
+Each session starts by fast-forwarding this checkout to `origin/main`
+(a hook, `hooks/sync-toolkit.sh`), so a change merged on GitHub is what
+the next session runs; it leaves the checkout alone, and says so, when
+it has local changes or is on another branch. When this repo changes in
+a way you should know about, `CHANGES.md` says so, and the first session
+that pulls it tells you.
 
 ## The files
 
@@ -71,6 +75,9 @@ global/PREFERENCES.example.md
                           the template for your usage preferences, with what each
                           choice costs
 CHANGES.md                what changed, for a session to tell you after it pulls
+hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout to
+                          origin/main, so a merged change is what the next session runs
+hooks/install.sh          adds that hook to ~/.claude/settings.json
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 agent/                    this repo's own intent and plan, in the shape every project uses
@@ -178,6 +185,19 @@ cp ~/Projects/davids-tools/global/PREFERENCES.example.md ~/Projects/davids-tools
 
 Mark a choice for each setting in it, drop its comment, and commit it in
 `context/`.
+
+```bash
+~/Projects/davids-tools/hooks/install.sh
+```
+
+That adds the sync hook to `~/.claude/settings.json` (it needs `jq`,
+which ships with recent macOS). By hand, add this entry to the `"hooks"` object there, or append its
+inner object to a `SessionStart` list you already have:
+
+```json
+"SessionStart": [{"matcher": "startup|resume", "hooks": [{"type": "command",
+  "command": "~/Projects/davids-tools/hooks/sync-toolkit.sh", "timeout": 20}]}]
+```
 
 Sessions read the global file when they start, so a session that was
 already open keeps the old one; open a new session to see the change.
