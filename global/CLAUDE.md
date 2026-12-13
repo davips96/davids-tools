@@ -160,7 +160,8 @@ Sessions in different projects share one machine, and a check that runs
 beside another session's build runs slower and measures wrong. One
 machine-wide queue, `~/Projects/davids-tools/bin/machine-lock`, gives
 heavy work the machine to itself; light work never waits. It is not on
-`PATH`, so call it by that full path.
+`PATH`: `machine-lock` below is short for that full path, and every call
+spells it out.
 
 - **Heavy work runs under the lock:** builds, test suites, benchmarks
   and timing checks, reference or replay checks, soaks, and windowed or
@@ -173,16 +174,20 @@ heavy work the machine to itself; light work never waits. It is not on
   `~/Projects/davids-tools/bin/machine-lock run -l "<what>" -- <command>`
   waits its turn, runs it, and releases however it ends, with the
   command's exit status. Run it in the background and do light work
-  meanwhile; you are notified when it ends. A foreground run whose wait
-  outlasts the Bash tool's timeout is killed, leaving the lock and the
-  queue clean, and has run nothing.
+  meanwhile; you are notified when it ends. In the foreground, the Bash
+  tool's timeout can kill it mid-wait or mid-command, so a killed run may
+  have left its command half done.
+- **When it gives up or is misused,** it prints a `machine-lock:` line
+  and exits 75 or 2, which a wrapped command may also return: read the
+  line to tell "never ran" from "ran and failed".
 - **For a sequence with judgment between steps** (a rebase, the whole
   check, a re-record and a merge),
   `~/Projects/davids-tools/bin/machine-lock hold -l "<what>"` takes it on
   a 60-minute lease (`-f` sets whole minutes); run the steps, with
   `machine-lock run` inside going straight through, and
-  `~/Projects/davids-tools/bin/machine-lock release` at the end. Hold again before the lease runs
-  out to renew it, since an expired hold is cleared for the next waiter.
+  `~/Projects/davids-tools/bin/machine-lock release` at the end. Hold
+  again before the lease runs out to renew it for the same length, since
+  an expired hold is cleared for the next waiter.
 - **When you would rather not wait,** `-w 0` tries once and exits 75
   when the machine is busy (`-w` takes whole minutes): do light work and
   try again later.
@@ -190,7 +195,7 @@ heavy work the machine to itself; light work never waits. It is not on
   and `machine-lock log` the recent takes, releases and breaks. Say in
   the progress line when a wait starts, with who holds the machine.
 - **A stale holder clears itself:** the next waiter clears a run whose
-  process is gone, a hold whose lease ran out, or anything from before
+  wrapper and command are both gone, a hold whose lease ran out, or anything from before
   a restart. A live holder that looks hung (far past its usual time)
   goes only after you check its process is stuck, with
   `machine-lock break --force`, and the recap says so.

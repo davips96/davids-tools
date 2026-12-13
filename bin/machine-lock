@@ -30,6 +30,8 @@ LOCK_DIR="${MACHINE_LOCK_DIR:-$HOME/.cache/davids-tools/machine-lock}"
 HELD="$LOCK_DIR/held"
 QUEUE="$LOCK_DIR/queue"
 HISTORY="$LOCK_DIR/history.log"
+GUARD="$LOCK_DIR/guard"
+ML=$(cd "$(dirname "$0")" 2>/dev/null && pwd)/machine-lock
 OWNER_KEY="${MACHINE_LOCK_OWNER:-${CLAUDE_CODE_SESSION_ID:-$(id -un)@manual}}"
 POLL="${MACHINE_LOCK_POLL:-5}"
 BUSY=75
@@ -42,6 +44,7 @@ pid_start() { LC_ALL=C TZ=UTC0 ps -o lstart= -p "$1" 2>/dev/null | sed 's/  */ /
 clock() { date -r "$1" +%H:%M 2>/dev/null || date -d "@$1" +%H:%M; }
 # How long since an epoch, in words: "40 s" or "12 min".
 ago() { d=$(( $(now) - $1 )); [ "$d" -lt 60 ] && echo "$d s" || echo "$(( d / 60 )) min"; }
+mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null || now; }
 field() { sed -n "s/^$1=//p" "$2" 2>/dev/null | head -n 1; }
 project() {
   common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) &&
@@ -65,7 +68,7 @@ stale_reason() {
   if [ ! -f "$owner" ]; then
     # Taken this instant and still writing its owner file, unless that was
     # long ago.
-    age=$(( $(now) - $(stat -f %m "$HELD" 2>/dev/null || stat -c %Y "$HELD" 2>/dev/null || now) ))
+    age=$(( $(now) - $(mtime "$HELD") ))
     [ "$age" -gt 60 ] && echo "it has no owner file"
     return
   fi
@@ -77,9 +80,12 @@ stale_reason() {
   fi
   case $(field mode "$owner") in
     run)
-      hpid=$(field pid "$owner")
-      [ -n "$hpid" ] && [ "$(pid_start "$hpid")" = "$(field pidstart "$owner")" ] ||
-        echo "its process ($hpid) is gone"
+      # Live while the wrapper or its command runs: a hard-killed wrapper
+      # can leave its command running.
+      hpid=$(field pid "$owner") cpid=$(field pid "$HELD/child")
+      [ -n "$hpid" ] && [ "$(pid_start "$hpid")" = "$(field pidstart "$owner")" ] && return
+      [ -n "$cpid" ] && [ "$(pid_start "$cpid")" = "$(field pidstart "$HELD/child")" ] && return
+      echo "its process ($hpid) is gone"
       ;;
     hold)
       [ "$(now)" -lt "$(field until "$owner")" ] ||
@@ -97,25 +103,36 @@ describe_holder() {
   echo "$desc, session $(field session "$owner" | cut -c1-8))"
 }
 
-# Clears a stale holder atomically: only one of several waiters wins the mv.
-# Takes the reason and the token of the holder judged stale, read before
-# judging, so a break never clears a newer holder.
-break_held() {
-  reason=$1 judged=$2
+# Runs "$@" under the guard, a second short-lived lock that every step
+# removing the lock or rewriting its owner takes. Only those steps remove
+# a held lock, so once a step has re-checked the token inside the guard,
+# the lock it checked can't be swapped for another before it acts.
+with_guard() {
+  tries=0
+  until mkdir "$GUARD" 2>/dev/null; do
+    tries=$(( tries + 1 ))
+    # Guarded steps take milliseconds; a guard older than 10 s was left by
+    # a killed process.
+    if [ $(( tries % 50 )) -eq 0 ] && [ $(( $(now) - $(mtime "$GUARD") )) -gt 10 ]; then
+      rmdir "$GUARD" 2>/dev/null
+    fi
+    sleep 0.1
+  done
+  "$@"; rc=$?
+  rmdir "$GUARD" 2>/dev/null
+  return $rc
+}
+
+# Clears a stale holder. Takes the reason and the token of the holder
+# judged stale, read before judging, so a break never clears a newer one.
+break_held() { with_guard break_guarded "$@"; }
+break_guarded() {
+  [ -d "$HELD" ] && [ "$(field token "$HELD/owner")" = "$2" ] || return 0
   desc=$(describe_holder)
-  [ "$(field token "$HELD/owner")" = "$judged" ] || return 0
   mv "$HELD" "$LOCK_DIR/broken.$$" 2>/dev/null || return 0
-  if [ "$(field token "$LOCK_DIR/broken.$$/owner")" != "$judged" ]; then
-    # Another waiter cleared it first and the next holder took it in
-    # between: give that holder its lock back.
-    if [ ! -d "$HELD" ] && mv "$LOCK_DIR/broken.$$" "$HELD" 2>/dev/null; then return 0; fi
-    rm -rf "$LOCK_DIR/broken.$$"
-    log "warning: a lock was taken while $desc was being restored; two holders may overlap"
-    return 0
-  fi
   rm -rf "$LOCK_DIR/broken.$$"
-  log "break $desc: $reason"
-  say "cleared the holder, $desc: $reason."
+  log "break $desc: $1"
+  say "cleared the holder, $desc: $1."
 }
 
 # Drops queue entries whose waiting process is gone (killed, shell closed).
@@ -149,14 +166,18 @@ write_owner() {
     echo "pidstart=$(pid_start $$)"
     echo "since=$(now)"
     echo "until=$until"
+    echo "lease=$LEASE"
     echo "boot=$(boot_id)"
     echo "token=$TOKEN"
   } >"$HELD/owner.tmp" && mv "$HELD/owner.tmp" "$HELD/owner"
 }
 
+# Written beside the queue and moved in whole, so a pruner never reads half
+# an entry.
 write_entry() {
   { echo "pid=$$"; echo "pidstart=$(pid_start $$)"; echo "label=$LABEL"
-    echo "project=$(project)"; echo "session=$OWNER_KEY"; } >"$entry"
+    echo "project=$(project)"; echo "session=$OWNER_KEY"; } >"$LOCK_DIR/entry.$$" &&
+    mv "$LOCK_DIR/entry.$$" "$entry"
 }
 
 # Waits its turn, then takes the lock. Returns 1 when -w ran out.
@@ -201,12 +222,12 @@ acquire() {
   done
 }
 
-# Gives the lock back. With a token, only when the lock is still that
-# token's, so a run whose lock was broken never frees its successor's.
-release_held() {
-  [ -d "$HELD" ] || return 0
+# Gives the lock back, only while it is still the given token's, so a
+# run or hold whose lock was cleared never frees its successor's.
+release_held() { with_guard release_guarded "$1"; }
+release_guarded() {
+  [ -d "$HELD" ] && [ "$(field token "$HELD/owner")" = "$1" ] || return 0
   owner="$HELD/owner"
-  [ -n "${1:-}" ] && [ "$(field token "$owner")" != "$1" ] && return 0
   since=$(field since "$owner") proj=$(field project "$owner") lab=$(field label "$owner")
   if mv "$HELD" "$LOCK_DIR/released.$$" 2>/dev/null; then
     rm -rf "$LOCK_DIR/released.$$"
@@ -214,8 +235,14 @@ release_held() {
   fi
 }
 
+# Renews this session's hold, only while it is still the given token's.
+renew_guarded() {
+  [ -d "$HELD" ] && [ "$(field token "$HELD/owner")" = "$1" ] || return 1
+  sed "s/^until=.*/until=$2/" "$HELD/owner" >"$HELD/owner.tmp" && mv "$HELD/owner.tmp" "$HELD/owner"
+}
+
 parse_opts() {
-  LABEL="" WAIT="" LEASE=60
+  LABEL="" WAIT="" LEASE=""
   while [ $# -gt 0 ]; do
     case $1 in
       -l|-w|-f) [ $# -ge 2 ] || die "$1 needs a value" ;;
@@ -253,6 +280,8 @@ case $cmd in
     # command too, and the lock goes back however it ends.
     "$@" <&0 &
     child=$!
+    { echo "pid=$child"; echo "pidstart=$(pid_start "$child")"; } >"$HELD/child.tmp" &&
+      mv "$HELD/child.tmp" "$HELD/child"
     trap 'kill -TERM "$child" 2>/dev/null' INT TERM HUP
     status=0
     wait "$child" || status=$?
@@ -266,15 +295,22 @@ case $cmd in
   hold)
     parse_opts "$@"
     [ -n "$LABEL" ] || LABEL="a held sequence"
-    until=$(( $(now) + LEASE * 60 ))
     if nested; then
       [ "$(field mode "$HELD/owner")" = hold ] || { say "inside a run that holds the machine; nothing to take."; exit 0; }
-      sed "s/^until=.*/until=$until/" "$HELD/owner" >"$HELD/owner.tmp" && mv "$HELD/owner.tmp" "$HELD/owner"
-      say "renewed this session's hold to $(clock "$until")."
-      exit 0
+      # A renewal keeps the hold's own lease unless -f names a new one.
+      [ -n "$LEASE" ] || LEASE=$(field lease "$HELD/owner")
+      until=$(( $(now) ${LEASE:+ + LEASE * 60} ))
+      [ -n "$LEASE" ] || until=$(( $(now) + 3600 ))
+      if with_guard renew_guarded "$(field token "$HELD/owner")" "$until"; then
+        say "renewed this session's hold to $(clock "$until")."
+        exit 0
+      fi
+      say "this session's hold was cleared before it could be renewed; taking the machine again."
     fi
+    [ -n "$LEASE" ] || LEASE=60
+    until=$(( $(now) + LEASE * 60 ))
     acquire hold "$until" || exit $BUSY
-    say "holding the machine to $(clock "$until"); 'machine-lock release' when done, 'machine-lock hold' again to renew."
+    say "holding the machine to $(clock "$until"); '$ML release' when done, '$ML hold' again to renew."
     ;;
   release)
     [ -d "$HELD" ] || { say "the machine is free; nothing to release."; exit 0; }
@@ -286,7 +322,7 @@ case $cmd in
       say "a run of this session holds the machine; it releases when its command ends (stop the command to free it sooner)."
       exit 1
     fi
-    release_held
+    release_held "$(field token "$HELD/owner")"
     say "released the machine."
     ;;
   status)
@@ -299,7 +335,7 @@ case $cmd in
       [ -n "$quiet" ] && exit 1
       echo "Held by $(describe_holder)."
       reason=$(stale_reason)
-      [ -n "$reason" ] && echo "  Stale: $reason; the next waiter clears it, or 'machine-lock break'."
+      [ -n "$reason" ] && echo "  Stale: $reason; the next waiter clears it, or '$ML break'."
     fi
     for qn in $(ls "$QUEUE" | sort); do
       qe="$QUEUE/$qn"
@@ -313,7 +349,7 @@ case $cmd in
     if [ -n "$reason" ]; then break_held "$reason" "$judged"
     elif [ "${1:-}" = --force ]; then break_held "forced by session $(echo "$OWNER_KEY" | cut -c1-8) from $(project)" "$judged"
     else
-      say "the holder is live: $(describe_holder). Check its process is really hung, then 'machine-lock break --force'."
+      say "the holder is live: $(describe_holder). Check its process is really hung, then '$ML break --force'."
       exit 1
     fi
     ;;

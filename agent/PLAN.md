@@ -184,6 +184,11 @@ repo.
   stopping its command, a dead waiter pruned.
   Note: plain `sh` has no locals; a helper's loop variable once
   overwrote the waiter's own queue entry and wedged the queue.
+  Note: steps that remove the lock or rewrite its owner (break, release,
+  renew) take a second, millisecond guard and re-check the holder's token
+  inside it; check-then-move without it let two sessions hold at once.
+  A run also records its command's pid, so a hard-killed wrapper whose
+  command still runs keeps the machine.
 - [x] Global file: "Heavy work and the machine lock" says what is heavy,
   what runs freely, and how to wait politely.
 - [ ] Exercised across real sessions: two projects' checks queue behind
