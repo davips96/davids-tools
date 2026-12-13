@@ -344,7 +344,7 @@ case $cmd in
     if [ ! -d "$HELD" ]; then
       [ -n "$quiet" ] && exit 0
       if [ -n "$(ls "$QUEUE")" ]; then
-        echo "The machine is free; the first waiter takes it within $POLL s."
+        echo "The machine is free; the first waiter takes it within about $POLL s."
       else
         echo "The machine is free."
       fi
