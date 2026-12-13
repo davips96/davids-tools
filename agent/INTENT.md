@@ -48,6 +48,9 @@ code. Two kinds of attempt showed where this breaks:
   starts, extends or onboards a project, with the base for each project's
   review skill; `tech-debt-pass` for a review of existing code when the
   user asks.
+- **A machine lock** (`bin/machine-lock`): one queue across every
+  session on the machine, so heavy, timing-sensitive work runs alone
+  while light work carries on.
 - **A setup skill** (`.claude/skills/setup-toolkit/`, run from this repo)
   that explains the toolkit, interviews the user for their profile and
   machine notes, and makes the symlinks.

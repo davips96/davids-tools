@@ -15,7 +15,9 @@ Phase 6 makes merged changes take effect at the next session: a
 SessionStart hook fast-forwards the checkout to `origin/main`. Phase 7
 gives the toolkit semantic versions, starting at 1.0.0 for the first
 release with `CHANGES.md`, and ships 1.2.0 with a 20-second
-`what-waits-on-me`.
+`what-waits-on-me`. Phase 8 (1.3.0) gives heavy work, such as builds,
+test suites and timing checks, a machine-wide queue
+(`bin/machine-lock`), so a session doing it has the Mac to itself.
 
 Next: the user's first tries, listed in Phase 5. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
@@ -167,6 +169,26 @@ repo.
   me?" from the phone reads in about 20 seconds and leads with the
   quickest win; the next session after the merge tells the user they
   went from 1.1.0 to 1.2.0.
+
+## Phase 8: heavy work gets the machine to itself (1.3.0)
+
+- [x] `bin/machine-lock`: one machine-wide FIFO queue (atomic `mkdir`
+  under `~/.cache/davids-tools/machine-lock`), with `run` for one
+  command, `hold`/`release` for a sequence on a lease, `-w` to give up
+  (exit 75), `status`, `log` and `break`. A holder goes stale when its
+  process is gone (pid and start time, so a reused pid doesn't count),
+  its lease ran out, or the Mac restarted; the next waiter clears it.
+  Runs nest inside the session's own hold or an outer run. Exercised in a
+  scratch folder: queue order, give-up, hold and renew, nesting, the
+  three stale cases, a refused live break, a killed run releasing and
+  stopping its command, a dead waiter pruned.
+  Note: plain `sh` has no locals; a helper's loop variable once
+  overwrote the waiter's own queue entry and wedged the queue.
+- [x] Global file: "Heavy work and the machine lock" says what is heavy,
+  what runs freely, and how to wait politely.
+- [ ] Exercised across real sessions: two projects' checks queue behind
+  each other on the Mac, and a project with its own check lock has
+  switched to this one.
 
 ## Later
 

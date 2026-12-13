@@ -38,6 +38,35 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.3.0 · 2026-12-13.5: heavy work gets the machine to itself
+
+**Tell the user:**
+
+- Sessions now share one machine-wide queue for heavy work. A session
+  about to build, run a test suite, benchmark, time something or capture
+  a window waits its turn, then has the Mac to itself, so its timings
+  aren't skewed by another session building beside it. Reading,
+  planning and writing carry on freely meanwhile.
+- A waiting session says who holds the machine and since when. Ask any
+  session "who has the machine?" for the holder and the queue.
+- A lock left behind by a crashed or closed session, an expired hold or
+  a restart clears itself; a session clears a live one only after
+  checking it is really stuck, and tells you.
+- A project with its own check lock (such as one under `.git/`) moves to
+  the machine-wide one in its next session there, noted in its context
+  file; until then the two locks don't see each other.
+
+**Steps,** each skipped when already done:
+
+1. For each project file in `context/projects/` whose project keeps its
+   own lock for checks (its `CLAUDE.md` or tool docs describe one), add
+   under what waits on the user: "Switch this project's check lock to
+   the toolkit's `machine-lock` (global file, "Heavy work and the
+   machine lock"): name its heavy commands in `CLAUDE.md` and retire the
+   per-repo lock. Its next session here does it." Commit in `context/`.
+2. In `context/README.md`, set `Toolkit version seen: 1.3.0`, and
+   commit it in `context/`.
+
 ## 1.2.0 · 2026-12-13.4: versions, and a status answer that reads in 20 seconds
 
 **Tell the user:**
