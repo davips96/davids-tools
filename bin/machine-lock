@@ -38,7 +38,7 @@ say() { echo "machine-lock: $*" >&2; }
 die() { say "$*"; exit 2; }
 now() { date +%s; }
 boot_id() { sysctl -n kern.boottime 2>/dev/null | sed -n 's/.*sec = \([0-9]*\).*/\1/p' || true; }
-pid_start() { ps -o lstart= -p "$1" 2>/dev/null | sed 's/  */ /g; s/^ //; s/ $//'; }
+pid_start() { LC_ALL=C TZ=UTC0 ps -o lstart= -p "$1" 2>/dev/null | sed 's/  */ /g; s/^ //; s/ $//'; }
 clock() { date -r "$1" +%H:%M 2>/dev/null || date -d "@$1" +%H:%M; }
 # How long since an epoch, in words: "40 s" or "12 min".
 ago() { d=$(( $(now) - $1 )); [ "$d" -lt 60 ] && echo "$d s" || echo "$(( d / 60 )) min"; }
@@ -58,7 +58,8 @@ log() {
 mkdir -p "$QUEUE" 2>/dev/null ||
   die "can't write $LOCK_DIR (a sandbox may block it); set MACHINE_LOCK_DIR to a writable folder shared by every session."
 
-# Why the holder is stale, or nothing when it is live.
+# Why the holder is stale, or nothing when it is live. Callers run it in
+# $(...), a subshell, so they read the holder's token themselves first.
 stale_reason() {
   owner="$HELD/owner"
   if [ ! -f "$owner" ]; then
@@ -68,7 +69,12 @@ stale_reason() {
     [ "$age" -gt 60 ] && echo "it has no owner file"
     return
   fi
-  [ "$(field boot "$owner")" = "$(boot_id)" ] || { echo "the Mac restarted since it was taken"; return; }
+  # kern.boottime shifts a little when the clock is stepped; a restart
+  # moves it by far more than two minutes.
+  hboot=$(field boot "$owner") cboot=$(boot_id)
+  if [ -n "$hboot" ] && [ -n "$cboot" ] && [ $(( cboot - hboot )) -gt 120 ]; then
+    echo "the Mac restarted since it was taken"; return
+  fi
   case $(field mode "$owner") in
     run)
       hpid=$(field pid "$owner")
@@ -85,21 +91,29 @@ stale_reason() {
 
 describe_holder() {
   owner="$HELD/owner"
-  [ -f "$owner" ] || { echo "a session taking it right now"; return; }
+  [ -f "$owner" ] || { echo "a holder with no owner file yet"; return; }
   desc="$(field project "$owner"): $(field label "$owner") ($(field mode "$owner") since $(clock "$(field since "$owner")"), $(ago "$(field since "$owner")")"
   [ "$(field mode "$owner")" = hold ] && desc="$desc, lease to $(clock "$(field until "$owner")")"
   echo "$desc, session $(field session "$owner" | cut -c1-8))"
 }
 
 # Clears a stale holder atomically: only one of several waiters wins the mv.
+# Takes the reason and the token of the holder judged stale, read before
+# judging, so a break never clears a newer holder.
 break_held() {
-  reason=$1
+  reason=$1 judged=$2
   desc=$(describe_holder)
-  if mv "$HELD" "$LOCK_DIR/broken.$$" 2>/dev/null; then
-    rm -rf "$LOCK_DIR/broken.$$"
-    log "break $desc: $reason"
-    say "cleared the holder, $desc: $reason."
+  [ "$(field token "$HELD/owner")" = "$judged" ] || return 0
+  mv "$HELD" "$LOCK_DIR/broken.$$" 2>/dev/null || return 0
+  if [ "$(field token "$LOCK_DIR/broken.$$/owner")" != "$judged" ]; then
+    # Another waiter cleared it first and the next holder took it in
+    # between: give that holder its lock back.
+    mv "$LOCK_DIR/broken.$$" "$HELD" 2>/dev/null || rm -rf "$LOCK_DIR/broken.$$"
+    return 0
   fi
+  rm -rf "$LOCK_DIR/broken.$$"
+  log "break $desc: $reason"
+  say "cleared the holder, $desc: $reason."
 }
 
 # Drops queue entries whose waiting process is gone (killed, shell closed).
@@ -138,19 +152,27 @@ write_owner() {
   } >"$HELD/owner.tmp" && mv "$HELD/owner.tmp" "$HELD/owner"
 }
 
+write_entry() {
+  { echo "pid=$$"; echo "pidstart=$(pid_start $$)"; echo "label=$LABEL"
+    echo "project=$(project)"; echo "session=$OWNER_KEY"; } >"$entry"
+}
+
 # Waits its turn, then takes the lock. Returns 1 when -w ran out.
 acquire() {
   mode=$1 until=$2
   entry="$QUEUE/$(now)-$$"
-  { echo "pid=$$"; echo "pidstart=$(pid_start $$)"; echo "label=$LABEL"
-    echo "project=$(project)"; echo "session=$OWNER_KEY"; } >"$entry"
+  write_entry
   trap 'rm -f "$entry"; exit 130' INT TERM HUP
   start=$(now) last_note=0
   while :; do
     prune_queue
+    # Pruned by mistake (a ps hiccup): rewrite it under the same name, so
+    # it keeps its place in line.
+    [ -f "$entry" ] || write_entry
     if [ -d "$HELD" ]; then
+      judged=$(field token "$HELD/owner")
       reason=$(stale_reason)
-      [ -n "$reason" ] && break_held "$reason"
+      [ -n "$reason" ] && break_held "$reason" "$judged"
     fi
     first=$(ls "$QUEUE" | sort | head -n 1)
     if [ ! -d "$HELD" ] && [ "$first" = "$(basename "$entry")" ] && mkdir "$HELD" 2>/dev/null; then
@@ -194,9 +216,14 @@ parse_opts() {
   LABEL="" WAIT="" LEASE=60
   while [ $# -gt 0 ]; do
     case $1 in
+      -l|-w|-f) [ $# -ge 2 ] || die "$1 needs a value" ;;
+    esac
+    case $1 in
       -l) LABEL=$2; shift 2 ;;
-      -w) WAIT=$2; shift 2 ;;
-      -f) LEASE=$2; shift 2 ;;
+      -w|-f)
+        case $2 in ''|*[!0-9]*) die "$1 takes whole minutes, not '$2'" ;; esac
+        [ "$1" = -w ] && WAIT=$2 || LEASE=$2
+        shift 2 ;;
       --) shift; break ;;
       -*) die "unknown option $1 (see the top of $0)" ;;
       *) break ;;
@@ -227,7 +254,11 @@ case $cmd in
     trap 'kill -TERM "$child" 2>/dev/null' INT TERM HUP
     status=0
     wait "$child" || status=$?
-    while kill -0 "$child" 2>/dev/null; do wait "$child" || status=$?; done
+    # A status above 128 can be our trap interrupting wait: wait again
+    # while the command still runs.
+    while [ "$status" -gt 128 ] && kill -0 "$child" 2>/dev/null; do
+      status=0; wait "$child" || status=$?
+    done
     exit "$status"
     ;;
   hold)
@@ -235,6 +266,7 @@ case $cmd in
     [ -n "$LABEL" ] || LABEL="a held sequence"
     until=$(( $(now) + LEASE * 60 ))
     if nested; then
+      [ "$(field mode "$HELD/owner")" = hold ] || { say "inside a run that holds the machine; nothing to take."; exit 0; }
       sed "s/^until=.*/until=$until/" "$HELD/owner" >"$HELD/owner.tmp" && mv "$HELD/owner.tmp" "$HELD/owner"
       say "renewed this session's hold to $(clock "$until")."
       exit 0
@@ -246,6 +278,10 @@ case $cmd in
     [ -d "$HELD" ] || { say "the machine is free; nothing to release."; exit 0; }
     if [ "$(field session "$HELD/owner")" != "$OWNER_KEY" ]; then
       say "the machine is held by $(describe_holder), not this session; nothing released."
+      exit 1
+    fi
+    if [ "$(field mode "$HELD/owner")" != hold ]; then
+      say "a run of this session holds the machine; it releases when its command ends (stop the command to free it sooner)."
       exit 1
     fi
     release_held
@@ -270,9 +306,10 @@ case $cmd in
     ;;
   break)
     [ -d "$HELD" ] || { say "the machine is free; nothing to break."; exit 0; }
+    judged=$(field token "$HELD/owner")
     reason=$(stale_reason)
-    if [ -n "$reason" ]; then break_held "$reason"
-    elif [ "${1:-}" = --force ]; then break_held "forced by session $(echo "$OWNER_KEY" | cut -c1-8) from $(project)"
+    if [ -n "$reason" ]; then break_held "$reason" "$judged"
+    elif [ "${1:-}" = --force ]; then break_held "forced by session $(echo "$OWNER_KEY" | cut -c1-8) from $(project)" "$judged"
     else
       say "the holder is live: $(describe_holder). Check its process is really hung, then 'machine-lock break --force'."
       exit 1

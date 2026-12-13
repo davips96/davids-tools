@@ -52,9 +52,10 @@ had no versions before 1.0.0, the first release with this file.
 - A lock left behind by a crashed or closed session, an expired hold or
   a restart clears itself; a session clears a live one only after
   checking it is really stuck, and tells you.
-- A project with its own check lock (such as one under `.git/`) moves to
-  the machine-wide one in its next session there, noted in its context
-  file; until then the two locks don't see each other.
+- A project that already keeps its own lock for checks gets a note in
+  what waits on you: OK the switch to the machine-wide lock in a session
+  in that project, which then makes it. Until then the two locks don't
+  see each other.
 
 **Steps,** each skipped when already done:
 
@@ -62,8 +63,9 @@ had no versions before 1.0.0, the first release with this file.
    own lock for checks (its `CLAUDE.md` or tool docs describe one), add
    under what waits on the user: "Switch this project's check lock to
    the toolkit's `machine-lock` (global file, "Heavy work and the
-   machine lock"): name its heavy commands in `CLAUDE.md` and retire the
-   per-repo lock. Its next session here does it." Commit in `context/`.
+   machine lock"): name its heavy commands in its `CLAUDE.md` and retire
+   the per-repo lock. Once the user OKs it in a session in this project,
+   that session makes the switch." Commit in `context/`.
 2. In `context/README.md`, set `Toolkit version seen: 1.3.0`, and
    commit it in `context/`.
 

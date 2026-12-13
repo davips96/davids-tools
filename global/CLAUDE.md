@@ -159,7 +159,8 @@ failed call and its retry fold together.
 Sessions in different projects share one machine, and a check that runs
 beside another session's build runs slower and measures wrong. One
 machine-wide queue, `~/Projects/davids-tools/bin/machine-lock`, gives
-heavy work the machine to itself; light work never waits.
+heavy work the machine to itself; light work never waits. It is not on
+`PATH`, so call it by that full path.
 
 - **Heavy work runs under the lock:** builds, test suites, benchmarks
   and timing checks, reference or replay checks, soaks, and windowed or
@@ -168,19 +169,22 @@ heavy work the machine to itself; light work never waits.
   git, small edits, lint, and the user's own apps. So does a command
   that takes a few seconds and measures nothing, such as a no-op
   incremental build or one unit test.
-- **Wrap each heavy command:** `machine-lock run -l "<what>" -- <command>`
+- **Wrap each heavy command:**
+  `~/Projects/davids-tools/bin/machine-lock run -l "<what>" -- <command>`
   waits its turn, runs it, and releases however it ends, with the
-  command's exit status. A wait can outlast the Bash tool's timeout, so
-  run it in the background and do light work meanwhile; you are notified
-  when it ends.
+  command's exit status. Run it in the background and do light work
+  meanwhile; you are notified when it ends. A foreground run whose wait
+  outlasts the Bash tool's timeout is killed, leaving the lock and the
+  queue clean, and has run nothing.
 - **For a sequence with judgment between steps** (a rebase, the whole
   check, a re-record and a merge), `machine-lock hold -l "<what>"` takes
-  it on a 60-minute lease (`-f` sets the minutes); run the steps, with
+  it on a 60-minute lease (`-f` sets whole minutes); run the steps, with
   `machine-lock run` inside going straight through, and
   `machine-lock release` at the end. Hold again before the lease runs
   out to renew it, since an expired hold is cleared for the next waiter.
 - **When you would rather not wait,** `-w 0` tries once and exits 75
-  when the machine is busy: do light work and try again later.
+  when the machine is busy (`-w` takes whole minutes): do light work and
+  try again later.
 - **`machine-lock status`** says who holds it, since when and who waits,
   and `machine-lock log` the recent takes, releases and breaks. Say in
   the progress line when a wait starts, with who holds the machine.
@@ -189,9 +193,11 @@ heavy work the machine to itself; light work never waits.
   a restart. A live holder that looks hung (far past its usual time)
   goes only after you check its process is stuck, with
   `machine-lock break --force`, and the recap says so.
-- **Under a session's hold, its runs go straight through,** its
-  subagents' included, so a session hands out heavy steps inside one
-  hold one at a time.
+- **To stop a heavy run early,** stop its background task; the run
+  releases the lock when its command ends.
+- **A hold doesn't keep the session's own subagents apart:** every run
+  from the session goes straight through it, so under a hold give heavy
+  steps to one subagent at a time.
 
 ### Usage preferences
 
