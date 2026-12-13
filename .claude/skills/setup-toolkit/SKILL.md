@@ -177,9 +177,19 @@ arrived. Write `context/now.md` and `context/standing.md` as the index
 describes them, each a heading and a line saying what it holds, and
 commit the three in `context/`.
 
-Check each with `ls -la ~/.claude` and `git -C ~/Projects/davids-tools
-check-ignore global/USER.md global/MACHINE.md context/README.md`, which
-must list all three: the private side stays out of the repo.
+Then the sync, a SessionStart hook in `~/.claude/settings.json` that
+fast-forwards the checkout to `origin/main` whenever a session starts,
+so a change merged on GitHub is what the next session runs. It adds
+itself once, leaving the user's other settings as they are:
+
+```bash
+~/Projects/davids-tools/hooks/install.sh
+```
+
+Check the links with `ls -la ~/.claude` and the hook with `jq .hooks
+~/.claude/settings.json`. Then `git -C ~/Projects/davids-tools
+check-ignore global/USER.md global/MACHINE.md context/README.md` must
+list all three: the private side stays out of the repo.
 
 ## 7. Usage preferences
 
