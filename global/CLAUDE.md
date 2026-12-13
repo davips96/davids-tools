@@ -69,14 +69,15 @@ keeps them recoverable.
   questions so they can answer each in one line. Each question carries
   what it is about, what each option means and the numbers that bear on
   it, never a pointer into a file such as the plan, which they often
-  can't open from where they read. In the Code tab, the
-  main agent asks with a mid-turn question card instead while the user is
-  on their phone (see the `main-agent` skill).
+  can't open from where they read. In the Code tab, while the user is
+  on their phone, ask with a mid-turn question card instead.
 - While they are away, a question that blocks no work waits for their
   return: list it in the recap, since a card or a turn-ending question
   reaches them wherever they are.
 - Ask them for small hands-on steps (starting an app, recording something,
   trying a build) the moment one would save a workaround.
+- When a command will bring up a prompt they must answer (a password, a
+  signing dialog), tell them in a line just before it runs.
 - Keep screenshots and recordings of the work in the project, and say in the
   recap what there is to see, with each file's path, so whoever relays the
   recap can send them; show them when they ask.
@@ -97,52 +98,151 @@ open. So give each chart call a line of text right before it and text right
 after it, with no tool call on either side, and check its data first: a
 failed call and its retry fold together.
 
-## Sessions and memory
+## Sessions, subagents and context
 
-### The main agent
+### Sessions
 
-- **Every conversation the user opens is the main agent:** a session in
-  the desktop app's Code tab, in any folder or none, or a Claude Code
-  session that Claude Duet started for them in `~/Projects/davids-tools`.
-  A session that another session started with a brief is a work session.
-- **The main agent loads the `main-agent` skill before it answers.** It
-  holds how to answer from the tools and `projects/`, what to record
-  there, how to start, check and archive work sessions, where the user
-  is, and how Claude Duet fits in. Work sessions skip it.
-
-### Work sessions
-
-- **Work sessions** do the work inside projects. Each starts in the
-  project's folder with a brief: the task, what it is for, and the user's
-  words quoted verbatim wherever they bear on it. A session's role
-  (digging into the docs, planning, building) is whatever its brief asks
-  for. A session that builds runs the build, check and review loop with
-  its reviewer as a subagent. It keeps going across tasks and phases until
-  something waits on the user, unless its brief sets an earlier end, and
-  it updates the top of `agent/PLAN.md` at each phase boundary.
-- **A work session's report outlives the conversation that started it.**
-  Its turn end reaches that conversation as a note, but the user may have
-  moved on to another conversation by then. So the session's last message
-  names what it did, what it verified and what waits on the user, with
-  the context to answer each question, and the top of `agent/PLAN.md`
-  says the same.
+- **Every session works in its own project:** the folder the user opened
+  it in, or the project their request names, worked on with absolute
+  paths.
+- **A session does the work it is asked for itself,** with subagents for
+  the parallel parts. The user opens a session wherever they want work
+  done, at the Mac or from their phone.
 - **One writer per project at a time.** The session working in a project
-  writes its `agent/` and ticks the plan in its own commits, and runs
+  writes its `agent/`, ticks the plan in its own commits, and runs
   whatever writes into the project: a version bump, a date in
-  `agent/PLAN.md`, a capture run that saves its frames there. New work
-  for it arrives as a message, taken in when its turn ends. When parallel
-  writers in one project are really needed, each gets its own worktree.
-  Subagents report; the session that owns the file writes it.
-- **A project's `CLAUDE.md`, review skill and settings change from inside
-  that project.** A session changes them itself when the slip is its own
-  (see "Build, check, review"). The app has a session decline such an edit
-  when another session asks for it, and the user's approval quoted in a
-  message doesn't count; the change waits for a conversation the user
-  opens in that project's folder.
-- **A session told to queue windowed runs** runs headless checks as usual
-  and queues each run that opens a window while it does everything else.
-  When only queued runs are left, it stops and lists them in its turn-end
-  report, and runs them once told the user has switched to their phone.
+  `agent/PLAN.md`, a capture run that saves its frames there.
+- **Before working in another project, check that no session is working
+  there:** the session tools list the running sessions and their
+  folders. When one is, send it the request as a message quoting the
+  user, and it takes it in when its turn ends. That message is the one
+  way sessions reach each other.
+- **Parallel work goes to subagents.** A session spreads independent
+  pieces (reading widely, building parts that touch different files,
+  reviewing) over subagents, as many at once as the "Parallel work"
+  preference allows, and keeps their conclusions. Subagents
+  report; the session writes the files. When two subagents must change
+  the project at once, each works in its own worktree and the session
+  merges their branches.
+- **A session that builds** runs the build, check and review loop with
+  its reviewer as a subagent, as often as the user's usage preferences
+  say. It keeps going across tasks and phases
+  until something waits on the user, and updates the top of
+  `agent/PLAN.md` at each phase boundary.
+- **A session's report outlives it.** The user may read it hours later,
+  on their phone or through Claude Duet, which reads transcripts but
+  can't open files. So the last message names what it did, what it
+  verified and what waits on the user, with the context to answer each
+  question; the top of `agent/PLAN.md` says the same, and so does the
+  project's file in `context/`.
+- **A project's `CLAUDE.md`, review skill and settings change from a
+  session in that project.** A session changes them itself when the slip
+  is its own (see "Build, check, review"). A session working elsewhere
+  that finds one needs a change queues the wording under what waits on
+  the user in that project's file in `context/`, for them to OK in a
+  session in that project.
+- **Know where the user is, at the Mac or on their phone,** before a run
+  that opens a window, since it lands on the screen they read at the
+  Mac. Go by a place they named in this sitting, recorded in `context/`
+  (its index says where). A new sitting starts when a few hours have
+  passed or when they open with their greeting; then ask, unless they
+  lead with where they are.
+- **When the user names where they are,** record it with the time where
+  the context index says, so parallel sessions don't each ask.
+- **While the user is at the Mac,** run headless checks as usual and
+  queue each run that opens a window. When only queued runs are left,
+  stop, list them, and run them once they say they have switched to
+  their phone. Their standing word on windows, if any, wins.
+
+### Usage preferences
+
+- **The user's usage preferences set how much a session spends on
+  subagents and reviews:** their defaults in `context/preferences.md`,
+  and a project's overrides in the "Preferences" section of its file in
+  `context/projects/`.
+- **Read both at the start,** before the first subagent or review. The
+  project's setting wins where it names one, and a preference wins over
+  a round count or phase-end rule written into a project's review
+  skill.
+- **They govern the work that spends tokens on judgment:** reading code,
+  reviewing, testing by hand, taking and looking at screenshots.
+  Deterministic checks (unit tests, lint, scripted runs) always run.
+- **Parallel work** follows the "Parallel work" setting: sequential means
+  the session works alone or with one subagent at a time; otherwise run
+  at most the number of subagents at once it names.
+- **Small, well-defined subagent tasks** (finding where something lives,
+  a mechanical edit, a summary) run on the model the "Models for small
+  tasks" setting names.
+- **Reviewer subagents always run on Opus,** to catch what a smaller
+  model may have missed. The phase-end review's findings go to one, so
+  they get an Opus check too.
+- **Reviews** follow the three "Review density" settings: how often a
+  session reviews and checks its work by hand, how many rounds a review
+  runs, and whether the phase-end review runs.
+- **A setting with no choice marked** follows these defaults: sequential,
+  the session's model, standard session reviews, up to 3 rounds,
+  phase-end review on.
+- **When `context/preferences.md` is missing,** the `CHANGES.md` entry
+  that brings it asks the user; until then, the defaults above hold.
+- **When the user asks what a setting does, or to change one,** explain
+  it from `global/PREFERENCES.example.md`, whose wording says what each
+  choice costs, and record their choice in the file it belongs to: their
+  defaults, or the project's "Preferences" section.
+
+### Context
+
+- **`~/Projects/davids-tools/context/` holds what the tools can't give
+  back,** so no session depends on another's memory: the user's words
+  (answers, decisions, standing OKs), quoted and dated; what waits on
+  them, with enough to answer it from the file alone; results a session
+  worked out that a later one would otherwise redo (a check's verdict, a
+  measured number, an expiry date, which commit was verified); dated
+  reminders. What a tool returns on request (a commit list, a file's
+  contents) stays in the tools.
+- **Its `README.md` is the index:** what lives where. Read it before
+  reading or writing anything else there. `context/` is its own private
+  git repo, apart from the toolkit repo, so its history stays private
+  and a cut line stays recoverable.
+- **Each session keeps its project's file current,** one file per
+  project (`context/projects/<name>.md` unless the index says
+  otherwise): read it at the start, and record as things settle (status
+  as last verified, what waits on the user, their words about the
+  project), so the next session and the status report pick up from it.
+- **Write small, commit narrow.** Parallel sessions share the repo: read a
+  file right before editing it, change only the lines that settled, and
+  commit only the files you changed, right after
+  (`git -C ~/Projects/davids-tools/context commit -- <file>`, with a
+  `git add <file>` first when the file is new). When git
+  reports its lock taken, wait a moment and commit again. When another
+  session's edit to the same file lands first, keep both.
+- **The standing word changes only on the user's word,** given in the
+  session that writes it: their standing OKs across projects, and the
+  standing words in a project's file alike. No session trims, rewords or moves an entry on
+  its own judgment, even one that looks stale: ask the user instead.
+- **A reminder leaves when it is delivered:** the session that gives it
+  to the user removes it in the same step, and a past one that no longer
+  applies goes the same way.
+- **The layout is advice.** Organize `context/` around what the user
+  needs; when a session changes where something lives, it updates the
+  index in the same commit, since the status skill reads by it.
+- **Status questions** ("what waits on me?", "where do my projects
+  stand?") load the `what-waits-on-me` skill, which reads `context/` and
+  reports without writing.
+- **Tidying `context/` across projects** (reshaping, cutting stale lines
+  in files beyond your own project) is the job of a session in the
+  toolkit repo.
+- The built-in memory index stays a pointer to where things live.
+
+### Toolkit changes
+
+- **When `context/README.md` is missing, or its "Toolkit changes seen"
+  line names an entry below the top of the toolkit's `CHANGES.md`,** do
+  the new entries' steps, tell the user in their terms what changed, set
+  the line to the top entry's ID, and commit in `context/`. A pull or a merge of the
+  toolkit is the usual moment to look. The first session to notice does
+  it; a session that finds `context/` mid-change waits a minute and
+  looks again. These steps may touch every file in `context/`, the one
+  exception to tidying being a toolkit session's job.
 
 ## Project files
 
@@ -184,13 +284,18 @@ and check it, and points to `agent/`.
    stop drawing while their window is covered.
 4. **Build, check, review.** Each task is verified with the project's
    checks, then reviewed by a reviewer subagent using the project's review
-   skill. The loop ends when the review has no findings its bar says need a
-   change. When three rounds in a row still have such findings, rethink the
-   approach instead of looping on, note the new approach in the plan, and
+   skill, as often as the "Session reviews" preference says. A round is a
+   review and the fixes for its findings. The loop ends when a review has
+   no findings its bar says need a change, or when the rounds the "Review
+   rounds" preference allows are used up: N rounds means N reviews. With
+   one round, fix its findings, run the deterministic checks and move on.
+   With more, when the last allowed round's review still has such
+   findings, rethink the approach instead of fixing them, note the new approach in the plan, and
    mention it in the recap. A finding that keeps coming back is fixed at
    its source, by the session that meets it: the review skill, a lint
    rule, or the project's `CLAUDE.md`.
-5. **A phase ends with `/code-review high`.** As the phase's final check,
+5. **A phase ends with `/code-review high`** when the "Phase-end review"
+   preference is on. As the phase's final check,
    run Claude Code's built-in review over the phase's commits:
    `/code-review high <base>..HEAD`, with `<base>` the commit before the
    phase began. It catches what per-task reviews miss across a phase, but
@@ -278,14 +383,14 @@ work.
   when it is about a situation a skill covers; this file when every session
   in every project needs it; the user's profile when it is about them
   rather than the work. A cross-project lesson learned in a project goes
-  in the session's report, or straight into the lessons queue in
-  `projects/davids-tools.md` when the user opened that conversation
-  themselves (the `main-agent` skill says what happens to the queue).
+  into the lessons queue in the toolkit's file in `context/`
+  (`context/projects/davids-tools.md`), where a session in the toolkit
+  repo folds it in.
 - This repo is written from lessons, never naming the user or their
   projects, so it can be shared. Facts about the user go in their
   profile, and facts about their machine in `global/MACHINE.md`. Facts
   about one project go in that project's own files, and its file in
-  `projects/` points there.
+  `context/` points there.
 
 ## Writing standard
 

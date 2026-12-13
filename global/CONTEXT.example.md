@@ -1,0 +1,41 @@
+# Context
+
+The user's private notes about their projects, kept by every session:
+what the tools can't give back. The global file (`global/CLAUDE.md`,
+"Context") says what goes here and how to write it; this index says
+where it lives. Read it first.
+
+<!--
+This is the template. setup-toolkit copies it to context/README.md, in a
+private git repo at ~/Projects/davids-tools/context, and sets the ID
+below. Sessions reshape the layout around the user's needs and keep this
+index in step, in the same commit.
+-->
+
+Toolkit changes seen: [ID of the newest entry in CHANGES.md]
+
+## What lives where
+
+- **`projects/<name>.md`, one per project:** its status as last verified,
+  what waits on the user (under a heading that says so), what is in
+  flight, the user's words about that project alone, its usage
+  preferences where they differ from the defaults (under "Preferences"),
+  and pointers into the project's `agent/`. The session working in a project keeps its
+  file current. The toolkit's own file holds the lessons queue.
+- **`now.md`, across projects and short-lived:** where the user is in
+  this sitting, with the time, and dated reminders that belong to no one
+  project.
+- **`preferences.md`, the user's usage preferences:** their defaults for
+  parallel work, models for small tasks and review density, with what
+  each choice costs.
+- **`standing.md`, the user's standing word:** each OK or instruction
+  about how to work, across projects, quoted and dated. It changes only
+  when the user gives, changes or revokes one, in their words.
+
+## Advice on the layout
+
+These are defaults, not rules. One file per project keeps parallel
+sessions out of each other's way, so a fact about one project goes in its
+file rather than a shared one. Add a file or a folder when the user's
+needs call for one (logs a project keeps, a topic that spans projects),
+and name it here.

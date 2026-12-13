@@ -2,18 +2,18 @@
 
 ## Where things stand
 
-The toolkit is in use, and Phase 4 is written with first tries pending:
-every conversation the user opens is the main agent, in Claude Code, and
-Claude Duet is the front door from the phone that starts one when files
-are involved. Projects run on the `agent/` files, and the lessons from use
-are folded into the global file and the skills. The repo is ready to
-share: the user's profile, their machine notes and `projects/` are private
-and git-ignored, the tracked files name no person or project, and the
-`setup-toolkit` skill sets up a newcomer.
+The toolkit is in use, and Phase 5 is written with first tries pending:
+the main agent is gone. Every session works in its own project and
+spreads parallel work over subagents; the notes moved from `projects/` to
+the private `context/` repo, one file per project behind an index; any
+session answers "what waits on me?" with the `what-waits-on-me` skill;
+and `CHANGES.md` tells the user what changed after a pull. Projects run
+on the `agent/` files, and the repo is ready to share: the user's
+profile, machine notes and `context/` are private and git-ignored.
 
-Phase 4 is written but not yet exercised: the next step is the user's
-first tries, listed there. Otherwise the next session starts on "Later"
-below, or on whatever lesson is queued for this repo.
+Next: the user's first tries, listed in Phase 5. Otherwise the next
+session starts on "Later" below, or on whatever lesson is queued for this
+repo.
 
 ## Phase 1: the first write (done)
 
@@ -83,18 +83,47 @@ below, or on whatever lesson is queued for this repo.
   file goes from about 26.5 KB to about 17 KB for every work session.
 - [x] `main-agent-succession` retired: with no long conversation, there
   is nothing to hand over.
+- [x] Superseded by Phase 5 before the user tried it: the main agent
+  went away, so its first tries no longer apply.
+
+## Phase 5: sessions in their own projects, and `context/`
+
+- [x] The global file: every session works in its own project, does the
+  work itself and starts no other sessions; parallel work goes to
+  subagents. The old main agent's jobs are redistributed: recording goes
+  to each project's session, status questions to `what-waits-on-me`,
+  tidying `context/` to a toolkit session, windowed runs to every
+  session. The "build in place when you can't start a session" rule
+  goes with the `main-agent` skill.
+  Note: that rule only existed because every session was a main agent,
+  which showed the separate skill wasn't needed.
+- [x] `projects/` becomes `context/`, the same private git repo with its
+  history: project files in `context/projects/`, cross-project `now.md`
+  and `standing.md` at its top, and an index, `context/README.md`
+  (template `global/CONTEXT.example.md`). Its layout is advice.
+- [x] `what-waits-on-me` skill: reads only `context/` and reports.
+- [x] `CHANGES.md`, read against the index's "Toolkit changes seen"
+  entry ID; its first entry moves an old `projects/` to
+  `context/`. Setup makes `context/` and teaches the status skill.
+- [x] Usage preferences: five settings (parallel work, models for small
+  tasks, session reviews, review rounds, phase-end review), each
+  explained with what it costs, in `global/PREFERENCES.example.md`; the
+  user's defaults in `context/preferences.md`, a project's overrides in
+  its file. Deterministic checks always run; reviewer subagents always
+  on Opus. A setting with no choice marked follows the global file's
+  defaults. Setup,
+  start-project and a `CHANGES.md` entry ask for them.
 - [ ] Exercised by the user (written, not yet tried):
-  - a fresh Code-tab conversation answers "what waits on me?" from the
-    tools and `projects/` without being told where to look;
-  - the `main-agent` skill loads on its own in that conversation (its
-    description is the trigger, with the global file's pointer behind
-    it), and a work session leaves it unloaded;
-  - from Duet: asked to start a main-agent session in the toolkit's
-    folder with "what waits on me?", the session answers from the files
-    and Duet reads its closing message back; and whether that session can
-    start further sessions, or has to hand Duet a brief to start;
-  - the old pinned main agent unpinned and archived by the user once a
-    new conversation has shown it picks up from the files.
+  - sessions follow the chosen preferences: how many subagents at once,
+    small tasks on the chosen model, the review settings;
+  - a fresh session in any folder asked "what waits on me?" loads
+    `what-waits-on-me` on its own and reports from `context/`;
+  - from Duet: a session started in the toolkit's folder with the same
+    question, read back by Duet;
+  - a session in a project keeps its `context/projects/<name>.md` current
+    without being told;
+  - the old pinned main-agent conversation unpinned and archived by
+    the user.
 
 ## Later
 

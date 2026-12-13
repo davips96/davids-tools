@@ -43,38 +43,43 @@ code. Two kinds of attempt showed where this breaks:
 - **Machine facts:** macOS quirks that hold on any Mac (`global/MACOS.md`)
   and the user's own machine (`global/MACHINE.md`, private).
 - **Skills** (`skills/`, symlinked as `~/.claude/skills`), each carrying
-  knowledge for one situation: `main-agent` for how every conversation
-  the user opens answers, records and runs work sessions, loaded only by
-  those conversations; `start-project` for the conversation that
+  knowledge for one situation: `what-waits-on-me` for a status report
+  read from `context/`; `start-project` for the conversation that
   starts, extends or onboards a project, with the base for each project's
   review skill; `tech-debt-pass` for a review of existing code when the
   user asks.
 - **A setup skill** (`.claude/skills/setup-toolkit/`, run from this repo)
   that explains the toolkit, interviews the user for their profile and
   machine notes, and makes the symlinks.
-- **A `projects/` directory, its own local git repo** that this repo
-  ignores: the main agent's notes, one file per project, one for what is
-  live across projects and one for the user's standing OKs, shared by
-  every conversation.
+- **A `context/` directory, its own private git repo** that this repo
+  ignores: the sessions' notes about the user's projects, one file per
+  project so parallel sessions rarely touch the same file, an index
+  saying what lives where, and the user's standing OKs. Its layout is
+  advice that sessions reshape around the user's needs.
+- **Usage preferences** (template `global/PREFERENCES.example.md`, the
+  user's copy in `context/preferences.md`, project overrides in each
+  project's file): how much work runs in parallel, which model takes
+  small tasks, and how dense reviews are, each explained with what it
+  costs, so the user trades usage against quality knowingly.
+- **A `CHANGES.md`** that a session reads after pulling the toolkit, so
+  the user hears what changed and their private side follows.
 
 ## How it should feel to the user
 
-They open a new conversation, in Claude Code or through Claude Duet
-(which starts a Claude Code session), say "spin up
-the X project" or "where is X at?", and get a partner: both suggest,
-Claude pushes back on contradictions, and they have the final call. Then
-Claude runs the project, asks only what only they can answer, and keeps
-captures of the work for them to see when they ask. Every conversation
-they open is the main agent, and each one handles a question or a request,
-mostly about their Claude Code projects, then ends. It answers from what
-its tools show and from its notes, and writes down only what its tools
-can't show the next conversation: their words, what waits on them, and
-what was checked and how it came out. So no conversation grows long and
-expensive, and none has to remember what another one said. It starts the
-sessions that dig into a project, build it and review it. They hear from
-it when work starts and when it is done; the sessions are a black box they
-can open if they go digging. They talk to a project's session directly to
-start a project and for design conversations that change what gets built.
+They open a session in a project, in Claude Code or through Claude Duet
+(which starts a Claude Code session), say "spin up the X project" or
+"carry on with Y", and get a partner: both suggest, Claude pushes back on
+contradictions, and they have the final call. Then that session runs the
+project, spreading parallel work over subagents, asks only what only they
+can answer, and keeps captures of the work for them to see when they ask.
+Every session works in its own project and keeps that project's notes in
+`context/` current, writing down only what its tools can't show the next
+session: their words, what waits on them, and what was checked and how it
+came out. So no session has to remember what another one said, and none
+manages the others. When they want the big picture, any session answers
+"what waits on me?" from those notes. They talk to a project's session
+directly to start a project and for design conversations that change what
+gets built.
 
 ## Principles
 
@@ -98,17 +103,17 @@ start a project and for design conversations that change what gets built.
 ## Out of scope
 
 - Organizations of agents with roles and tiers.
-- Unattended-session machinery: with a main agent starting the work, a
-  session running without the user is the normal case.
-- One long-running main-agent conversation, and the handovers it needs
-  when its context wears out.
+- Unattended-session machinery: a session running without the user is
+  the normal case.
+- A session that manages other sessions, and the handovers a
+  long-running one needs when its context wears out.
 - Prescribed file layouts for planning and reporting.
 
 ## Done looks like
 
-The user opens a conversation whenever they need something, in Claude
-Code or through Claude Duet, starts and onboards projects in conversation with a
-project session, and builds through the main agent, and the global file,
-`main-agent` and `start-project` are enough for that without them explaining the
-workflow. A newcomer gets there from a clone and one run of
+The user opens a session wherever they need something, in Claude Code or
+through Claude Duet, starts, onboards and builds projects in conversation
+with that project's session, and asks any session what waits on them, and
+the global file, `what-waits-on-me` and `start-project` are enough for
+that without them explaining the workflow. A newcomer gets there from a clone and one run of
 `setup-toolkit`, run in Claude Code or started from Duet.

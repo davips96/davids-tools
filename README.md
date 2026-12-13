@@ -8,11 +8,10 @@ file, a few skills, and a shape for each project's planning files.
 
 It grew out of real projects, and the lessons those projects taught are
 written into the files. It assumes a **Mac** running Claude Code's
-**desktop app**: the main agent starts and messages other sessions through
-their session tools, and the machine notes are about macOS. **Claude
-Duet**, connected to the Mac, can be your front door from your phone: it
-starts a Claude Code session for anything that needs the files (see
-"Using Claude Duet").
+**desktop app**, and the machine notes are about macOS. **Claude Duet**,
+connected to the Mac, can be your front door from your phone: it starts a
+Claude Code session for anything that needs the files (see "Using Claude
+Duet").
 
 **If you are an agent reading this for a newcomer:** read this file, then
 run the setup skill in `.claude/skills/setup-toolkit/SKILL.md` with them.
@@ -20,32 +19,40 @@ Don't make the symlinks or write their profile before that conversation.
 
 ## How the work runs
 
-- **The main agent is whichever conversation you open.** There is no
-  one long thread to keep alive: you open a new conversation, ask a
-  question or ask for work, and it answers from its tools (which sessions
-  are running, a project's git history and plan) and from the notes in
-  `projects/`. What the tools can't tell the next conversation (your
-  answers and decisions, what waits on you, what was checked and how it
-  came out) it writes into `projects/`. Each conversation starts fresh,
-  so none of them grows long and expensive.
-- **It starts a work session** in a project's folder for each piece of
-  work, with a brief that quotes you. A work session leaves its report in
-  its last message and at the top of the project's plan, so any later
-  conversation can check it, record the result and tell you what needs
-  you.
-- **Work sessions** do the work inside projects: they dig into docs, plan,
-  or build. A building session runs a build, check and review loop with a
+- **Every session works in its own project:** the folder you open it in,
+  or the project you name. It does the work itself, digging into docs,
+  planning or building, and spreads parallel pieces over subagents. No
+  session starts another: you open a session wherever you want work done,
+  at the Mac or from your phone. One session writes in a project at a
+  time.
+- **A building session** runs a build, check and review loop with a
   reviewer subagent, and keeps going across tasks until something needs
-  you. One session writes in a project at a time.
+  you. It leaves its report in its last message, at the top of the
+  project's plan, and in the project's notes.
+- **The notes live in `context/`,** a private git repo beside this one:
+  one file per project, kept current by the session working there, with
+  what the tools can't tell the next session (your answers and
+  decisions, what waits on you, what was checked and how it came out).
+  Its `README.md` is the index of what lives where. One file per project
+  keeps parallel sessions out of each other's way.
+- **Ask any session "what waits on me?"** or "where do my projects
+  stand?": the `what-waits-on-me` skill reads `context/` and reports,
+  without changing it.
+- **You choose how much usage goes to subagents and reviews:** whether
+  work runs in sequence (the least usage) or in parallel and how wide,
+  whether small tasks go to Sonnet or Haiku (reviewer subagents stay on Opus), and
+  how dense reviews are: how often a session reviews and checks by hand,
+  how many rounds a review runs, and whether a phase ends with a review.
+  Turning a setting up catches more and costs more. Tests and scripted
+  runs always run. Your defaults are in `context/preferences.md`, and a
+  project can differ.
 - **You talk to a project's session directly** to start a project (the
   `start-project` skill) and for design conversations that change what
-  gets built. When you opened that conversation yourself, it is a main
-  agent too, so it keeps the notes in `projects/` up to date itself.
+  gets built; the same session then builds it.
 
-The `main-agent` skill has the details, and every main-agent
-conversation loads it: what goes in the notes, where you are (at the Mac
-or on your phone), which turns can start sessions, and how Claude Duet
-fits in. Work sessions don't load it, so they don't pay for it.
+The global file's "Sessions, subagents and context" has the details.
+When this repo changes in a way you should know about, `CHANGES.md` says
+so, and the first session that pulls it tells you.
 
 ## The files
 
@@ -53,12 +60,17 @@ fits in. Work sessions don't load it, so they don't pay for it.
 
 ```
 global/CLAUDE.md          the global file: how to work with the user, what needs their
-                          approval, sessions and memory, the agent/ files, how projects
+                          approval, sessions, subagents and context, the agent/ files, how projects
                           run, the writing standard. ~/.claude/CLAUDE.md links here.
 global/MACOS.md           macOS quirks that hold on any Mac (signing prompts, debugger
                           prompts, BSD sed, zsh, locked screens)
 global/USER.example.md    the template for your profile
 global/MACHINE.example.md the template for your machine notes
+global/CONTEXT.example.md the template for the index of your context/ repo
+global/PREFERENCES.example.md
+                          the template for your usage preferences, with what each
+                          choice costs
+CHANGES.md                what changed, for a session to tell you after it pulls
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 agent/                    this repo's own intent and plan, in the shape every project uses
@@ -74,8 +86,10 @@ global/USER.md      your profile: who you are, in your own words. The global fil
                     imports it, so every session reads it at start.
 global/MACHINE.md   facts about your machine: hardware, signing identities, which
                     tools are installed, how it behaves while you are away
-projects/           the main agent's notes, their own local git repo: one file per
-                    project, now.md for what is live across projects, and
+context/            the sessions' notes about your projects, their own private git
+                    repo: README.md (the index), projects/<name>.md one per
+                    project, now.md for where you are and dated reminders,
+                    preferences.md for your usage preferences, and
                     standing.md for your standing OKs, which change only when
                     you say so
 ```
@@ -107,7 +121,7 @@ shape.
 | Skill | Source | What it does |
 |---|---|---|
 | `setup-toolkit` | this repo | Explains the toolkit, interviews you for your profile and machine notes, and makes the symlinks. Run it from this repo's folder. |
-| `main-agent` | this repo | How the main agent answers, what it records in `projects/`, and how it starts, checks and archives work sessions; every conversation you open loads it |
+| `what-waits-on-me` | this repo | A status report across your projects, read from `context/`; loads when you ask "what waits on me?" or "where do my projects stand?" |
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
@@ -147,30 +161,41 @@ ln -s ~/Projects/davids-tools/skills ~/.claude/skills
 ```
 
 ```bash
-mkdir -p ~/Projects/davids-tools/projects && git -C ~/Projects/davids-tools/projects init
+mkdir -p ~/Projects/davids-tools/context/projects && git -C ~/Projects/davids-tools/context init
 ```
 
-Then fill in the two private files.
+```bash
+cp ~/Projects/davids-tools/global/CONTEXT.example.md ~/Projects/davids-tools/context/README.md
+```
+
+Then fill in the two private files, drop the index's comment and set its
+ID to the newest entry in `CHANGES.md`, and commit the index in
+`context/`. `now.md` and `standing.md` come as sessions need them.
+
+```bash
+cp ~/Projects/davids-tools/global/PREFERENCES.example.md ~/Projects/davids-tools/context/preferences.md
+```
+
+Mark a choice for each setting in it, drop its comment, and commit it in
+`context/`.
 
 Sessions read the global file when they start, so a session that was
 already open keeps the old one; open a new session to see the change.
 
-## Using the main agent
+## Working with sessions
 
-Open a new conversation whenever you have a question or something to get
-done: in the desktop app's Code tab, in any folder or none, or through
-Claude Duet (below). There is nothing to pin. The first time, ask it to
-set up `~/Projects/davids-tools/projects/` with a `now.md` and a
-`standing.md` in the shape the `main-agent` skill describes, and to commit
-them. After that, just ask: "where is the X project?", "spin up the Y
-project", "what waits on me?".
+Open a session whenever you have something to get done: in the desktop
+app's Code tab, in a project's folder for work there, or in any folder to
+ask "what waits on me?", "where is the X project?" or "spin up the Y
+project". There is nothing to pin. Each session keeps its project's notes
+in `context/` current, so the next one picks up from them.
 
 ## Using Claude Duet
 
 Claude Duet, connected to your Mac, is a front door you can reach from
-your phone. It needs no setup from this repo, and it doesn't act as the
-main agent itself: its main chat can't read or write files inside git
-checkouts on the Mac (so not this repo, `projects/` or your profile),
+your phone. It needs no setup from this repo, and it doesn't do the work
+itself: its main chat can't read or write files inside git
+checkouts on the Mac (so not this repo, `context/` or your profile),
 can't run git or commands, and doesn't load the global file. With account
 memory off, it also starts each conversation knowing nothing from the
 last.
@@ -183,17 +208,18 @@ routines. So:
 
 - **Ask Duet directly** what a session is doing or how its last turn
   ended; it reads that from the transcript.
-- **For anything that needs files or git** ("what waits on me?", "spin up
-  the X project", recording an answer), ask Duet to start a Claude Code
-  session in `~/Projects/davids-tools` with your request, for example:
+- **For anything that needs files or git,** ask Duet to start a Claude
+  Code session in the right folder with your request: the project's
+  folder for work on it, or `~/Projects/davids-tools` for a status
+  report, for example:
 
   ```
-  Start a Claude Code session in ~/Projects/davids-tools as my main agent, with this request: what waits on me?
+  Start a Claude Code session in ~/Projects/davids-tools with this request: what waits on me?
   ```
 
-  That session is the main agent: it loads the global file and the
-  `main-agent` skill, works from `projects/`, and ends with a closing
-  message that Duet can read back to you.
+  That session loads the global file and the `what-waits-on-me` skill,
+  reads `context/`, and ends with a closing message that Duet can read
+  back to you.
 - **To set up the toolkit from Duet,** ask it to start a Claude Code
   session in the clone that runs `/setup-toolkit`, and answer the
   interview there.

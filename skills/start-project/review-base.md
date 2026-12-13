@@ -15,14 +15,20 @@ adds its own code standards and its bar, and keeps the result in
   labelled **important** (the bar says it needs a change), **nit** (taste;
   noted, no new round) or **pre-existing** (older than the change; noted
   for the plan).
-- The loop ends when a round has no important findings. After three
-  rounds, the implementer rethinks the approach instead of patching on.
+- The loop ends when a round has no important findings, or when the
+  rounds the user's "Review rounds" preference allows are used up (the
+  global file's "Usage preferences" and "How projects run" say how).
+  With one round, the implementer fixes its findings and moves on; with
+  more, when the last allowed round's review still has important
+  findings, the implementer rethinks the approach instead of patching
+  on.
 - A finding the reviewer makes again and again is fixed at its source: this
   skill, a lint rule, or the project's `CLAUDE.md`.
 
 ## Findings from `/code-review`
 
-At each phase's end, and when reviewing existing code, the implementer
+At each phase's end when the "Phase-end review" preference is on, and
+when reviewing existing code, the implementer
 runs Claude Code's built-in `/code-review` and hands its findings to the
 reviewer. That review runs nothing and doesn't know this bar, so the
 reviewer checks each finding against the code and labels it as above.

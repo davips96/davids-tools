@@ -11,10 +11,11 @@ their decisions contradict each other or a step of logic doesn't hold. It
 ends when you understand the product well enough to plan and build it
 without asking them anything, and they have heard it read back.
 
-It runs in a session in the project's folder (an empty one for a new
-project) that the user talks to directly. Usually a main-agent
-conversation started it; sometimes the user opened it themselves. When the
-folder isn't a git repo yet, run `git init` first.
+It runs in a session the user talks to directly, in the project's folder
+(an empty one for a new project). When they ask from another folder, work
+in the project's folder with absolute paths; for a new project, create it
+under `~/Projects/`. When the folder isn't a git repo yet, run `git init`
+first.
 
 ## Three ways in
 
@@ -116,12 +117,13 @@ same commit, remove the draft mark, and commit.
   that the path is tracked: a local exclude can hide `.claude/`.
 - **The plan:** write `agent/PLAN.md` without the user, as the global file's
   "How projects run" describes. Its first phase builds the checks.
-- **Record the project in `projects/`** with where the plan starts. A
-  session the user opened is a main agent, so it writes
-  `projects/<name>.md` and the line in `projects/now.md` itself; a session
-  another conversation started says so in its turn-end report, for the
-  conversation that reads it to record, as the `main-agent` skill
-  describes.
+- **Record the project in `context/`** with where the plan starts: write
+  its file where the context index (`~/Projects/davids-tools/context/README.md`)
+  says project files live, so the status report finds it.
+- **Usage preferences:** ask whether this project should differ from the
+  user's defaults in `~/Projects/davids-tools/context/preferences.md`
+  (a prototype might want fewer reviews, a release more), and record any
+  difference under "Preferences" in that project file.
 - **Then carry on into the plan's first task.** The session that held the
   conversation is the one that builds. It starts without asking and keeps
   going until something waits on the user.
@@ -149,7 +151,7 @@ onboarding reconciles them.
    project go to its `CLAUDE.md`, product decisions to the intent, design
    and specs to their files, where things stand to the plan, evidence to
    reports, cross-project lessons to the queue in
-   `projects/davids-tools.md`. An
+   `context/projects/davids-tools.md`. An
    existing design document stays a design document. A finished old plan
    whose item numbers the code or docs cite stays as a roadmap file rather
    than being summarized away. A process the old docs repeat (a bug-report
