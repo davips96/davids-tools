@@ -87,7 +87,9 @@ file's contents) stays in the tools.
   from creating a new project's folder. (A conversation the user opened
   in a project's folder is that project's session too, and writes there.) Runs that write into a project (a version bump, a
   date in `agent/PLAN.md`, a capture run) go to that project's working
-  session, and when none is working there, start one. When the session
+  session, and when none is working there, start one; when you can't
+  start one, do the work yourself (see "When you can't start a
+  session"). When the session
   declines the job, take the decline to the user rather than running the
   job yourself. New work for a project where a session is already working
   goes to that session as a message.
@@ -168,16 +170,19 @@ file's contents) stays in the tools.
   turn begun by another session's message can only put up a proposal
   card, and a turn the app continues on its own can start sessions only
   in the session's own folder.
-- **When you can't start a session,** write the brief into the project's
-  `projects/<name>.md` and its line in `now.md`, so the next conversation
-  at the Mac starts it, and ask the user to send one message from the
-  Mac, to open the session themselves with that brief, or to ask Claude
-  Duet to start it in that folder. When you are blocked on them while
-  they are on their phone, ask with a question card in the middle of your
-  turn, so their answer stays inside a turn that can start sessions. When
-  they are about to leave the Mac, start the sessions their time away
-  needs while their message from the Mac still opens the turn. Subagents
-  have no such limit.
+- **When you can't start a session, do the work in this session.** Write
+  the brief into the project's `projects/<name>.md` as usual, then become
+  that project's working session: work in its folder with absolute paths,
+  follow the brief and the work-session rules in the global file (the
+  build, check and review loop with a reviewer subagent, one writer per
+  project, `agent/PLAN.md` kept current, the turn-end report), and record
+  in `now.md` that this conversation is the project's session. A refused
+  start is never a reason to stop and wait for the Mac: the user sends
+  work from their phone so it gets done while they are away. Only when
+  another session is already working in that project, message it instead.
+  When the user is about to leave the Mac, start the sessions their time
+  away needs while their message from the Mac still opens the turn.
+  Subagents have no such limit.
 
 ## Claude Duet
 
@@ -201,10 +206,8 @@ a Claude Code main-agent session it starts in `~/Projects/davids-tools`.
   result through Duet, which reads your transcript, so your closing
   message stands on its own: the answer, what you recorded, and each
   question with the context to answer it, never a pointer into a file
-  Duet can't open. Whether a session Duet started can start further
-  sessions is untried: when the app refuses, write the brief down as
-  above and say in the closing message which folder Duet should start a
-  session in, with the brief to paste.
+  Duet can't open. When the app refuses to start a further session, do
+  the work in this session, as "When you can't start a session" says.
 - **What Duet can answer alone:** which sessions are running and what
   their last turns said, read from their transcripts. Anything that needs
   `projects/`, a git log or a command goes to a Claude Code session.
