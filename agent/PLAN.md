@@ -197,9 +197,14 @@ repo.
   passes.
 - [x] Global file: "Heavy work and the machine lock" says what is heavy,
   what runs freely, and how to wait politely.
-- [ ] Exercised across real sessions: two projects' checks queue behind
-  each other on the Mac, and a project with its own check lock has
-  switched to this one.
+- [x] Exercised across real sessions (2026-12-13): one project's
+  capture held the machine while another project's headless test suite
+  waited "0 ahead", then took it 3 s after the release and passed. Two
+  fixes came out of it (1.3.1): a label that starts with its project's
+  name no longer shows the name twice, and status says when a free
+  machine has a waiter about to take it.
+- [ ] A project with its own check lock has switched to this one (waits
+  on the user's OK in a session in that project).
 
 ## Later
 

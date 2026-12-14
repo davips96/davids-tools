@@ -38,6 +38,18 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.3.1 · 2026-12-13.6: machine-lock reads cleaner
+
+**Tell the user:**
+
+- The machine lock passed its first real test: two projects' heavy runs
+  queued behind each other and both finished.
+- Status and the log name each holder's project once, even when a
+  session's label starts with it, and say when a free machine has a
+  waiter about to take it.
+
+**Steps:** none.
+
 ## 1.3.0 · 2026-12-13.5: heavy work gets the machine to itself
 
 **Tell the user:**

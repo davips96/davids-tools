@@ -173,7 +173,8 @@ spells it out.
 - **Wrap each heavy command:**
   `~/Projects/davids-tools/bin/machine-lock run -l "<what>" -- <command>`
   waits its turn, runs it, and releases however it ends, with the
-  command's exit status. Run it in the background and do light work
+  command's exit status. The label says what runs; status and the log
+  add the project. Run it in the background and do light work
   meanwhile; you are notified when it ends. In the foreground, the Bash
   tool's timeout can kill it mid-wait or mid-command, so a killed run may
   have left its command half done.

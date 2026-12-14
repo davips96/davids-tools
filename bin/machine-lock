@@ -268,6 +268,10 @@ parse_opts() {
     esac
   done
   REST_COUNT=$#
+  # Status and the log name the project already: a label that starts with
+  # "<project>: " loses that prefix, so the project shows once.
+  proj_now=$(project)
+  case $LABEL in "$proj_now: "*) LABEL=${LABEL#"$proj_now: "} ;; esac
 }
 
 cmd=${1:-status}
@@ -339,7 +343,11 @@ case $cmd in
     prune_queue
     if [ ! -d "$HELD" ]; then
       [ -n "$quiet" ] && exit 0
-      echo "The machine is free."
+      if [ -n "$(ls "$QUEUE")" ]; then
+        echo "The machine is free; the first waiter takes it within about $POLL s."
+      else
+        echo "The machine is free."
+      fi
     else
       [ -n "$quiet" ] && exit 1
       echo "Held by $(describe_holder)."
