@@ -19,7 +19,12 @@ release with `CHANGES.md`, and ships 1.2.0 with a 20-second
 test suites and timing checks, a machine-wide queue
 (`bin/machine-lock`), so a session doing it has the Mac to itself.
 
-Next: the user's first tries, listed in Phase 5. Otherwise the next
+Phase 9 (1.4.0) comes from a review of real sessions: a finishing
+checklist, parallel sessions in one project, sessions started by Claude
+Duet, plainer questions, a lighter global file, and the toolkit's own
+`CLAUDE.md` and review skill.
+
+Next: the user's first tries, listed in Phases 5 and 9. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
 repo.
 
@@ -203,16 +208,37 @@ repo.
   fixes came out of it (1.3.1): a label that starts with its project's
   name no longer shows the name twice, and status says when a free
   machine has a waiter about to take it.
-- [ ] A project with its own check lock has switched to this one (waits
-  on the user's OK in a session in that project).
+- [x] A project with its own check lock has switched to this one: its
+  `CLAUDE.md` names its heavy commands and wraps them in `machine-lock`.
+
+## Phase 9: the setup review (1.4.0)
+
+A review of real sessions (most started by Claude Duet) against these
+files found where sessions needed steering; the user picked every
+change.
+
+- [x] Global file: "Finishing a session" (worktree cleanup, backups,
+  replaced status, a closing report with captures sent), several
+  sessions in one project, sessions started by Claude Duet, where the
+  user is, plain-word questions, flagging what stretches the intent,
+  local merges and denials, cheaper reviews; lighter to load (27.8 KB to
+  ~24 KB).
+- [x] `machine-lock help` carries the lock's details; the toolkit's own
+  `CLAUDE.md` and review skill carry the rules for changing it.
+- [x] `bin/check-public` keeps private words out of the public repo.
+- [x] README: a briefing guide to paste into Claude Duet.
+- [x] `what-waits-on-me` checks a PR's state with `gh`; `start-project`
+  starts design talks from a written proposal.
+- [x] setup and `CHANGES.md` steps: the private side's backup and its
+  private words.
+- [ ] Exercised by the user: a session Duet starts with a short brief
+  finishes with worktrees cleaned up and captures sent, unprompted.
 
 ## Later
 
 - A new project started from an empty folder, to exercise the new-project
   way in.
 - A cutting pass on the global file once it has been used across projects.
-- This repo has no `CLAUDE.md` or review skill of its own. It needs a
-  conversation with the user about what bar an instructions repo wants.
 - The paths in the tracked files assume the clone lives at
   `~/Projects/davids-tools`. A clone elsewhere, or a rename, means
   replacing that path across the repo.

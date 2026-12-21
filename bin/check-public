@@ -1,0 +1,124 @@
+#!/bin/sh
+# check-public: checks that nothing private reaches this public repo.
+#
+#   ~/Projects/davids-tools/bin/check-public
+#
+# Checks the toolkit checkout this script lives in (the main checkout or
+# a worktree), wherever it is run from. Reads the private words (names,
+# handles, project names: anything that must stay out of the repo) from
+# context/private-words.txt in the main checkout, one per line; blank
+# lines and lines starting with # are skipped. A word matches as a whole
+# word, ignoring case, so "Ann" finds "ann" but not "planner". A phrase
+# with spaces also matches when a line break splits it, since each text
+# is checked a second time with its whitespace collapsed.
+#
+# What a push would publish is checked, not the working tree:
+#   - every file in HEAD, by content and by path, except LICENSE, whose
+#     copyright line names the owner on purpose;
+#   - each commit on this branch not yet on origin/main (every commit
+#     when there is no origin/main): the lines it adds, the paths it
+#     touches, its message, and its author and committer, apart from the
+#     identity in this checkout's git config, which publishes them anyway;
+#   - the branch name.
+# A hit in an earlier commit stays in history after the file is fixed:
+# rewrite that commit before pushing.
+#
+# Exit status: 0 when clean, 1 when something matched, 2 when the words
+# file is missing or empty, or the checkout can't be read.
+#
+# CHECK_PUBLIC_WORDS=<path> reads the words from another file, for tests.
+
+say() { echo "check-public: $*" >&2; }
+
+here=$(cd "$(dirname "$0")" 2>/dev/null && pwd) || { say "can't find the script's folder."; exit 2; }
+top=$(git -C "$here" rev-parse --show-toplevel 2>/dev/null) || { say "$here is not inside a git checkout."; exit 2; }
+common=$(git -C "$here" rev-parse --path-format=absolute --git-common-dir)
+main=$(dirname "$common")
+words=${CHECK_PUBLIC_WORDS:-$main/context/private-words.txt}
+
+if [ ! -f "$words" ]; then
+  say "no words file at $words."
+  say "Create it with one private word per line (your name and handles, project"
+  say "names, anything else that must stay out of the repo); # starts a comment."
+  exit 2
+fi
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/check-public.XXXXXX") || exit 2
+trap 'rm -rf "$tmp"' EXIT
+pat=$tmp/words
+phrases=$tmp/phrases
+# Trim each line, collapse inner whitespace, and drop blanks and
+# comments: an empty pattern would match every line.
+sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/[[:space:]][[:space:]]*/ /g' "$words" |
+  grep -v -e '^$' -e '^#' >"$pat"
+if [ ! -s "$pat" ]; then
+  say "$words holds no words; add one per line."
+  exit 2
+fi
+grep ' ' "$pat" >"$phrases"
+
+cd "$top" || exit 2
+# Show non-ASCII paths as they are, so an accented private word in a file
+# name matches (git quotes them as octal escapes by default).
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.quotePath GIT_CONFIG_VALUE_0=false
+export GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+hits=0
+
+# Reads a text, joins its lines, collapses its whitespace, and prints
+# each phrase found in it, prefixed with $1.
+wrapped() {
+  [ -s "$phrases" ] || { cat >/dev/null; return 1; }
+  tr '\n\t' '  ' | tr -s ' ' | grep -o -i -w -F -f "$phrases" | sed "s|^|$1: (wrapped) |" | grep .
+}
+
+# Files in HEAD; binary files are skipped.
+if git --no-pager grep -n -I -i -w -F -f "$pat" HEAD -- . ':!LICENSE'; then hits=1; fi
+if git ls-tree -r --name-only HEAD | grep -i -w -F -f "$pat" | sed 's/^/path:/' | grep .; then hits=1; fi
+if [ -s "$phrases" ]; then
+  git --no-pager grep -l -I -e . HEAD -- . ':!LICENSE' | sed 's/^HEAD://' >"$tmp/files"
+  while IFS= read -r f; do
+    if git show "HEAD:$f" | wrapped "HEAD:$f"; then hits=1; fi
+  done <"$tmp/files"
+fi
+
+# Commits not yet on origin/main.
+if git rev-parse --verify -q origin/main >/dev/null; then
+  range=origin/main..HEAD
+else
+  range=HEAD
+  say "no origin/main; checking every commit on this branch."
+fi
+me_name=$(git config user.name)
+me_email=$(git config user.email)
+commits=0
+for c in $(git rev-list "$range"); do
+  commits=$(( commits + 1 ))
+  short=$(git rev-parse --short "$c")
+  # The lines it adds, each as <file><tab><line>.
+  git --no-pager show --format= -p --no-color --no-ext-diff "$c" -- . ':!LICENSE' |
+    awk '/^\+\+\+ /{f=substr($0,7); next} /^\+/{print f "\t" substr($0,2)}' >"$tmp/added"
+  if cut -f2- "$tmp/added" | grep -i -w -F -f "$pat" >/dev/null; then
+    grep -i -w -F -f "$pat" "$tmp/added" | sed "s/^/commit $short adds in /"
+    hits=1
+  fi
+  if cut -f2- "$tmp/added" | wrapped "commit $short adds"; then hits=1; fi
+  if git --no-pager show --format= --name-only "$c" | grep -i -w -F -f "$pat" | sed "s/^/commit $short path:/" | grep .; then hits=1; fi
+  if git log -1 --format=%B "$c" | grep -n -i -w -F -f "$pat" | sed "s/^/commit $short message:/" | grep .; then hits=1; fi
+  if git log -1 --format=%B "$c" | wrapped "commit $short message"; then hits=1; fi
+  git log -1 --format='%an%n%ae%n%cn%n%ce' "$c" |
+    grep -v -x -F -e "${me_name:-(none)}" -e "${me_email:-(none)}" | tr -s ' \t' '  ' >"$tmp/who"
+  if grep -i -w -F -f "$pat" "$tmp/who" | sed "s/^/commit $short author or committer: /" | grep .; then hits=1; fi
+done
+
+# The branch name, also split at / _ and -.
+branch=$(git rev-parse --abbrev-ref HEAD)
+if printf '%s\n%s\n' "$branch" "$(echo "$branch" | tr '/_-' '   ')" | grep -i -w -F -f "$pat" >/dev/null; then
+  echo "branch: $branch"
+  hits=1
+fi
+
+if [ "$hits" -eq 1 ]; then
+  echo "check-public: private words found above (words from $words). Reword them before this reaches GitHub; a hit in an earlier commit means rewriting that commit."
+  exit 1
+fi
+echo "check-public: clean ($top at HEAD: $(git ls-tree -r --name-only HEAD | wc -l | tr -d ' ') files; commits in $range: $commits; words from $words)."

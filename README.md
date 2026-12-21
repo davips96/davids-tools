@@ -23,8 +23,9 @@ Don't make the symlinks or write their profile before that conversation.
   or the project you name. It does the work itself, digging into docs,
   planning or building, and spreads parallel pieces over subagents. No
   session starts another: you open a session wherever you want work done,
-  at the Mac or from your phone. One session writes in a project at a
-  time.
+  at the Mac or from your phone. Several sessions can share a project,
+  each on its own branch; the last to finish merges the finished ones and
+  cleans up.
 - **A building session** runs a build, check and review loop with a
   reviewer subagent, and keeps going across tasks until something needs
   you. It leaves its report in its last message, at the top of the
@@ -83,9 +84,16 @@ hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout
                           origin/main, so a merged change is what the next session runs
 hooks/install.sh          adds that hook to ~/.claude/settings.json
 bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
-                          benchmarks, captures), so each runs with the machine to itself
+                          benchmarks, captures), so each runs with the machine to itself;
+                          `machine-lock help` says how sessions use it
+bin/check-public          checks what a push would publish (committed files, unpushed
+                          commits, the branch name) for the private words in
+                          context/private-words.txt
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
+CLAUDE.md, .claude/skills/review/
+                          this repo's own project file and review skill, for sessions
+                          that change the toolkit
 agent/                    this repo's own intent and plan, in the shape every project uses
 ```
 
@@ -102,9 +110,11 @@ global/MACHINE.md   facts about your machine: hardware, signing identities, whic
 context/            the sessions' notes about your projects, their own private git
                     repo: README.md (the index), projects/<name>.md one per
                     project, now.md for where you are and dated reminders,
-                    preferences.md for your usage preferences, and
+                    preferences.md for your usage preferences,
                     standing.md for your standing OKs, which change only when
-                    you say so
+                    you say so, reviews/ for reviews of the setup itself, and
+                    private-words.txt, the names bin/check-public keeps out of
+                    this repo
 ```
 
 Your words stay as quotes in your profile: sessions quote it rather than
@@ -122,6 +132,8 @@ session know where to look:
 - `agent/PLAN.md`: the phases, with the MVP marked. Its top says where
   things stand and where the next session starts.
 - `agent/reports/`: one file per bug or change you report, in your words.
+- `agent/proposals/`: one file per design talk, the session's written
+  proposal with numbered questions; its top says where your answers went.
 - specs and design files when the plan needs them.
 
 Plus the project's own `CLAUDE.md` (how to build, run and check it) and its
@@ -249,6 +261,44 @@ routines. So:
 - **To set up the toolkit from Duet,** ask it to start a Claude Code
   session in the clone that runs `/setup-toolkit`, and answer the
   interview there.
+
+### How Duet should brief a session
+
+Duet writes each session's opening prompt, but it can't read this repo
+or load the global file, so it doesn't know what a session already
+does. Left to itself, a quarter to a third of a typical brief restates
+that routine, and a restatement can drift from the files. Paste this
+into Duet's own instructions:
+
+```text
+When you write the opening prompt for a Claude Code session, or relay a
+message to one:
+
+- Open with the intent: what I want and why, in a line or two.
+- Quote my own words for anything about feel, look or behaviour, and mark
+  your own summary as yours ("Duet's summary: ..."), so the session can
+  tell them apart.
+- Give parameters, not method: the scope, what must stay unchanged,
+  measurable targets, and what done looks like.
+- Say where I am and until when (at the Mac, on my phone, asleep), and
+  whether windows may open on the Mac's screen.
+- Name any other session working in the same project or on the Mac, and
+  what it owns.
+- Point to files instead of restating them (a report, a plan phase, a
+  commit); include in full only what exists just in our chat.
+- Leave out the routine the session already loads: the machine lock,
+  backups, checks, plan updates, merging, the shape of its closing
+  report, toolkit versioning. Mention only a departure I asked for
+  ("skip the phase-end review this time", "don't merge").
+- Choose models, effort or review depth only when I said so.
+- On a public repo, "open a PR" is my OK to push; merging stays mine.
+- Start the session in the folder the work belongs to: the project's
+  folder, or ~/Projects/davids-tools for a status report, toolkit work or
+  chores across the Mac.
+- To relay something mid-session, quote me, say what changed (a PR
+  merged, my numbered answers), and ask it to fit it in at a clean point,
+  without repeating the brief.
+```
 
 ## License
 

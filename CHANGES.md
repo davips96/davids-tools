@@ -24,7 +24,8 @@ in `context/`.
 
 - **Major** (2.0.0): the user has to act or answer setup questions
   again, such as a step only they can do or a preference to re-choose.
-  Tell them first what they need to do.
+  Tell them first what they need to do. A single one-off question a step
+  asks keeps a release minor, when its "Tell the user" opens with it.
 - **Minor** (1.3.0): new or changed behaviour, with any steps done by
   their Claude. Tell them what works differently.
 - **Patch** (1.2.1): fixes and wording, behaviour unchanged. One line is
@@ -37,6 +38,67 @@ file; resolve it by re-picking the version above the one that landed,
 in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
+
+## 1.4.0 · 2026-12-20.1: tidier endings, parallel sessions, plainer questions
+
+**Tell the user:**
+
+- One question for you, only if your machine notes name no backup
+  folder: where should your private notes, profile and machine notes be
+  backed up? They have no copy online; by default they go next to your
+  other backups.
+- Sessions finish the same way every time: they update the plan and
+  your notes (replacing the old status, not stacking it), merge their
+  branch, move anything worth keeping out of their worktree and remove
+  it, so leftover worktrees stop eating disk, then make the backups.
+- The closing message leads with the outcome in plain sentences, says
+  what was checked and what wasn't, numbers its questions in your terms,
+  and sends the 1–3 screenshots that show the work instead of folder
+  paths.
+- Two sessions can share a project, each on its own branch; the last to
+  finish merges the finished ones and leaves alone any session still
+  waiting on you. Sessions that Duet starts quote you only where Duet
+  quoted you, file your relayed feedback as a report, and, with no word
+  on where you are, assume you're away and go ahead with runs that open
+  windows.
+- The rest: questions before building past your intent, plain merges
+  and plain words on anything blocked, cheaper reviews, a lighter global
+  file (`machine-lock help`, the toolkit's own `CLAUDE.md`), a Duet
+  briefing guide in the README, PRs checked on GitHub, design talks
+  from a written proposal, and `bin/check-public` keeping your private
+  words out of the public toolkit.
+
+**Steps,** each skipped when already done:
+
+1. When `global/MACHINE.md` names no backup folder for the private side
+   (under "Backups", as in `global/MACHINE.example.md`), ask the user for
+   one, by default next to their other backups, such as a cloud-synced
+   Backups folder; when they are away, put the question under what waits
+   on them in the toolkit's file in `context/projects/`, worded so the
+   session that hears the answer records it under "Backups" in
+   `global/MACHINE.md` and makes the first backup. Otherwise record the
+   folder there; the first backup is the last step of this session's
+   finish ("Finishing a session", step 7), after the commits below.
+2. When `context/private-words.txt` is missing, write it from the
+   profile, the machine notes and the project names in
+   `context/projects/`: one word or phrase per line, as
+   `global/CONTEXT.example.md` describes. Commit it in `context/`, tell
+   the user what is in it so they can add to it, and run
+   `~/Projects/davids-tools/bin/check-public` once; on a hit, tell the user and narrow the word
+   (a common word or the toolkit's own name hits everywhere).
+3. Add `private-words.txt` and `reviews/`, when present, to the index in
+   `context/README.md`, and commit it in `context/`.
+4. For each project whose review skill still says that after the last
+   round the implementer "rethinks the approach instead of patching on",
+   add under what waits on the user in its file in `context/projects/`:
+   "Update the review skill's last-round rule to the global file's: when
+   the last allowed round still has important findings, fix them and run
+   the checks; rethink the approach instead only when the findings point
+   at it (the same kind keeps coming back, or fixes break other things).
+   A session in this project makes the change once the user OKs it."
+   In `context/preferences.md`, replace the "Review rounds" explanations
+   with those in `global/PREFERENCES.example.md`, leaving the "Choice:"
+   line as it is. Commit in `context/`.
 
 ## 1.3.1 · 2026-12-13.6: machine-lock reads cleaner
 

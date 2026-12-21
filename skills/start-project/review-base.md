@@ -18,10 +18,10 @@ adds its own code standards and its bar, and keeps the result in
 - The loop ends when a round has no important findings, or when the
   rounds the user's "Review rounds" preference allows are used up (the
   global file's "Usage preferences" and "How projects run" say how).
-  With one round, the implementer fixes its findings and moves on; with
-  more, when the last allowed round's review still has important
-  findings, the implementer rethinks the approach instead of patching
-  on.
+  When the last allowed round's review still has important findings,
+  one round or more, the implementer fixes them and runs the checks;
+  it rethinks the approach instead only when the findings point at it
+  (the same kind keeps coming back, or fixes break other things).
 - A finding the reviewer makes again and again is fixed at its source: this
   skill, a lint rule, or the project's `CLAUDE.md`.
 

@@ -31,6 +31,13 @@ Toolkit version seen: [version of the newest entry in CHANGES.md]
 - **`standing.md`, the user's standing word:** each OK or instruction
   about how to work, across projects, quoted and dated. It changes only
   when the user gives, changes or revokes one, in their words.
+- **`reviews/`, reviews of the setup itself:** one dated file each
+  (`<date>-<topic>.md`), with what was found, what the user picked and
+  what landed.
+- **`private-words.txt`, what must stay out of the public toolkit repo:**
+  the user's name and handles, project names, anything else, one per
+  line (`#` starts a comment); a phrase matches even where a line break
+  splits it. `bin/check-public` reads it.
 
 ## Advice on the layout
 

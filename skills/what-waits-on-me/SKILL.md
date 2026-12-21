@@ -45,6 +45,10 @@ state is unknown.
    one project.
 
 Read `context/`, not the projects: the report is what the notes say.
+The one exception is a pull request the notes call open or waiting on a
+review or merge: PRs are often merged on GitHub after the note was
+written, so check it with `gh pr view <url-or-number> --json state,mergedAt` (run in the
+project's folder) before reporting it as waiting.
 Where a project's file holds dated entries below its "what waits"
 section, the newest dated entry wins over an older line in that section.
 
@@ -90,9 +94,10 @@ In the closing message, in the user's terms, in this order:
 ## Keep the notes current
 
 As it reads, the report corrects a fact in place when a more direct note
-in `context/` settles it: a status line older than the project's newest
+in `context/`, or `gh` for a PR, settles it: a status line older than the project's newest
 dated entry, a date that a recorded install contradicts, a "not
-installed" that a later entry says was installed. It changes only those
+installed" that a later entry says was installed, a PR noted as open
+that `gh` shows merged or closed. It changes only those
 lines, in the file's own style, and commits each file on its own as the
 global file's "Write small, commit narrow" says, with a message naming
 the note it went by. A dated reminder it gives that is due now or past
