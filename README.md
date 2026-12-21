@@ -24,7 +24,8 @@ Don't make the symlinks or write their profile before that conversation.
   planning or building, and spreads parallel pieces over subagents. No
   session starts another: you open a session wherever you want work done,
   at the Mac or from your phone. Two sessions can share a project, each
-  on its own branch; the last to finish merges both and cleans up.
+  on its own branch; the last to finish merges the finished ones and
+  cleans up.
 - **A building session** runs a build, check and review loop with a
   reviewer subagent, and keeps going across tasks until something needs
   you. It leaves its report in its last message, at the top of the
