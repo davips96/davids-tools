@@ -80,10 +80,10 @@ it found. More rounds catch what the fixes broke or missed.
 - **1 round:** the fixes are checked by the deterministic checks only.
   Least usage.
 - **Up to 3 rounds:** a fresh review after each round of fixes, until
-  nothing needs a change; when the third review still has findings, the
-  approach is rethought instead.
-- **Up to 5 rounds:** the same, with two more rounds before rethinking.
-  Most usage.
+  nothing needs a change; what the third review still finds is fixed and
+  checked, and the approach is rethought only when the findings point at
+  it.
+- **Up to 5 rounds:** the same, with two more rounds. Most usage.
 
 Choice: [1 round | Up to 3 rounds | Up to 5 rounds]
 
