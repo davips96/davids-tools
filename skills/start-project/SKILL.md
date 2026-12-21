@@ -146,6 +146,9 @@ same commit, remove the draft mark, and commit.
 - **Record the project in `context/`** with where the plan starts: write
   its file where the context index (`~/Projects/davids-tools/context/README.md`)
   says project files live, so the status report finds it.
+- **Add the project's name to `context/private-words.txt`,** one line,
+  and commit it in `context/`, so `bin/check-public` keeps it out of the
+  public toolkit.
 - **Usage preferences:** ask whether this project should differ from the
   user's defaults in `~/Projects/davids-tools/context/preferences.md`
   (a prototype might want fewer reviews, a release more), and record any
