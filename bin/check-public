@@ -6,7 +6,8 @@
 # Reads the private words (names, handles, project names: anything that
 # must stay out of the repo) from context/private-words.txt in the main
 # checkout, one per line; blank lines and lines starting with # are
-# skipped, and matching ignores case. Then searches, for each word:
+# skipped. A word matches as a whole word, ignoring case, so "Ann" finds
+# "ann" but not "planner". Then searches, for each word:
 #   - every tracked file, by content and by path;
 #   - the messages of the commits on this branch that aren't on
 #     origin/main yet (every commit on the branch when there is no
@@ -48,10 +49,10 @@ cd "$top" || exit 2
 hits=0
 
 # Tracked files, as they are in the working tree; binary files are skipped.
-if git --no-pager grep -n -I -i -F -f "$pat"; then hits=1; fi
+if git --no-pager grep -n -I -i -w -F -f "$pat"; then hits=1; fi
 
 # File and folder names.
-if git ls-files | grep -i -F -f "$pat" | sed 's/^/path:/' | grep .; then hits=1; fi
+if git ls-files | grep -i -w -F -f "$pat" | sed 's/^/path:/' | grep .; then hits=1; fi
 
 # Commit messages not yet on origin/main.
 if git rev-parse --verify -q origin/main >/dev/null; then
@@ -64,7 +65,7 @@ commits=0
 for c in $(git rev-list "$range"); do
   commits=$(( commits + 1 ))
   short=$(git rev-parse --short "$c")
-  if git log -1 --format=%B "$c" | grep -n -i -F -f "$pat" | sed "s/^/commit $short:/" | grep .; then
+  if git log -1 --format=%B "$c" | grep -n -i -w -F -f "$pat" | sed "s/^/commit $short:/" | grep .; then
     hits=1
   fi
 done
