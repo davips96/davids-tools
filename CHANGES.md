@@ -38,6 +38,74 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.4.0 · 2026-12-20.1: tidier endings, parallel sessions, plainer questions
+
+**Tell the user:**
+
+- Every session now finishes the same way: it commits, merges its
+  branch, moves anything worth keeping out of its worktree, removes the
+  worktree and its branch, makes the backups, replaces (not stacks) the
+  status in the plan and your notes, and frees the machine. Leftover
+  worktrees stop piling up and eating disk.
+- The closing message leads with the outcome in a few plain sentences,
+  says what was checked and what wasn't, numbers its questions, and
+  sends you the 1–3 screenshots that show the work instead of folder
+  paths you can't open from your phone or through Duet.
+- Two sessions can work in the same project at once: each takes its own
+  branch, and the last to finish merges both and cleans up. You no
+  longer need to explain that in each request.
+- A session Duet starts treats Duet's prompt as Duet's words, quoting
+  you only where Duet quoted you; your feedback in it becomes a report
+  in the project; a setting you change for one task stays with that
+  task.
+- A session started from your phone or by Duet, with no word on where
+  you are, assumes you're away from the Mac and goes ahead with runs
+  that open windows. Your standing word on where you are wins over that.
+- Questions use plain words: each says what it is about in your terms,
+  and explains a project's own terms by what you'd see.
+- A session asks before building something your project's intent may
+  not cover, rather than building it and cutting it later.
+- A merge on a private repo runs as a plain command you can recognise,
+  and when something is blocked, the session carries on with other work
+  and tells you plainly what was blocked and why it was needed.
+- Reviews cost less: small findings in the last round get fixed rather
+  than restarting the approach, small items go to one reviewer together,
+  and work that needs the Mac's screen runs one helper at a time.
+- The global file every session loads is lighter. The machine lock's
+  details moved to `machine-lock help`, and the rules for changing the
+  toolkit moved to the toolkit's own `CLAUDE.md`, with its own review
+  skill.
+- The README has a briefing guide to paste into Duet's instructions, so
+  its prompts carry your intent and leave out what sessions already do.
+- "What waits on me?" checks a pull request on GitHub before calling it
+  open, since you often merge from your phone.
+- Design talks start from a written proposal with numbered questions,
+  kept in the project's `agent/proposals/`.
+- Your private side (your notes, profile and machine notes), which has
+  no copy online, gets a backup whenever a session changes it.
+- Before anything is pushed to the public toolkit, `bin/check-public`
+  checks that none of your private words (your name, your projects) is
+  in it.
+
+**Steps,** each skipped when already done:
+
+1. When `global/MACHINE.md` names no backup folder for the private side
+   (under "Backups", as in `global/MACHINE.example.md`), ask the user for
+   one, by default next to their other backups, such as a cloud-synced
+   Backups folder; when they are away, put the question under what waits
+   on them in `context/projects/davids-tools.md` and skip the rest of
+   this step. Record the folder there, then make the first backup: a
+   `git bundle` of `context/` plus copies of `global/USER.md` and
+   `global/MACHINE.md`.
+2. When `context/private-words.txt` is missing, write it from the
+   profile, the machine notes and the project names in
+   `context/projects/`: one word or phrase per line, as
+   `global/CONTEXT.example.md` describes. Commit it in `context/`, tell
+   the user what is in it so they can add to it, and run
+   `bin/check-public` once to see it pass.
+3. Add `private-words.txt` and `reviews/`, when present, to the index in
+   `context/README.md`, and commit it in `context/`.
+
 ## 1.3.1 · 2026-12-13.6: machine-lock reads cleaner
 
 **Tell the user:**
