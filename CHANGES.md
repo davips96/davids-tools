@@ -24,7 +24,8 @@ in `context/`.
 
 - **Major** (2.0.0): the user has to act or answer setup questions
   again, such as a step only they can do or a preference to re-choose.
-  Tell them first what they need to do.
+  Tell them first what they need to do. A single one-off question a step
+  asks keeps a release minor, when its "Tell the user" opens with it.
 - **Minor** (1.3.0): new or changed behaviour, with any steps done by
   their Claude. Tell them what works differently.
 - **Patch** (1.2.1): fixes and wording, behaviour unchanged. One line is
@@ -42,33 +43,30 @@ had no versions before 1.0.0, the first release with this file.
 
 **Tell the user:**
 
-- Sessions finish the same way every time: merge their branch, move
-  anything worth keeping out of their worktree and remove it (leftover
-  worktrees stop eating disk), make the backups, and replace the status
-  in the plan and your notes instead of stacking it.
+- One question for you, only if your machine notes name no backup
+  folder: where should your private notes, profile and machine notes be
+  backed up? They have no copy online; by default they go next to your
+  other backups.
+- Sessions finish the same way every time: they update the plan and
+  your notes (replacing the old status, not stacking it), merge their
+  branch, move anything worth keeping out of their worktree and remove
+  it, so leftover worktrees stop eating disk, then make the backups.
 - The closing message leads with the outcome in plain sentences, says
   what was checked and what wasn't, numbers its questions in your terms,
   and sends the 1–3 screenshots that show the work instead of folder
-  paths you can't open from your phone or through Duet.
-- Two sessions can share a project: each takes its own branch, and the
-  last to finish merges both and cleans up, with no need to explain it
-  in each request.
-- A session Duet starts quotes you only where Duet quoted you, files
-  your relayed feedback as a report, and, with no word on where you are,
-  assumes you're away and goes ahead with runs that open windows.
-- A session asks before building something your intent may not cover;
-  a private-repo merge runs as a plain command, and when something is
-  blocked the session carries on and tells you plainly what and why.
-- Reviews cost less: small last-round findings get fixed instead of a
-  restart, small items share one reviewer, and screen work runs one
-  helper at a time.
-- Lighter to load: the machine lock's details moved to `machine-lock
-  help`, and the rules for changing the toolkit to its own `CLAUDE.md`
-  and review skill. The README has a briefing guide to paste into Duet.
-- "What waits on me?" checks a pull request on GitHub before calling it
-  open; design talks start from a written proposal with numbered
-  questions; your private side gets a backup; and `bin/check-public`
-  keeps your private words out of the public toolkit.
+  paths.
+- Two sessions can share a project, each on its own branch; the last to
+  finish merges the finished ones and leaves alone any session still
+  waiting on you. Sessions that Duet starts quote you only where Duet
+  quoted you, file your relayed feedback as a report, and, with no word
+  on where you are, assume you're away and go ahead with runs that open
+  windows.
+- The rest: questions before building past your intent, plain merges
+  and plain words on anything blocked, cheaper reviews, a lighter global
+  file (`machine-lock help`, the toolkit's own `CLAUDE.md`), a Duet
+  briefing guide in the README, PRs checked on GitHub, design talks
+  from a written proposal, and `bin/check-public` keeping your private
+  words out of the public toolkit.
 
 **Steps,** each skipped when already done:
 
@@ -77,9 +75,9 @@ had no versions before 1.0.0, the first release with this file.
    one, by default next to their other backups, such as a cloud-synced
    Backups folder; when they are away, put the question under what waits
    on them in `context/projects/davids-tools.md` and skip the rest of
-   this step. Record the folder there, then make the first backup: a
-   `git bundle` of `context/` plus copies of `global/USER.md` and
-   `global/MACHINE.md`.
+   this step. Record the folder under "Backups" in `global/MACHINE.md`,
+   then make the first backup: a `git bundle` of `context/` plus copies
+   of `global/USER.md` and `global/MACHINE.md`.
 2. When `context/private-words.txt` is missing, write it from the
    profile, the machine notes and the project names in
    `context/projects/`: one word or phrase per line, as
@@ -88,6 +86,17 @@ had no versions before 1.0.0, the first release with this file.
    `bin/check-public` once to see it pass.
 3. Add `private-words.txt` and `reviews/`, when present, to the index in
    `context/README.md`, and commit it in `context/`.
+4. For each project whose review skill still says that after the last
+   round the implementer "rethinks the approach instead of patching on",
+   add under what waits on the user in its file in `context/projects/`:
+   "Update the review skill's last-round rule to the global file's: when
+   the last allowed round still has important findings, fix them and run
+   the checks; rethink the approach instead only when the findings point
+   at it (the same kind keeps coming back, or fixes break other things).
+   A session in this project makes the change once the user OKs it."
+   In `context/preferences.md`, replace the "Review rounds" explanations
+   with those in `global/PREFERENCES.example.md`, leaving the "Choice:"
+   line as it is. Commit in `context/`.
 
 ## 1.3.1 · 2026-12-13.6: machine-lock reads cleaner
 
