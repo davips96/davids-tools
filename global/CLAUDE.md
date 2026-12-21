@@ -78,7 +78,9 @@ since git keeps them recoverable.
   End the turn on them when the work can't continue without the answers,
   saying first what you need; otherwise they wait in the closing report.
   The end-of-turn tool gets the closing report alone, since its buttons
-  send a label before they can type.
+  send a label before they can type. When the user talks to this session
+  directly in the Code tab from their phone, not through Duet, ask with a
+  mid-turn question card instead, where they can type their own answer.
 - Ask them for small hands-on steps (starting an app, recording something,
   trying a build) the moment one would save a workaround.
 - When a command will bring up a prompt they must answer (a password, a
@@ -171,23 +173,27 @@ often on the phone or through Claude Duet, which can't open files.
 
 - **Each session works in its own worktree and branch,** and writes only
   its own block of `agent/PLAN.md`: the phase or tasks it works on. The
-  plan's top, the project's file in `context/` and shared files such as
-  a version number change only in a merge.
+  plan's top, the status lines of the project's file in `context/` and
+  shared files such as a version number change only in a merge.
+- **Each session writes its own entries under what waits on the user,**
+  and the user's words, in the project's file in `context/` as they come,
+  committed there, so the status report sees them while it waits.
 - **A session that finds another writing in the main checkout** makes
-  its own worktree and carries on.
-- **A session that finishes its work while another is still working** in the
-  project (the session tools show its status) commits a merge note on
-  its branch, `agent/merges/<branch>.md`: its status, what waits on the
-  user, and which git-ignored files to carry over. It skips steps 2–5
-  of "Finishing a session" and leaves its worktree.
-- **The last session to finish merges its own branch and each branch
-  with a merge note** as step 3 says (on a public repo into one branch
-  for one PR, never into `main`), under a `machine-lock hold`, runs the
-  full check,
-  writes the status from the notes, and removes the notes, the merged
-  worktrees and their branches. A branch without a note belongs to a
-  live session, perhaps paused on a question: leave it and its worktree,
-  and name it in the closing report.
+  its own worktree and carries on. The session in the main checkout has
+  no branch of its own to merge.
+- **A session that finishes takes a `machine-lock hold`, then checks**
+  whether another session is still working in the project (the session
+  tools show its status). If one is, it commits a merge note on its
+  branch, `agent/merges/<branch>.md` (its status, what waits on the user,
+  the git-ignored files to carry over), skips steps 2–5 of "Finishing a
+  session", leaves its worktree and says so in the closing report.
+- **Otherwise it merges its own branch and every branch carrying a merge
+  note,** as step 3 says (on a public repo into one branch for one PR,
+  never into `main`), runs the full check, writes the status from the
+  notes, and removes the notes, the merged worktrees and their branches.
+  A branch without a note belongs to a live session, perhaps paused on a
+  question: leave it and its worktree, and name it in the closing
+  report.
 - **A request that touches another running session's work** goes to it
   as a message quoting the user, which it takes in when its turn ends:
   the one way sessions reach each other.
