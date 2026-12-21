@@ -1,0 +1,76 @@
+#!/bin/sh
+# check-public: checks that nothing private reaches this public repo.
+#
+#   bin/check-public
+#
+# Reads the private words (names, handles, project names: anything that
+# must stay out of the repo) from context/private-words.txt in the main
+# checkout, one per line; blank lines and lines starting with # are
+# skipped, and matching ignores case. Then searches, for each word:
+#   - every tracked file, by content and by path;
+#   - the messages of the commits on this branch that aren't on
+#     origin/main yet (every commit on the branch when there is no
+#     origin/main).
+# Prints each hit as file:line:text, path:<file> or commit <hash>:line:text.
+#
+# Exit status: 0 when clean, 1 when something matched, 2 when the words
+# file is missing or empty, or this isn't a git checkout.
+#
+# CHECK_PUBLIC_WORDS=<path> reads the words from another file, for tests.
+# Run it from any worktree: the words file is found through the main
+# checkout, since context/ lives only there.
+
+say() { echo "check-public: $*" >&2; }
+
+top=$(git rev-parse --show-toplevel 2>/dev/null) || { say "not inside a git checkout."; exit 2; }
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+main=$(dirname "$common")
+words=${CHECK_PUBLIC_WORDS:-$main/context/private-words.txt}
+
+if [ ! -f "$words" ]; then
+  say "no words file at $words."
+  say "Create it with one private word per line (your name and handles, project"
+  say "names, anything else that must stay out of the repo); # starts a comment."
+  exit 2
+fi
+
+pat=$(mktemp "${TMPDIR:-/tmp}/check-public.XXXXXX") || exit 2
+trap 'rm -f "$pat"' EXIT
+# Trim each line and drop blanks and comments: an empty pattern would
+# match every line.
+sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$words" | grep -v -e '^$' -e '^#' >"$pat"
+if [ ! -s "$pat" ]; then
+  say "$words holds no words; add one per line."
+  exit 2
+fi
+
+cd "$top" || exit 2
+hits=0
+
+# Tracked files, as they are in the working tree; binary files are skipped.
+if git --no-pager grep -n -I -i -F -f "$pat"; then hits=1; fi
+
+# File and folder names.
+if git ls-files | grep -i -F -f "$pat" | sed 's/^/path:/' | grep .; then hits=1; fi
+
+# Commit messages not yet on origin/main.
+if git rev-parse --verify -q origin/main >/dev/null; then
+  range=origin/main..HEAD
+else
+  range=HEAD
+  say "no origin/main; checking the message of every commit on this branch."
+fi
+commits=0
+for c in $(git rev-list "$range"); do
+  commits=$(( commits + 1 ))
+  short=$(git rev-parse --short "$c")
+  if git log -1 --format=%B "$c" | grep -n -i -F -f "$pat" | sed "s/^/commit $short:/" | grep .; then
+    hits=1
+  fi
+done
+
+if [ "$hits" -eq 1 ]; then
+  echo "check-public: private words found above; reword them before this reaches GitHub."
+  exit 1
+fi
+echo "check-public: clean ($(git ls-files | wc -l | tr -d ' ') tracked files; commit messages in $range: $commits)."
