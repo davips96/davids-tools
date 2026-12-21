@@ -181,16 +181,19 @@ often on the phone or through Claude Duet, which can't open files.
 - **A session that finds another writing in the main checkout** makes
   its own worktree and carries on. The session in the main checkout has
   no branch of its own to merge.
-- **A session that finishes takes a `machine-lock hold`, then checks**
-  whether another session is still working in the project (the session
-  tools show its status). If one is, it commits a merge note on its
-  branch, `agent/merges/<branch>.md` (its status, what waits on the user,
-  the git-ignored files to carry over), skips steps 2–5 of "Finishing a
-  session", leaves its worktree and says so in the closing report.
+- **A session that finishes first commits a merge note** on its branch,
+  `agent/merges/<branch>.md` (`main.md` from the main checkout): its
+  status and the git-ignored files to carry over (its waits are already
+  in `context/`). Then it takes a `machine-lock hold` and checks whether
+  another session is still working: one the session tools show working
+  whose branch carries no merge note. If one is, it releases the hold,
+  skips steps 2–5 of "Finishing a session", leaves its worktree and says
+  so in the closing report.
 - **Otherwise it merges its own branch and every branch carrying a merge
   note,** as step 3 says (on a public repo into one branch for one PR,
-  never into `main`), runs the full check, writes the status from the
-  notes, and removes the notes, the merged worktrees and their branches.
+  never into `main`), runs the full check, then writes the status
+  (step 2) from the notes and removes the notes, the merged worktrees
+  and their branches.
   A branch without a note belongs to a live session, perhaps paused on a
   question: leave it and its worktree, and name it in the closing
   report.

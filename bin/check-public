@@ -58,6 +58,10 @@ fi
 grep ' ' "$pat" >"$phrases"
 
 cd "$top" || exit 2
+# Show non-ASCII paths as they are, so an accented private word in a file
+# name matches (git quotes them as octal escapes by default).
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.quotePath GIT_CONFIG_VALUE_0=false
+export GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
 hits=0
 
 # Reads a text, joins its lines, collapses its whitespace, and prints
