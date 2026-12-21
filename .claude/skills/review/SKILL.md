@@ -55,6 +55,8 @@ description: How a change to this toolkit (the global file, skills, README, CHAN
   command a change mentions, or that pointed at text the change moved,
   still exists under that name. The hook's message names the global
   file's "Toolkit changes", so that heading stays.
+- **A rule removed or moved still has a home:** compare the old file
+  with the new one, and find each dropped rule in its new place.
 - **No model identifiers** in tracked files; model families by name are
   fine where the user's preferences choose between them.
 
@@ -65,6 +67,7 @@ wrongly, or the user would be misled by what a session tells them:
 
 - a rule that contradicts another, or that a session can't act on;
 - a reference that no longer resolves;
+- a rule lost without a new home;
 - something personal in a tracked file;
 - a `CHANGES.md` entry missing, mis-versioned, or with a step that can't
   be skipped when already done;
