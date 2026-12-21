@@ -63,6 +63,10 @@ log() {
 # The operating guidance for sessions, printed by "machine-lock help". It
 # runs before the lock folder is made, so it works wherever the script can.
 usage() {
+  # Name the main checkout's copy, which stays when a worktree is removed.
+  help_ml=$ML
+  common=$(git -C "$(dirname "$ML")" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) &&
+    [ -x "$(dirname "$common")/bin/machine-lock" ] && help_ml="$(dirname "$common")/bin/machine-lock"
   cat <<EOF
 machine-lock: one machine-wide queue for heavy work
 
@@ -71,7 +75,7 @@ beside another session's build runs slower and measures wrong. This queue
 gives heavy work the machine to itself; light work never waits. It is not
 on PATH, so every call spells out its full path:
 
-  $ML
+  $help_ml
 
 WHAT RUNS UNDER IT
   Heavy work runs under the lock: builds, test suites, benchmarks and
