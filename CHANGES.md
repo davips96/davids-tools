@@ -54,8 +54,8 @@ had no versions before 1.0.0, the first release with this file.
 
 1. Add the "Across projects" section from `global/PREFERENCES.example.md`
    to the end of `context/preferences.md`, with its choice unmarked (the
-   default holds), and commit it in `context/`. Mention the setting to
-   the user in one line; record their choice if they give one.
+   default holds), and commit it in `context/`; record the user's choice
+   if they give one.
 
 ## 1.4.0 · 2026-12-20.1: tidier endings, parallel sessions, plainer questions
 

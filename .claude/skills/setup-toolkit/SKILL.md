@@ -205,10 +205,11 @@ list all three: the private side stays out of the repo.
 When `context/preferences.md` exists, this is a redo: ask only which
 settings the user wants to change. Otherwise copy
 `global/PREFERENCES.example.md` there and drop its comment. Then walk the
-user through its five settings, one numbered question each, in their
-order: parallel work, models for small tasks, and the
-three review-density settings (session reviews, review rounds, phase-end
-review). For each, say what each choice does and whether it uses more
+user through its six settings, one numbered question each, in their
+order: parallel work, models for small tasks, the three review-density
+settings (session reviews, review rounds, phase-end review), and changes
+to another project (whether the session the user OKs a change in may
+make it in another project's own files). For each, say what each choice does and whether it uses more
 or less usage, from the file's explanations: usage grows faster than the
 work as more subagents run in parallel, so sequential is the least; they
 can ask for Sonnet or Haiku for small tasks, while reviewer subagents always run on Opus to catch what a smaller model missed; and each review setting turned
