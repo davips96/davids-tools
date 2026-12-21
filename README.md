@@ -23,8 +23,8 @@ Don't make the symlinks or write their profile before that conversation.
   or the project you name. It does the work itself, digging into docs,
   planning or building, and spreads parallel pieces over subagents. No
   session starts another: you open a session wherever you want work done,
-  at the Mac or from your phone. One session writes in a project at a
-  time.
+  at the Mac or from your phone. Two sessions can share a project, each
+  on its own branch; the last to finish merges both and cleans up.
 - **A building session** runs a build, check and review loop with a
   reviewer subagent, and keeps going across tasks until something needs
   you. It leaves its report in its last message, at the top of the
@@ -89,6 +89,9 @@ bin/check-public          checks tracked files and unpushed commit messages for 
                           private words in context/private-words.txt
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
+CLAUDE.md, .claude/skills/review/
+                          this repo's own project file and review skill, for sessions
+                          that change the toolkit
 agent/                    this repo's own intent and plan, in the shape every project uses
 ```
 

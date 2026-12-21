@@ -20,8 +20,9 @@ adds its own code standards and its bar, and keeps the result in
   global file's "Usage preferences" and "How projects run" say how).
   With one round, the implementer fixes its findings and moves on; with
   more, when the last allowed round's review still has important
-  findings, the implementer rethinks the approach instead of patching
-  on.
+  findings, the implementer fixes the small, contained ones and runs the
+  checks, and rethinks the approach only when the findings point at it
+  (the same kind keeps coming back, or fixes break other things).
 - A finding the reviewer makes again and again is fixed at its source: this
   skill, a lint rule, or the project's `CLAUDE.md`.
 
