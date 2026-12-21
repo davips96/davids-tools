@@ -36,7 +36,8 @@ Toolkit version seen: [version of the newest entry in CHANGES.md]
   what landed.
 - **`private-words.txt`, what must stay out of the public toolkit repo:**
   the user's name and handles, project names, anything else, one per
-  line (`#` starts a comment). `bin/check-public` reads it.
+  line (`#` starts a comment); a phrase matches even where a line break
+  splits it. `bin/check-public` reads it.
 
 ## Advice on the layout
 

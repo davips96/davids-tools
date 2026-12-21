@@ -182,8 +182,9 @@ commit the three in `context/`.
 
 Then ask what must never reach the public repo: their name and handles,
 their project names, anything else. Write each on its own line in
-`context/private-words.txt` and commit it; `bin/check-public` reads it to
-check the repo before anything is pushed. Run it once to see it pass.
+`context/private-words.txt` and commit it;
+`~/Projects/davids-tools/bin/check-public` reads it to check the repo
+before anything is pushed. Run it once to see it pass.
 
 Then the sync, a SessionStart hook in `~/.claude/settings.json` that
 fast-forwards the checkout to `origin/main` whenever a session starts,

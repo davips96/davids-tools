@@ -26,10 +26,13 @@ says what it is for and `agent/PLAN.md` where it stands.
   and so another session's start never moves files under work.
 - **Each change carries its `CHANGES.md` entry and version,** sized as
   the header of `CHANGES.md` says.
-- **Run `bin/check-public` before every push.** It searches tracked
-  files and the branch's commit messages for the words in
-  `context/private-words.txt`; a hit is fixed before the push, by
-  rewording the file or the commit message.
+- **Run `~/Projects/davids-tools/bin/check-public` before every push**
+  (from a worktree, its own copy, `bin/check-public`, checks that
+  worktree). It searches what the push would publish (HEAD's files, the
+  lines and messages of unpushed commits, authors, the branch name) for
+  the words in `context/private-words.txt`. A hit in HEAD is fixed in the
+  file; a hit in an earlier commit stays in history, so rewrite that
+  commit before pushing.
 - **Pushing, the PR and the merge** follow the global file: the user's OK
   to push and open a PR (a request for a PR is that OK); the merge is
   theirs.

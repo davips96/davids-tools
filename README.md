@@ -86,8 +86,9 @@ hooks/install.sh          adds that hook to ~/.claude/settings.json
 bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
                           benchmarks, captures), so each runs with the machine to itself;
                           `machine-lock help` says how sessions use it
-bin/check-public          checks tracked files and unpushed commit messages for the
-                          private words in context/private-words.txt
+bin/check-public          checks what a push would publish (committed files, unpushed
+                          commits, the branch name) for the private words in
+                          context/private-words.txt
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 CLAUDE.md, .claude/skills/review/

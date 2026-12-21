@@ -84,7 +84,7 @@ had no versions before 1.0.0, the first release with this file.
    `context/projects/`: one word or phrase per line, as
    `global/CONTEXT.example.md` describes. Commit it in `context/`, tell
    the user what is in it so they can add to it, and run
-   `bin/check-public` once; on a hit, tell the user and narrow the word
+   `~/Projects/davids-tools/bin/check-public` once; on a hit, tell the user and narrow the word
    (a common word or the toolkit's own name hits everywhere).
 3. Add `private-words.txt` and `reviews/`, when present, to the index in
    `context/README.md`, and commit it in `context/`.
