@@ -1,6 +1,6 @@
 ---
 name: start-project
-description: The conversation with the user that starts a project, adds a major feature or rework, or onboards an existing project onto the agent/ files. Use when the user wants to start, spin up or begin a project, talk through a new feature or a rework, or onboard, convert or migrate a project that has no agent/ folder or an older one. Runs in a session in the project's folder that the user talks to directly, before any building, and ends with agent/INTENT.md read back to the user, the project's CLAUDE.md, its review skill and agent/PLAN.md.
+description: The conversation with the user that starts a project, adds a major feature or rework, settles a decision that changes a project's intent, or onboards an existing project onto the agent/ files. Use when the user wants to start, spin up or begin a project, talk through a new feature, a rework or a change of intent, or onboard, convert or migrate a project that has no agent/ folder or an older one. It starts from a written proposal the user answers by number. Runs in a session in the project's folder that the user talks to directly, before any building, and ends with agent/INTENT.md read back to the user, the project's CLAUDE.md, its review skill and agent/PLAN.md.
 ---
 
 # Starting a project
@@ -26,7 +26,33 @@ first.
 - **Onboarding** a project without `agent/`, or with an older shape. See
   "Onboarding" below; the conversation comes first all the same.
 
+## Start from a proposal
+
+For a new project, a new feature or rework, or a decision that changes
+the intent, write what you understand first, so the user answers a
+concrete proposal instead of open questions:
+`agent/proposals/<date>-<topic>.md`, holding
+
+- the user's words that set it off, quoted;
+- what it changes or contradicts in `agent/INTENT.md`, and why (for a
+  new project, what the intent would say);
+- the options, with your recommendation and why;
+- numbered questions, each standing on its own: what it is about, what
+  each option means, the numbers that bear on it.
+
+Commit it and put the questions in your message too, since the user may
+read where the file can't be opened. When their opening is too thin to
+propose from, ask about the problem first (below), then write it.
+
+They answer by number in one round. A deeper talk follows only on the
+questions they ask to go deeper on, run as "The conversation" below.
+Then the answers land in `agent/INTENT.md` and `agent/PLAN.md`, and the
+proposal's top says it is answered, when, and where each answer went.
+Onboarding keeps its own order (see "Onboarding").
+
 ## The conversation
+
+The deeper talk, and whatever the answers leave open, runs like this.
 
 - **Open on the problem.** When the user's opening doesn't say what
   problem the idea solves, ask that first: the friction behind an idea
