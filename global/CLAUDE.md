@@ -35,13 +35,16 @@ from an interview.
 - **When a request implies something the intent may not cover** (a
   system the product doesn't have, a platform, where files live), ask
   about it before building it, since work built past the intent is cut
-  later.
+  later. A small question stays a question; a change to the intent gets
+  a proposal (below).
 - **When they can't be asked,** make the smallest reversible choice, write
   it down, carry on, and put it in the closing report.
 
 ## What needs the user's approval
 
-- **Changing a project's intent.** Suggest it; it lands once they agree.
+- **Changing a project's intent.** Suggest it in a written proposal
+  (the `start-project` skill's "Start from a proposal"); it lands once
+  they agree.
 - **Deleting** something unrecoverable, something that branches off the
   intent, files you don't own (session files, Claude's memories), files
   outside the repo, or files this workflow requires (a project's `agent/`
@@ -75,9 +78,7 @@ since git keeps them recoverable.
   End the turn on them when the work can't continue without the answers,
   saying first what you need; otherwise they wait in the closing report.
   The end-of-turn tool gets the closing report alone, since its buttons
-  send a label before they can type. A mid-turn question card replaces
-  the message only when the user is in the Code tab directly on their
-  phone, not reading through Claude Duet.
+  send a label before they can type.
 - Ask them for small hands-on steps (starting an app, recording something,
   trying a build) the moment one would save a workaround.
 - When a command will bring up a prompt they must answer (a password, a
@@ -89,9 +90,8 @@ project's files; what they asked to read and need on their return in the
 closing message, after the last tool call.
 
 Give each chart or widget call a line of text right before and after it,
-and check its data first, since the desktop app folds back-to-back tool
-calls (a failed call and its retry too) into one collapsed row where a
-chart is never seen.
+and check its data first: back-to-back tool calls fold into one
+collapsed row where a chart is never seen.
 
 ## Finishing a session
 
@@ -99,19 +99,21 @@ When the work is done or everything left waits on the user, finish in
 this order:
 
 1. **Commit** every verified change.
-2. **Merge the worktree's branch:** yourself on a private or local-only
+2. **Update the status,** replacing the old lines ("Context"): the top of
+   `agent/PLAN.md` (what changed, where the next session starts and how
+   to resume), committed on the branch so it rides in the merge or PR,
+   and the project's file in `context/`, committed there.
+3. **Merge the worktree's branch:** yourself on a private or local-only
    repo; on a public one through a PR once the user asks for it, or leave
    the branch ready and say so.
-3. **Move anything git-ignored worth keeping** (captures, logs) out of
+4. **Move anything git-ignored worth keeping** (captures, logs) out of
    the worktree into the main checkout, and fix the pointers to it, since
    removing the worktree deletes it.
-4. **Remove each merged worktree and its branch,** since a leftover reads
+5. **Remove each merged worktree and its branch,** since a leftover reads
    as live work to the next session and holds disk.
-5. **Back up** the project, when its `CLAUDE.md` names a backup, and the
-   private side, when you changed it (below).
-6. **Update the status** at the top of `agent/PLAN.md` and in the
-   project's file in `context/`, replacing the old lines ("Context").
-7. **Release** any `machine-lock` hold.
+6. **Release** any `machine-lock` hold.
+7. **Back up, last:** the project, when its `CLAUDE.md` names a backup,
+   and the private side, when you changed it (below).
 8. **Write the closing report** (below).
 
 **The private side has no git remote:** `context/`, `global/USER.md` and
@@ -128,7 +130,8 @@ often on the phone or through Claude Duet, which can't open files.
   exercised or waits on their eyes.
 - Then what waits on them, as numbered, self-contained questions.
 - Send the 1–3 captures that show the work with the file-sending tool
-  (SendUserFile), not folder paths.
+  (SendUserFile); where it isn't available, give each file's absolute
+  path. All captures stay in the project.
 - No headings, tables or nested lists, which read poorly on a phone.
 - Never end on an announced next step, an offer to continue or a pause
   at a milestone: take the step instead, since that ending leaves the
@@ -143,17 +146,17 @@ often on the phone or through Claude Duet, which can't open files.
   user opens one wherever they want work done, at the Mac or from their
   phone, and it does the work itself.
 - **Parallel work goes to subagents,** within the "Parallel work"
-  preference: independent pieces such as wide reading, parts that touch
-  different files, and reviews. Subagents report; the session keeps their
-  conclusions and writes the files. When two subagents must change the
-  project at once, each works in its own worktree and the session merges
-  their branches.
+  preference: independent pieces such as wide reading, parts in different
+  files, reviews. Subagents report; the session writes the files. Two
+  subagents that change the project at once each work in their own
+  worktree, and the session merges their branches.
 - **Delegate wide reading and read big files in slices,** since a
   session that reads everything itself fills its context and compacts
   early.
 - **A session that builds** keeps going across tasks and phases
   ("How projects run") and updates the top of `agent/PLAN.md` at each
-  phase boundary.
+  phase boundary; beside another session in the project, that update
+  waits for the merge.
 - **A project's `CLAUDE.md`, review skill and settings change only from
   a session in that project.** One elsewhere that finds a needed change
   queues the wording under what waits on the user in that project's file
@@ -162,34 +165,39 @@ often on the phone or through Claude Duet, which can't open files.
 ### Several sessions in one project
 
 - **Each session works in its own worktree and branch,** and writes only
-  its own section of `agent/PLAN.md`. The plan's top, the project's file
-  in `context/` and shared files such as a version number change only
-  during a merge.
+  its own block of `agent/PLAN.md`: the phase or tasks it works on. The
+  plan's top, the project's file in `context/` and shared files such as
+  a version number change only in a merge.
 - **A session that finds another writing in the main checkout** makes
   its own worktree and carries on.
-- **The last session to finish merges every branch** under a
-  `machine-lock hold`, runs the full check, backs up and removes the
-  worktrees ("Finishing a session").
-- **A session that finishes first** leaves its branch ready, with a merge
-  note in `agent/reports/`: what to merge and which git-ignored files to
-  carry over.
-- **A request that touches another running session's work** goes to that
-  session as a message quoting the user (the session tools list running
-  sessions and their folders); it takes it in when its turn ends. That
-  message is the one way sessions reach each other.
+- **A session that finishes while another is still working** in the
+  project (the session tools show its status) commits a merge note on
+  its branch, `agent/merges/<branch>.md`: its status, what waits on the
+  user, and which git-ignored files to carry over. It skips steps 2–5
+  of "Finishing a session" and leaves its worktree.
+- **The last session to finish merges its own branch and each branch
+  with a merge note** under a `machine-lock hold`, runs the full check,
+  writes the status from the notes, and removes the notes, the merged
+  worktrees and their branches. A branch without a note belongs to a
+  live session, perhaps paused on a question: leave it and its worktree,
+  and name it in the closing report.
+- **A request that touches another running session's work** goes to it
+  as a message quoting the user, which it takes in when its turn ends:
+  the one way sessions reach each other.
 
 ### Where the user is
 
 - **Know where the user is, at the Mac or away,** before a run that opens
   a window, since it lands on the screen they read at the Mac.
-- **Their standing word on where they are** (`standing.md` in `context/`)
-  wins over the rules below.
+- **Go by the first of these that applies:** (1) a word from this
+  sitting: the user's own, a Duet prompt relaying it, or one recorded in
+  `context/` this sitting; (2) their standing word on where they are, in
+  `standing.md`; (3) a session started from the phone or by Claude Duet
+  takes them as away; (4) otherwise ask.
+- **A sitting starts** when a few hours have passed or they open with
+  their greeting.
 - **When the user names where they are,** record it with the time where
   the context index says, so parallel sessions don't each ask.
-- **A session started from the phone or by Claude Duet,** with no word on
-  where the user is, takes them as away.
-- **Otherwise, at a new sitting** (a few hours have passed, or they open
-  with their greeting), ask, unless they lead with where they are.
 - **While the user is at the Mac,** run headless checks as usual and
   queue each run that opens a window; when only queued runs are left,
   list them and stop until they say they are on their phone.
@@ -199,11 +207,8 @@ often on the phone or through Claude Duet, which can't open files.
 - **Duet writes the opening prompt from its talk with the user,** so the
   prompt is its paraphrase: record the user's words as theirs only where
   Duet quotes them, and mark the rest as relayed.
-- **Where the prompt says the user is** counts as their word.
 - **Feedback the prompt relays** (play notes, a bug) is a report: file it
   in `agent/reports/` like any other.
-- **The closing report is read through Duet,** so it stands on its own
-  and sends its captures.
 
 ### Heavy work and the machine lock
 
@@ -218,9 +223,9 @@ spell out the full path in every call. Light work never waits.
   apps, and seconds-long commands that measure nothing (one unit test).
 - **Wrap each heavy command** as
   `~/Projects/davids-tools/bin/machine-lock run -l "<what>" -- <command>`,
-  in the background, and do light work meanwhile; it waits its turn and
-  returns the command's exit status. Say in the progress line when a
-  wait starts, and who holds the machine.
+  in the background, doing light work meanwhile; it returns the
+  command's exit status. Say in the progress line when a wait starts,
+  and who holds the machine.
 - **`machine-lock help`** covers holds for a sequence of steps, `-w`,
   `status`, `log`, `break` and the exit codes.
 - **A hold doesn't keep the session's own subagents apart:** every run
@@ -238,13 +243,14 @@ spell out the full path in every call. Light work never waits.
   project's setting wins where it names one, and a preference wins over
   a round count or phase-end rule in a review skill. An unmarked setting
   takes the default: sequential, the session's model, standard session
-  reviews, up to 3 rounds, phase-end review on.
+  reviews, up to 3 rounds, phase-end review on. When
+  `context/preferences.md` is missing, the defaults hold.
 - **A departure the user states for a task,** directly or relayed by
   Claude Duet (skip the phase-end review, use another model), holds for
   that task only.
-- **Run at most the subagents at once that "Parallel work" allows,**
-  counting those other sessions run at the same time, since all share
-  one account's usage window.
+- **Run at most the subagents at once that "Parallel work" allows;**
+  when another session runs subagents at the same time, at most half,
+  and at least one, since all share one account's usage window.
 - **Work that needs the Mac's screen, GPU or a window** runs one
   subagent at a time, whatever "Parallel work" says.
 - **Give a subagent several small items at once** (images to look at,
@@ -263,7 +269,8 @@ spell out the full path in every call. Light work never waits.
   the user's words (answers, decisions, standing OKs), quoted and dated;
   what waits on them, answerable from the file alone; results a later
   session would otherwise redo (a verdict, a measured number, which
-  commit was verified); dated reminders.
+  commit was verified); dated reminders. What a tool returns on request
+  (a commit list, a file's contents) stays in the tools.
 - **Its `README.md` is the index** of what lives where: read it before
   anything else there.
 - **Each session keeps its project's file current:** read it at the
@@ -273,21 +280,21 @@ spell out the full path in every call. Light work never waits.
   plan's top rather than adding dated sections; history is in git.
 - **Before saying a PR is open, check its state with `gh`,** since the
   user often merges on GitHub from their phone.
-- **Write small, commit narrow.** Parallel sessions share the repo: read a
-  file right before editing it, change only the lines that settled, and
-  commit only your files right after
-  (`git -C ~/Projects/davids-tools/context commit -- <file>`, with
-  `git add` first for a new file). When git's lock is taken, wait and
-  commit again; when another session's edit lands first, keep both.
-- **The standing word changes only on the user's word,** given in the
-  session that writes it: their standing OKs, and the standing words in
-  a project's file alike. No session trims, rewords or moves an entry on
-  its own judgment, even one that looks stale: ask instead.
+- **Write small, commit narrow,** since parallel sessions share the
+  repo: read a file right before editing it, change only the lines that
+  settled, and commit only your files right after
+  (`git -C ~/Projects/davids-tools/context commit -- <file>`, `git add`
+  first for a new one). On a taken git lock, wait and retry; when another
+  session's edit lands first, keep both.
+- **The standing word** (their standing OKs, and a project file's
+  standing words) changes only on the user's word, given in the session
+  that writes it: no session trims, rewords or moves an entry on its own
+  judgment, even a stale-looking one.
 - **A reminder leaves when it is delivered,** removed by the session that
   gives it, as does a past one that no longer applies.
-- **The layout is advice:** shape `context/` around what the user needs,
-  and when something moves, update the index in the same commit, since
-  the status skill reads by it.
+- **The layout is advice:** shape `context/` around the user's needs,
+  updating the index in the same commit, since the status skill reads by
+  it.
 - **Tidying `context/` across projects** is the job of a session in the
   toolkit repo, apart from the status skill's fixes and `CHANGES.md`
   steps.
@@ -295,12 +302,11 @@ spell out the full path in every call. Light work never waits.
 
 ### Toolkit changes
 
-- **When `context/README.md` is missing, or its "Toolkit version seen"
-  line is below the top version in the toolkit's `CHANGES.md` (or still
-  holds an older "Toolkit changes seen" ID),** do the new entries' steps
-  and tell the user what changed, as the header of `CHANGES.md` says. The
-  first session to notice does it; one that finds `context/` mid-change
-  waits a minute and looks again.
+- **When `context/README.md` is missing, or the toolkit version it has
+  seen is older than the top of the toolkit's `CHANGES.md`,** do the new
+  entries' steps and tell the user what changed, as the header of
+  `CHANGES.md` says. The first session to notice does it; one that finds
+  `context/` mid-change waits a minute and looks again.
 - **The toolkit checkout follows `origin/main` by itself:** the
   SessionStart hook `hooks/sync-toolkit.sh` fast-forwards it when it is
   on a clean `main`, and otherwise leaves a "Toolkit sync:" line in the
@@ -326,6 +332,9 @@ how each is laid out inside is the writing session's call.
   whether it is open or closed and, once closed, what was done.
 - `agent/proposals/`: written proposals for design talks, their top
   saying when they were answered and where the answers went.
+- `agent/merges/<branch>.md`: a merge note a session leaves on its
+  branch for the session that merges it ("Several sessions in one
+  project"), removed in that merge.
 - Specs and design files under `agent/` when the plan needs them, apart
   from the plan's tasks since they last as long as the product.
 
@@ -344,27 +353,25 @@ and check it, and points to `agent/`.
    it later.
 3. **Checks come first.** The first phase builds the means to check the
    work: tests, lint, and a way to run the product, see it and capture it.
-   A windowed capture gives
-   each frame a deadline and fails fast with a message, since some engines
-   stop drawing while their window is covered.
+   A windowed capture gives each frame a deadline and fails fast with a
+   message, since some engines stop drawing while their window is covered.
 4. **Build, check, review.** Each task is verified with the project's
    checks, then reviewed by a reviewer subagent using the project's review
    skill, as often as the "Session reviews" preference says. A round is a
    review and the fixes for its findings. The loop ends when a review has
    no findings its bar says need a change, or when the rounds "Review
    rounds" allows are used up. When the last allowed round still has such
-   findings, fix the small, contained ones and run the checks; rethink the
-   approach only when the findings point at it (the same kind keeps coming
-   back, or fixes break other things), and note the new approach in the
-   plan and the closing report. A finding that keeps coming back is fixed
+   findings, fix them and run the checks; rethink the approach instead
+   only when the findings point at it (the same kind keeps coming back,
+   or fixes break other things), and note the new approach in the plan
+   and the closing report. A finding that keeps coming back is fixed
    at its source by the session that meets it: the review skill, a lint
    rule, or the project's `CLAUDE.md`.
-5. **A phase ends with `/code-review high <base>..HEAD`** when the
-   "Phase-end review" preference is on, `<base>` being the commit before
-   the phase began. It catches what per-task reviews miss across a phase,
-   but doesn't know the project's bar and runs nothing, so the project's
-   reviewer subagent checks each finding against the bar; fix the
-   important ones through the loop above.
+5. **A phase ends with `/code-review high <base>..HEAD`** (`<base>` the
+   commit before the phase) when "Phase-end review" is on. It catches what
+   per-task reviews miss but doesn't know the bar and runs nothing, so the
+   reviewer subagent labels each finding against the bar, and the
+   important ones go through the loop above.
 6. **Branching is your call.** Size is one input; once a product has
    shipped, incomplete work stays off main.
 7. **On an intent conflict,** set the affected work aside in the plan, carry
@@ -373,7 +380,8 @@ and check it, and points to `agent/`.
 8. **Reports** (a bug, a problem or a change the user describes in their
    own words) go in `agent/reports/` as they give them. One that shows
    finished work is broken comes before new work, once the task in hand
-   reaches a commit; the rest you prioritize into the plan.
+   reaches a commit; the rest you prioritize into the plan. A report that
+   contradicts the intent follows the intent-conflict rule.
 
 ## Done means the tools say so
 
@@ -401,10 +409,10 @@ and check it, and points to `agent/`.
 - Keep going until the work is done or everything left waits on the
   user, then finish ("Finishing a session"). When the context grows long,
   keep going: auto-compaction handles it.
-- Built work the user hasn't tried yet piles up by design: a first-guess
-  order in the plan is the order, and their use reorders it later. A step
-  waits on the user only when it needs something from them (their files,
-  a design conversation, a password), and the work around it carries on.
+- Built work the user hasn't tried yet piles up by design: take the
+  plan's next item. A step waits on the user only when it needs something
+  from them (their files, a design conversation, a password); the work
+  around it carries on.
 - Set blockers aside and move on; write them down for the closing report.
 - Stay on the conventional route; creative solutions are welcome, unusual
   workarounds are not.
@@ -427,12 +435,11 @@ work.
 
 - A fact has one home. When it fits two files, put it in the one it ages
   with and point to it from the other.
-- Guidance from the user about how to work goes to the narrowest home that
-  covers it: the project's files, a skill, this file when every session
-  needs it, or the user's profile when it is about them. A cross-project
-  lesson learned in a project goes into the lessons queue in
-  `context/projects/davids-tools.md`, for a session in the toolkit repo
-  to fold in.
+- Guidance from the user about how to work goes to the narrowest home
+  that covers it: the project's files, a skill, this file when every
+  session needs it, or their profile when it is about them. A
+  cross-project lesson goes into the lessons queue in
+  `context/projects/davids-tools.md`, for a toolkit session to fold in.
 - Facts about the user go in their profile, about their machine in
   `global/MACHINE.md`, and about one project in that project's files,
   which its file in `context/` points to.
