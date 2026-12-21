@@ -96,7 +96,11 @@ collapsed row where a chart is never seen.
 ## Finishing a session
 
 When the work is done or everything left waits on the user, finish in
-this order:
+this order, skipping a step with nothing to do: a request that changed
+no files (running the app, a status answer) needs only the closing
+report. Only finished work is merged: a session stopped mid-task on the
+user's answer keeps its branch and worktree, skips steps 3–5, and names
+them in the closing report.
 
 1. **Commit** every verified change.
 2. **Update the status,** replacing the old lines ("Context"): the top of
@@ -129,7 +133,8 @@ often on the phone or through Claude Duet, which can't open files.
 - Then what was verified, apart from what was built but not yet
   exercised or waits on their eyes.
 - Then what waits on them, as numbered, self-contained questions.
-- Send the 1–3 captures that show the work with the file-sending tool
+- When the work has something to see, send the 1–3 captures that show
+  it with the file-sending tool
   (SendUserFile); where it isn't available, give each file's absolute
   path. All captures stay in the project.
 - No headings, tables or nested lists, which read poorly on a phone.
@@ -170,13 +175,15 @@ often on the phone or through Claude Duet, which can't open files.
   a version number change only in a merge.
 - **A session that finds another writing in the main checkout** makes
   its own worktree and carries on.
-- **A session that finishes while another is still working** in the
+- **A session that finishes its work while another is still working** in the
   project (the session tools show its status) commits a merge note on
   its branch, `agent/merges/<branch>.md`: its status, what waits on the
   user, and which git-ignored files to carry over. It skips steps 2–5
   of "Finishing a session" and leaves its worktree.
 - **The last session to finish merges its own branch and each branch
-  with a merge note** under a `machine-lock hold`, runs the full check,
+  with a merge note** as step 3 says (on a public repo into one branch
+  for one PR, never into `main`), under a `machine-lock hold`, runs the
+  full check,
   writes the status from the notes, and removes the notes, the merged
   worktrees and their branches. A branch without a note belongs to a
   live session, perhaps paused on a question: leave it and its worktree,

@@ -74,16 +74,18 @@ had no versions before 1.0.0, the first release with this file.
    (under "Backups", as in `global/MACHINE.example.md`), ask the user for
    one, by default next to their other backups, such as a cloud-synced
    Backups folder; when they are away, put the question under what waits
-   on them in `context/projects/davids-tools.md` and skip the rest of
-   this step. Record the folder under "Backups" in `global/MACHINE.md`,
-   then make the first backup: a `git bundle` of `context/` plus copies
-   of `global/USER.md` and `global/MACHINE.md`.
+   on them in the toolkit's file in `context/projects/`, worded so the
+   session that hears the answer records it under "Backups" in
+   `global/MACHINE.md` and makes the first backup. Otherwise record the
+   folder there; the first backup is the last step of this session's
+   finish ("Finishing a session", step 7), after the commits below.
 2. When `context/private-words.txt` is missing, write it from the
    profile, the machine notes and the project names in
    `context/projects/`: one word or phrase per line, as
    `global/CONTEXT.example.md` describes. Commit it in `context/`, tell
    the user what is in it so they can add to it, and run
-   `bin/check-public` once to see it pass.
+   `bin/check-public` once; on a hit, tell the user and narrow the word
+   (a common word or the toolkit's own name hits everywhere).
 3. Add `private-words.txt` and `reviews/`, when present, to the index in
    `context/README.md`, and commit it in `context/`.
 4. For each project whose review skill still says that after the last

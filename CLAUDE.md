@@ -3,7 +3,8 @@
 This repo is the toolkit every session carries into every project: the
 global file (`global/CLAUDE.md`, linked as `~/.claude/CLAUDE.md`), the
 skills (`skills/`, linked as `~/.claude/skills`, plus
-`.claude/skills/setup-toolkit/` for this repo alone), the SessionStart
+`.claude/skills/setup-toolkit/` and `.claude/skills/review/` for this
+repo alone), the SessionStart
 hook (`hooks/`), the tools (`bin/machine-lock`, `bin/check-public`) and
 `CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
 says what it is for and `agent/PLAN.md` where it stands.
@@ -23,10 +24,8 @@ says what it is for and `agent/PLAN.md` where it stands.
 - **Work in a worktree on its own branch,** so the main checkout stays
   on a clean `main` and the SessionStart sync keeps fast-forwarding it,
   and so another session's start never moves files under work.
-- **Each change carries its `CHANGES.md` entry and version,** as the
-  header of `CHANGES.md` says: major when the user has to act or answer
-  setup questions again, minor for new or changed behaviour, patch for
-  fixes and wording.
+- **Each change carries its `CHANGES.md` entry and version,** sized as
+  the header of `CHANGES.md` says.
 - **Run `bin/check-public` before every push.** It searches tracked
   files and the branch's commit messages for the words in
   `context/private-words.txt`; a hit is fixed before the push, by
@@ -39,7 +38,8 @@ says what it is for and `agent/PLAN.md` where it stands.
   merged version, and say so; while it is open, say the next session
   start picks it up after the merge.
 - **Remove the worktree and its branch once merged** ("Finishing a
-  session" in the global file), since a leftover reads as live work.
+  session" in the global file), since a leftover reads as live work. A
+  session that finds a toolkit worktree whose PR has merged removes it.
 
 ## Checking it
 
