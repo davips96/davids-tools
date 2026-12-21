@@ -209,8 +209,10 @@ user through its six settings, one numbered question each, in their
 order: parallel work, models for small tasks, the three review-density
 settings (session reviews, review rounds, phase-end review), and changes
 to another project (whether the session the user OKs a change in may
-make it in another project's own files). For each, say what each choice does and whether it uses more
-or less usage, from the file's explanations: usage grows faster than the
+make it in another project's own files). For each, say what each choice
+does and whether it uses more or less usage (for the last, what it
+trades: one OK instead of two, made by a session that knows that project
+less well), from the file's explanations: usage grows faster than the
 work as more subagents run in parallel, so sequential is the least; they
 can ask for Sonnet or Haiku for small tasks, while reviewer subagents always run on Opus to catch what a smaller model missed; and each review setting turned
 down saves usage and may let more slip through, turned up costs more and

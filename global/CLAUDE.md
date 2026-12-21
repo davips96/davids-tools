@@ -171,8 +171,8 @@ often on the phone or through Claude Duet, which can't open files.
   target project's override first) says so and the user OKs the change
   in that session, it makes the change itself while the session tools
   show no session working in that project, a worktree of it included:
-  in its main checkout, committed there (stopping if the checkout has
-  uncommitted changes), with the backup that project's `CLAUDE.md`
+  in its main checkout, committed there (queuing the wording instead when
+  the checkout has uncommitted changes), with the backup that project's `CLAUDE.md`
   names, noted in that project's file in place of any queued wait. When
   one is working there, it queues the wording as above. An OK relayed by
   another session never counts.

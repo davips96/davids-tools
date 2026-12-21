@@ -2,7 +2,8 @@
 
 How much of the user's Claude Code usage sessions spend on subagents
 and reviews, and how sessions share work across projects. The global
-file ("Usage preferences" and "Sessions") says how sessions act on it. A project can override any setting in a "Preferences" section of its
+file ("Usage preferences" and "Sessions") says how sessions act on it.
+A project can override any setting in a "Preferences" section of its
 file in `context/projects/`; a setting it doesn't name follows this file.
 
 <!--
