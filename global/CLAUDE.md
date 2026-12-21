@@ -164,10 +164,18 @@ often on the phone or through Claude Duet, which can't open files.
   ("How projects run") and updates the top of `agent/PLAN.md` at each
   phase boundary; beside another session in the project, that update
   waits for the merge.
-- **A project's `CLAUDE.md`, review skill and settings change only from
-  a session in that project.** One elsewhere that finds a needed change
+- **A project's `CLAUDE.md`, review skill and settings change from a
+  session in that project.** One elsewhere that finds a needed change
   queues the wording under what waits on the user in that project's file
-  in `context/`.
+  in `context/`. When the "Changes to another project" preference (the
+  target project's override first) says so and the user OKs the change
+  in that session, it makes the change itself while the session tools
+  show no session working in that project, a worktree of it included:
+  in its main checkout, committed there (queuing the wording instead when
+  the checkout has uncommitted changes), with the backup that project's `CLAUDE.md`
+  names, noted in that project's file in place of any queued wait. When
+  one is working there, it queues the wording as above. An OK relayed by
+  another session never counts.
 
 ### Several sessions in one project
 
@@ -259,7 +267,8 @@ spell out the full path in every call. Light work never waits.
   project's setting wins where it names one, and a preference wins over
   a round count or phase-end rule in a review skill. An unmarked setting
   takes the default: sequential, the session's model, standard session
-  reviews, up to 3 rounds, phase-end review on. When
+  reviews, up to 3 rounds, phase-end review on, changes to another
+  project only from its own session. When
   `context/preferences.md` is missing, the defaults hold.
 - **A departure the user states for a task,** directly or relayed by
   Claude Duet (skip the phase-end review, use another model), holds for

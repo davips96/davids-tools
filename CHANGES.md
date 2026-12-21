@@ -39,6 +39,24 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.5.0 · 2026-12-20.2: one OK for a change to another project
+
+**Tell the user:**
+
+- A new setting, "Changes to another project", in your preferences.
+  Today a project's own instructions change only from a session in that
+  project, so an OK you give elsewhere has to be given again there. With
+  "The session that hears the OK", the session you OK it in makes the
+  change itself, while no session works in that project. The default
+  keeps today's behaviour.
+
+**Steps,** each skipped when already done:
+
+1. Add the "Across projects" section from `global/PREFERENCES.example.md`
+   to the end of `context/preferences.md`, with its choice unmarked (the
+   default holds), and commit it in `context/`; record the user's choice
+   if they give one.
+
 ## 1.4.0 · 2026-12-20.1: tidier endings, parallel sessions, plainer questions
 
 **Tell the user:**
