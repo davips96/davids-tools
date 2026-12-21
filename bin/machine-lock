@@ -18,6 +18,8 @@
 #       that its process is really hung).
 #   machine-lock log [N]
 #       The last N (default 20) takes, releases and breaks.
+#   machine-lock help (or -h, --help)
+#       How and when to use it, for the sessions that call it.
 #
 # -w is how long to wait in minutes before giving up with exit 75
 # (default: no limit; 0 tries once). Waiters are served first come, first
@@ -57,6 +59,96 @@ log() {
     tail -n 500 "$HISTORY" >"$HISTORY.$$" && mv "$HISTORY.$$" "$HISTORY"
   fi
 }
+
+# The operating guidance for sessions, printed by "machine-lock help". It
+# runs before the lock folder is made, so it works wherever the script can.
+usage() {
+  cat <<EOF
+machine-lock: one machine-wide queue for heavy work
+
+Sessions in different projects share one machine, and a check that runs
+beside another session's build runs slower and measures wrong. This queue
+gives heavy work the machine to itself; light work never waits. It is not
+on PATH, so every call spells out its full path:
+
+  $ML
+
+WHAT RUNS UNDER IT
+  Heavy work runs under the lock: builds, test suites, benchmarks and
+  timing checks, reference or replay checks, soaks, and windowed or
+  capture runs. A project's CLAUDE.md names its heavy commands.
+  Light work runs freely: reading, searching, planning, writing, git,
+  small edits, lint, and the user's own apps. So does a command that takes
+  a few seconds and measures nothing, such as a no-op incremental build or
+  one unit test.
+
+RUN ONE HEAVY COMMAND
+  machine-lock run -l "<what>" -- COMMAND [ARG...]
+  Waits its turn, runs COMMAND, and releases however it ends, exiting with
+  COMMAND's status. The label says what runs; status and the log add the
+  project. Run it in the background and do light work meanwhile. In the
+  foreground, the Bash tool's timeout can kill it mid-wait or
+  mid-command, so a killed run may have left its command half done.
+
+HOLD THE MACHINE FOR A SEQUENCE
+  machine-lock hold -l "<what>" [-f MINUTES]
+  machine-lock release
+  For a sequence with judgment between steps (a rebase, the whole check, a
+  re-record and a merge): hold takes the machine on a 60-minute lease (-f
+  sets whole minutes), run the steps, with machine-lock run inside going
+  straight through, then release at the end. Hold again before the lease
+  runs out to renew it for the same length, since an expired hold is
+  cleared for the next waiter.
+
+WAITING
+  -w MINUTES, on run or hold, gives up after that many whole minutes
+  (default: no limit). When you would rather not wait, -w 0 tries once
+  and exits 75 when the machine is busy: do light work and try again
+  later. Waiters are served first come, first served, and a waiter prints
+  who holds the machine every minute: say so in the progress line when a
+  wait starts.
+
+EXIT STATUS
+  When it gives up or is misused, it prints a line starting with
+  "machine-lock:" and exits 75 (busy, gave up waiting) or 2 (misused, or
+  its folder can't be written). A wrapped command may also return 75 or
+  2: read that line to tell "never ran" from "ran and failed". Otherwise
+  run exits with the command's own status.
+
+STATUS AND HISTORY
+  machine-lock status [-q]   who holds the machine, since when, and who
+                             waits; -q prints nothing and exits 0 when the
+                             machine is free, 1 when it is taken
+  machine-lock log [N]       the last N (default 20) takes, releases and
+                             breaks
+
+STALE AND HUNG HOLDERS
+  A stale holder clears itself: the next waiter clears a run whose wrapper
+  and command are both gone, a hold whose lease ran out, or anything from
+  before a restart (machine-lock break clears one at once). A live holder
+  that looks hung, far past its usual time, goes only after you check its
+  process is stuck, with machine-lock break --force; the session's report
+  then says so.
+
+STOPPING A HEAVY RUN EARLY
+  Stop its background task, then check with machine-lock status that the
+  machine is free: the run holds it until its command has ended, so stop
+  the command too if it is still running.
+
+SUBAGENTS
+  A hold doesn't keep a session's own subagents apart: every run from the
+  session goes straight through it, so under a hold give heavy steps to
+  one subagent at a time.
+
+SETTINGS
+  MACHINE_LOCK_DIR    the queue's folder, shared by every session
+                      (default ~/.cache/davids-tools/machine-lock)
+  MACHINE_LOCK_OWNER  who holds it (default the Claude Code session ID)
+  MACHINE_LOCK_POLL   seconds between a waiter's checks (default 5)
+EOF
+}
+
+case ${1:-} in help|-h|--help) usage; exit 0 ;; esac
 
 mkdir -p "$QUEUE" 2>/dev/null ||
   die "can't write $LOCK_DIR (a sandbox may block it); set MACHINE_LOCK_DIR to a writable folder shared by every session."
@@ -263,7 +355,7 @@ parse_opts() {
         [ "$1" = -w ] && WAIT=$2 || LEASE=$2
         shift 2 ;;
       --) shift; break ;;
-      -*) die "unknown option $1 (see the top of $0)" ;;
+      -*) die "unknown option $1 (see '$ML help')" ;;
       *) break ;;
     esac
   done
@@ -373,5 +465,5 @@ case $cmd in
   log)
     tail -n "${1:-20}" "$HISTORY" 2>/dev/null || echo "No history yet."
     ;;
-  *) die "unknown command '$cmd'; commands: run, hold, release, status, break, log (see the top of $0)" ;;
+  *) die "unknown command '$cmd'; commands: run, hold, release, status, break, log, help ('$ML help' says how to use them)" ;;
 esac
