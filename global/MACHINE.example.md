@@ -31,3 +31,10 @@ every bracket; drop a line that doesn't apply.
 - **[Docker, Xcode and the iOS simulator, other tools installed.]**
 - Tools and paths that serve one project are in that project's
   `CLAUDE.md`.
+
+## Backups
+
+- **The private side backs up to [folder, e.g. a cloud-synced
+  `~/Backups/davids-tools/`].** `context/`, `global/USER.md` and
+  `global/MACHINE.md` are git-ignored and have no remote, so this copy is
+  the only one off this Mac. [How a copy is made, and when.]

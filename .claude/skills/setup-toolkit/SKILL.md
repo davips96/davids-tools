@@ -129,9 +129,12 @@ machine can tell you:
   `python3 -c "import PIL"` for the image library
 
 Then ask only what the machine can't say: whether it stays awake and on a
-charger while they are away, and whether the lid stays open. Write
-`global/MACHINE.md`, drop the template's comment and brackets, and read
-it back.
+charger while they are away, whether the lid stays open, and where to
+back up the private side (`context/`, `global/USER.md`,
+`global/MACHINE.md`), which has no remote: by default next to their
+other backups, such as a cloud-synced Backups folder. Write
+`global/MACHINE.md`, the backup folder under its "Backups" heading, drop
+the template's comment and brackets, and read it back.
 
 ## 5. Give the old `~/.claude` content a home
 
@@ -176,6 +179,11 @@ and set "Toolkit version seen" to the version of the newest entry in
 arrived. Write `context/now.md` and `context/standing.md` as the index
 describes them, each a heading and a line saying what it holds, and
 commit the three in `context/`.
+
+Then ask what must never reach the public repo: their name and handles,
+their project names, anything else. Write each on its own line in
+`context/private-words.txt` and commit it; `bin/check-public` reads it to
+check the repo before anything is pushed. Run it once to see it pass.
 
 Then the sync, a SessionStart hook in `~/.claude/settings.json` that
 fast-forwards the checkout to `origin/main` whenever a session starts,
