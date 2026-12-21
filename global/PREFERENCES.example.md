@@ -1,8 +1,8 @@
 # Usage preferences
 
 How much of the user's Claude Code usage sessions spend on subagents and
-reviews. The global file ("Usage preferences") says how sessions act on
-it. A project can override any setting in a "Preferences" section of its
+reviews, and how sessions share work across projects. The global file
+("Usage preferences" and "Sessions") says how sessions act on it. A project can override any setting in a "Preferences" section of its
 file in `context/projects/`; a setting it doesn't name follows this file.
 
 <!--
@@ -99,3 +99,23 @@ tasks.
   checked and fixed. More usage.
 
 Choice: [Off | On]
+
+## Across projects
+
+### Changes to another project
+
+A project's `CLAUDE.md`, review skill and settings normally change only
+from a session in that project, on an OK given there. So when a session
+elsewhere (a toolkit review, a status check) proposes such a change, the
+user answers twice. Claude Code never lets a session act on an OK that
+another session relays, so the choice is which session makes the change.
+
+- **Only from that project's session:** the proposing session queues the
+  wording in the project's notes, and the user OKs it again in a session
+  there. The session that knows the project best makes every change.
+- **The session that hears the OK:** the session the user OKs the change
+  in makes it itself in the other project, while no session works there,
+  and notes it in that project's file. One OK instead of two; the change
+  is made by a session that knows that project less well.
+
+Choice: [Only from that project's session | The session that hears the OK]

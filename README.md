@@ -47,8 +47,9 @@ Don't make the symlinks or write their profile before that conversation.
   how dense reviews are: how often a session reviews and checks by hand,
   how many rounds a review runs, and whether a phase ends with a review.
   Turning a setting up catches more and costs more. Tests and scripted
-  runs always run. Your defaults are in `context/preferences.md`, and a
-  project can differ.
+  runs always run. One more setting says whether an OK you give in one
+  session lets it change another project's own instructions. Your
+  defaults are in `context/preferences.md`, and a project can differ.
 - **You talk to a project's session directly** to start a project (the
   `start-project` skill) and for design conversations that change what
   gets built; the same session then builds it.
