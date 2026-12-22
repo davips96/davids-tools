@@ -23,8 +23,10 @@ description: How a change to this toolkit (the global file, skills, README, CHAN
   labelled **important** (the bar says it needs a change), **nit** (taste;
   noted, no new round) or **pre-existing** (older than the change; noted
   for the plan).
-- The loop ends as the global file's "Build, check, review" says, with
-  the rounds the user's "Review rounds" preference allows.
+- The loop ends when a review has no important findings, or when the rounds
+  the user's "Review rounds" preference allows are used up. The implementer
+  fixes each important finding or answers it with the evidence that it is
+  wrong, in the last allowed round too, and checks the fixes.
 - A finding the reviewer makes again and again is fixed at its source:
   this skill, `bin/check-public`, or the repo's `CLAUDE.md`.
 
@@ -45,16 +47,19 @@ description: How a change to this toolkit (the global file, skills, README, CHAN
 - **Load cost:** what every session needs goes in the global file, which
   every session in every project loads; what one situation needs goes in
   a skill or a tool's `help`, loaded on demand; what only toolkit work
-  needs goes in the repo's `CLAUDE.md`. A global file that grows needs a
-  reason.
+  needs goes in the repo's `CLAUDE.md`. The global file holds 200 lines at
+  most (`bin/check-public` refuses more), so a new rule there replaces or
+  shortens an old one.
 - **The `CHANGES.md` entry:** present for every change, its version
   bumped by the biggest change (major, minor, patch as the header says),
   "Tell the user" in the user's terms, and steps that each say when to
   skip them.
 - **References resolve:** every section name, file path, skill name and
-  command a change mentions, or that pointed at text the change moved,
-  still exists under that name. The hook's message names the global
-  file's "Toolkit changes", so that heading stays.
+  command a change mentions, or that pointed at text the change moved, still
+  exists under that name. Projects' own files cite the global file's
+  "Sessions, subagents and context", "Usage preferences", "Heavy work and the
+  machine lock", "How projects run" and "Working without the user", so those
+  headings stay.
 - **A rule removed or moved still has a home:** compare the old file
   with the new one, and find each dropped rule in its new place.
 - **No model identifiers** in tracked files; model families by name are

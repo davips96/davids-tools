@@ -27,7 +27,7 @@ Don't make the symlinks or write their profile before that conversation.
   skill). No session starts another: you open a session wherever you want
   work done, at the Mac or from your phone. Several sessions can share a project,
   each on its own branch; the last to finish merges the finished ones and
-  cleans up.
+  cleans up (the `finish-session` skill).
 - **A building session** runs a build, check and review loop with a
   reviewer subagent, and keeps going across tasks until something needs
   you. It leaves its report in its last message, at the top of the
@@ -64,17 +64,23 @@ the next session runs; it leaves the checkout alone, and says so, when
 it has local changes or is on another branch. Every change merged here
 is a release with a semantic version (major: you need to act; minor:
 something works differently; patch: fixes and wording), and
-`CHANGES.md` says what each one means for you. The first session to see
-a new version tells you what changed since the version you last saw.
+`CHANGES.md` says what each one means for you. The same hook compares it
+with the version you last heard about, and the first session it tells about
+a new one tells you what changed.
+
+**The global file holds 200 lines at most,** the size Anthropic advises, since
+every session loads it and follows a short file better than a long one. What
+one situation needs lives in a skill, and `bin/check-public` refuses a longer
+file before a push.
 
 ## The files
 
 ### The shared side (tracked, the same for everyone)
 
 ```
-global/CLAUDE.md          the global file: how to work with the user, what needs their
-                          approval, sessions, subagents and context, the agent/ files, how projects
-                          run, the writing standard. ~/.claude/CLAUDE.md links here.
+global/CLAUDE.md          the global file, 200 lines at most: how to work with the user,
+                          what needs their approval, sessions, subagents and context, how
+                          projects run, the writing standard. ~/.claude/CLAUDE.md links here.
 global/MACOS.md           macOS quirks that hold on any Mac (signing prompts, debugger
                           prompts, BSD sed, zsh, locked screens)
 global/USER.example.md    the template for your profile
@@ -85,14 +91,15 @@ global/PREFERENCES.example.md
                           choice costs
 CHANGES.md                each version and what changed, for a session to tell you
 hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout to
-                          origin/main, so a merged change is what the next session runs
+                          origin/main, so a merged change is what the next session runs,
+                          and says when CHANGES.md has news for you
 hooks/install.sh          adds that hook to ~/.claude/settings.json
 bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
                           benchmarks, captures), so each runs with the machine to itself;
                           `machine-lock help` says how sessions use it
 bin/check-public          checks what a push would publish (committed files, unpushed
                           commits, the branch name) for the private words in
-                          context/private-words.txt
+                          context/private-words.txt, and the global file's length
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 CLAUDE.md, .claude/skills/review/
@@ -153,6 +160,7 @@ shape.
 | `what-waits-on-me` | this repo | A status report across your projects, read from `context/`; loads when you ask "what waits on me?" or "where do my projects stand?" |
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
+| `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install

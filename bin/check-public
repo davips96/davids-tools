@@ -1,5 +1,6 @@
 #!/bin/sh
-# check-public: checks that nothing private reaches this public repo.
+# check-public: checks that nothing private reaches this public repo, and
+# that the global file stays short enough to load in every session.
 #
 #   ~/Projects/davids-tools/bin/check-public
 #
@@ -20,11 +21,15 @@
 #     touches, its message, and its author and committer, apart from the
 #     identity in this checkout's git config, which publishes them anyway;
 #   - the branch name.
+# It also refuses a global/CLAUDE.md of more than 200 lines in HEAD, the size
+# Anthropic advises: past it, a new rule replaces or shortens an old one, or
+# goes in a skill.
 # A hit in an earlier commit stays in history after the file is fixed:
 # rewrite that commit before pushing.
 #
-# Exit status: 0 when clean, 1 when something matched, 2 when the words
-# file is missing or empty, or the checkout can't be read.
+# Exit status: 0 when clean, 1 when something matched or the global file is
+# too long, 2 when the words file is missing or empty, or the checkout can't
+# be read.
 #
 # CHECK_PUBLIC_WORDS=<path> reads the words from another file, for tests.
 
@@ -117,8 +122,17 @@ if printf '%s\n%s\n' "$branch" "$(echo "$branch" | tr '/_-' '   ')" | grep -i -w
   hits=1
 fi
 
+# The global file's length.
+max=200
+lines=$(git show HEAD:global/CLAUDE.md 2>/dev/null | wc -l | tr -d ' ')
+long=0
+if [ "$lines" -gt "$max" ]; then
+  echo "check-public: global/CLAUDE.md has $lines lines, over the limit of $max. Shorten or replace a rule, or move one to a skill."
+  long=1
+fi
+
 if [ "$hits" -eq 1 ]; then
   echo "check-public: private words found above (words from $words). Reword them before this reaches GitHub; a hit in an earlier commit means rewriting that commit."
-  exit 1
 fi
-echo "check-public: clean ($top at HEAD: $(git ls-tree -r --name-only HEAD | wc -l | tr -d ' ') files; commits in $range: $commits; words from $words)."
+[ "$hits" -eq 0 ] && [ "$long" -eq 0 ] || exit 1
+echo "check-public: clean ($top at HEAD: $(git ls-tree -r --name-only HEAD | wc -l | tr -d ' ') files; commits in $range: $commits; words from $words; global file: $lines of $max lines)."

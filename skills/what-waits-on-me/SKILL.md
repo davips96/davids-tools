@@ -1,6 +1,6 @@
 ---
 name: what-waits-on-me
-description: A status report across the user's projects, read from ~/Projects/davids-tools/context. Use when the user asks a status question such as "what waits on me?", "what's waiting on me?", "where do my projects stand?", "where is the X project at?", "what's in flight?", "anything I need to do?". Answers in about 20 seconds of reading, quickest win first; it corrects a stale fact in the notes only when a more direct note settles it, and removes the dated reminders it delivers.
+description: A status report across the user's projects, read from ~/Projects/davids-tools/context. Use when the user asks a status question such as "what waits on me?", "where do my projects stand?", "where is the X project at?", "what's in flight?" or "anything I need to do?".
 ---
 
 # What waits on me
@@ -15,17 +15,12 @@ the notes current").
 
 ## Check the checkout
 
-Before reading, see whether the toolkit checkout (`~/Projects/davids-tools`)
-was behind GitHub: the session's "Toolkit sync:" line says so when it
-couldn't fast-forward; otherwise `git -C ~/Projects/davids-tools fetch
---quiet origin main`, run with the sync hook's settings so it never
-waits on a prompt or a dead network (`GIT_TERMINAL_PROMPT=0`,
-`GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5"`, and
-`-c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5` before `fetch`), then `git -C ~/Projects/davids-tools rev-list --count
-main..origin/main`, gives the count. When it is behind, the report says
-so in one line, since this skill and the global file may be older than
-the merged ones; when the fetch fails, the line says the checkout's
-state is unknown.
+Before reading, run `~/Projects/davids-tools/hooks/sync-toolkit.sh`, which
+brings the toolkit up to date and says nothing when there is no news. When it
+updated the checkout, or could not, the report says so in one line, since
+this skill and the global file may be older than the merged ones. When it
+names new `CHANGES.md` entries, do their steps once the report is ready, then
+send one closing message: the report first, the news after it.
 
 ## Read
 
@@ -70,7 +65,7 @@ In the closing message, in the user's terms, in this order:
    the most work or beats the nearest deadline, with how long it takes
    when the notes say ("Tap Trust on the game build: 10 seconds, then
    it plays until Sat 8:57 PM").
-2. **The checkout line**, only when the toolkit checkout was behind.
+2. **The checkout line**, only when the sync said something.
 3. **What needs them today,** usually two or three items: a deadline in
    the next few days, a session idle until they answer, a reminder due.
    Each is a line or two that stands on its own: what it is, the choice
@@ -93,18 +88,17 @@ In the closing message, in the user's terms, in this order:
 
 ## Keep the notes current
 
-As it reads, the report corrects a fact in place when a more direct note
-in `context/`, or `gh` for a PR, settles it: a status line older than the project's newest
-dated entry, a date that a recorded install contradicts, a "not
-installed" that a later entry says was installed, a PR noted as open
-that `gh` shows merged or closed. It changes only those
-lines, in the file's own style, and commits each file on its own as the
-global file's "Write small, commit narrow" says, with a message naming
-the note it went by. A dated reminder it gives that is due now or past
-is delivered, so it removes that reminder the same way, unless the
-reminder says it repeats; one waiting on an event stays. It leaves alone what the notes can't settle, the
-user's quoted words, the standing word, and a project whose session is
-running now (the session tools list them), since that session is the
-project's writer; those go in the closing line instead. Run from inside
-a project's session, it corrects other projects' files on the same
-terms.
+As it reads, the report corrects a fact in place when a more direct note in
+`context/`, or `gh` for a PR, settles it: a status line older than the
+project's newest dated entry, a date that a recorded install contradicts, a
+"not installed" that a later entry says was installed, a PR noted as open
+that `gh` shows merged or closed. It changes only those lines, in the file's
+own style, and commits each file on its own changing only the lines that
+settled, with a message naming the note it went by. A dated reminder it gives
+that is due now or past is delivered, so it removes that reminder the same
+way, unless the reminder says it repeats; one waiting on an event stays. It
+leaves alone what the notes can't settle, the user's quoted words, the
+standing word, and a project whose session is running now (the session tools
+list them), since that session is the project's writer; those go in the
+closing line instead. Run from inside a project's session, it corrects other
+projects' files on the same terms.

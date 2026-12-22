@@ -1,6 +1,6 @@
 ---
 name: tech-debt-pass
-description: A tech-debt pass over a project's existing code, run only when the user asks for one. Use when the user asks for a tech-debt pass, an optimization pass, or a review of a project's code outside a phase end. Step 1 reviews one area with /code-review high, has the project's reviewer filter the findings against its bar, and writes the real issues into agent/PLAN.md as small or big work items. Step 2 builds the small ones through the usual loop; the big ones wait in the plan. The pass never starts another pass.
+description: A tech-debt pass over one area of a project's existing code, run only when the user asks for one. Use when the user asks for a tech-debt pass, an optimization pass, or a review of existing code outside a phase end.
 ---
 
 # Tech-debt pass
@@ -25,7 +25,8 @@ justify.
    pick by risk: the code that changed most lately (`git log --stat`), code
    near one of the user's reports in `agent/reports/`, or code they are
    about to use (the plan's next items). One area per pass.
-2. **Review it** with `/code-review high <path>`.
+2. **Review it** with `/code-review high --include-pre-existing <path>`,
+   since it leaves out bugs older than the last change unless asked.
 3. **Filter the findings.** Hand them to a reviewer subagent with the
    project's review skill. It checks each finding against the code and
    judges the area as if it were the change under review, so an

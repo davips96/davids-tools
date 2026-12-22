@@ -7,18 +7,20 @@ and its number that day); the top entry's version is the toolkit's
 current version.
 
 **Which entries are new.** The "Toolkit version seen" line in
-`context/README.md` names the version the user last heard about; each
-entry with a higher version is new, and every entry is new when that
-file is missing. An older index holds "Toolkit changes seen" with an ID
-instead: each entry above that ID is new, and a bare date from before
-the IDs (such as `2026-12-13`) counts as that date's `.1`. Note the
-version they were on before any step runs, since a step may rewrite the
-line: the line's version, or the version of the entry its ID names, or
-none when the index is missing. Do the new entries' steps, oldest
-first, then tell the user what changed in their terms: the version they
-were on, the one they are on now, and what the bump means for them.
-Then set the line to `Toolkit version seen: <top version>` and commit it
-in `context/`.
+`context/README.md` names the version the user last heard about; each entry
+with a higher version is new, and every entry is new when that file is
+missing. The SessionStart hook makes that comparison and prints a "Toolkit
+sync:" line when there is news. The first session to see it does the steps,
+after the user's request unless a step affects it; one that finds `context/`
+mid-change waits a minute and looks again. An older index holds "Toolkit
+changes seen" with an ID instead: each entry above that ID is new, and a bare
+date from before the IDs (such as `2026-12-13`) counts as that date's `.1`.
+Note the version they were on before any step runs, since a step may rewrite
+the line: the line's version, or the version of the entry its ID names, or
+none when the index is missing. Do the new entries' steps, oldest first, then
+tell the user what changed in their terms: the version they were on, the one
+they are on now, and what the bump means for them. Then set the line to
+`Toolkit version seen: <top version>` and commit it in `context/`.
 
 **How big each release is,** by its biggest change:
 
@@ -38,6 +40,45 @@ file; resolve it by re-picking the version above the one that landed,
 in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
+
+## 1.7.0 · 2026-12-22.2: a lighter global file
+
+**Tell the user:**
+
+- One question for you, only if your notes hold no word on it yet: should a
+  review run one round, with a second only when the fixes change how
+  something works? In two weeks of real reviews, a first round found a real
+  fault in 33 of 70, a second in 6 of 41 (4 of them made by the first
+  round's fixes), and a third in 1 of 9.
+- The file every session loads is now 200 lines, down from 517. It
+  keeps every rule about your approval, your words and your work. What only
+  some situations need moved into skills, scripts and settings, so sessions
+  start with less to read and follow the rest better.
+- It stays that size: the check before each push of this repo refuses a
+  global file longer than 200 lines.
+- An OK you give in Claude Duet counts in a session when your own words
+  arrive with it. A session's own report that you agreed still doesn't.
+- Rewriting history that is already pushed now needs your OK on private repos
+  too. Before, the file never mentioned it.
+- Every session now learns of a new toolkit version from a script, instead
+  of having to compare version numbers itself.
+- Fixed: a tech-debt pass asked for a review that leaves out old faults, the
+  very ones it looks for. Sessions also expected a message to another session
+  to wait until that session's turn ended; it arrives while it works.
+
+**Steps,** each skipped when already done:
+
+1. In `context/preferences.md`, bring the opening paragraphs, "Parallel
+   work", "Review rounds" and "Changes to another project" up to date from
+   `global/PREFERENCES.example.md`, keeping every marked choice. Mark the new
+   "Review rounds" option when `context/` holds the user's word for it;
+   otherwise ask the question above, or, when they are away, put it under
+   what waits on them in the toolkit's file in `context/projects/`. Commit in
+   `context/`.
+2. When a branch in one of the user's projects holds a merge note
+   (`agent/merges/<branch>.md`), move what it says to that project's file in
+   `context/projects/` as the `finish-session` skill describes, and leave the
+   note for the merge to remove.
 
 ## 1.6.0 · 2026-12-22.1: sessions manage their subagents
 

@@ -2,9 +2,12 @@
 
 How much of the user's Claude Code usage sessions spend on subagents
 and reviews, and how sessions share work across projects. The global
-file ("Usage preferences" and "Sessions") says how sessions act on it.
+file ("Usage preferences") says where sessions look.
 A project can override any setting in a "Preferences" section of its
 file in `context/projects/`; a setting it doesn't name follows this file.
+An unmarked setting, or a missing file, means: Sequential, Same as the
+session, Standard, 1 round and a second when needed, phase-end review On,
+and Only from that project's session.
 
 <!--
 This is the template. setup-toolkit, or the CHANGES.md entry that brings
@@ -22,11 +25,13 @@ comparisons) always run, whatever is chosen here.
 ## Parallel work
 
 How many subagents a session runs at once. Each subagent starts cold: it
-reads the files and context it needs from scratch, and can't build on
-what another one, running beside it, finds. So usage grows faster than
-the work as more run in parallel. Sequential work is the least
-usage-intensive, and the slowest by the clock. Whatever the choice, a
-session splits a task only when its pieces are independent.
+reads the files and context it needs from scratch, and can't build on what
+another one, running beside it, finds. So usage grows faster than the work as
+more run in parallel. Sequential work is the least usage-intensive, and the
+slowest by the clock. Whatever the choice, a session splits a task only when
+its pieces are independent, and runs at most half as many at once, but at
+least one, while another session runs subagents too, since all share one
+usage window.
 
 - **Sequential:** the session does the work itself, or hands it to one
   subagent at a time. Least usage.
@@ -86,13 +91,18 @@ it found. More rounds catch what the fixes broke or missed.
 
 - **1 round:** the fixes are checked by the deterministic checks only.
   Least usage.
-- **Up to 3 rounds:** a fresh review after each round of fixes, until
-  nothing needs a change; what the third review still finds is fixed and
-  checked, and the approach is rethought only when the findings point at
-  it.
+- **1 round, and a second when needed:** a second review only when the fixes
+  change how something works (logic, or what an instruction tells a session
+  to do). In two weeks of real reviews, a first round found a real fault in
+  33 of 70, a second in 6 of 41, 4 of them made by the first round's fixes,
+  and a third in 1 of 9.
+- **Up to 3 rounds:** a fresh review after each round of fixes, until nothing
+  needs a change; what the third review still finds is fixed and checked, or
+  answered with evidence that it is wrong and named in the report, and the
+  approach is rethought only when the findings point at it.
 - **Up to 5 rounds:** the same, with two more rounds. Most usage.
 
-Choice: [1 round | Up to 3 rounds | Up to 5 rounds]
+Choice: [1 round | 1 round, and a second when needed | Up to 3 rounds | Up to 5 rounds]
 
 ### Phase-end review
 
@@ -114,15 +124,18 @@ Choice: [Off | On]
 A project's `CLAUDE.md`, review skill and settings normally change only
 from a session in that project, on an OK given there. So when a session
 elsewhere (a toolkit review, a status check) proposes such a change, the
-user answers twice. Claude Code never lets a session act on an OK that
-another session relays, so the choice is which session makes the change.
+user answers twice. An OK that another session only reports never counts,
+so the choice is which session makes the change.
 
 - **Only from that project's session:** the proposing session queues the
   wording in the project's notes, and the user OKs it again in a session
   there. The session that knows the project best makes every change.
 - **The session that hears the OK:** the session the user OKs the change
-  in makes it itself in the other project, while no session works there,
-  and notes it in that project's file. One OK instead of two; the change
-  is made by a session that knows that project less well.
+  in makes it itself in the other project's main checkout, commits it, makes
+  the backup that project's `CLAUDE.md` names, and notes it in that project's
+  file. It queues the wording instead while a session works in that project
+  or a worktree of it, or its checkout has uncommitted changes. One OK
+  instead of two; the change is made by a session that knows that project
+  less well.
 
 Choice: [Only from that project's session | The session that hears the OK]

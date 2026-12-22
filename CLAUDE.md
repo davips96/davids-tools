@@ -21,6 +21,18 @@ says what it is for and `agent/PLAN.md` where it stands.
 
 ## Changing it
 
+- **The global file is for what every session needs,** in 200 lines at most.
+  What one situation needs goes in a skill or a tool's `help`, what a script
+  can do goes in the script, and what only toolkit work needs goes here. A
+  rule earns its place from what real sessions did with it or without it.
+- **Write for an agent:** "when X, do Y", with the reason in one clause when
+  it changes what the reader would do; present tense, current state, one idea
+  per entry. When the user corrects something, record what to do in that
+  situation. Describe the shape wanted, not a count, and reduce output by
+  naming where each kind goes. The story of an incident goes in the commit.
+- **The lessons queue** in `context/projects/davids-tools.md` holds the
+  lessons other projects found; fold them in here. Tidying `context/` across
+  projects is this repo's work too.
 - **Work in a worktree on its own branch,** so the main checkout stays
   on a clean `main` and the SessionStart sync keeps fast-forwarding it,
   and so another session's start never moves files under work.
@@ -51,6 +63,5 @@ says what it is for and `agent/PLAN.md` where it stands.
   changed (for `bin/machine-lock`, `help`, `status` and a short `run`).
 - The review skill, `.claude/skills/review/`, on every change: a
   reviewer subagent reads the diff against its bar.
-- `wc -c global/CLAUDE.md` before and after a change to the global file,
-  since every session in every project loads it: say the sizes in the
-  report.
+- `wc -l global/CLAUDE.md` before and after a change to the global file: say
+  both in the report. `bin/check-public` refuses more than 200.

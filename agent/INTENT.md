@@ -43,12 +43,12 @@ code. Two kinds of attempt showed where this breaks:
 - **Machine facts:** macOS quirks that hold on any Mac (`global/MACOS.md`)
   and the user's own machine (`global/MACHINE.md`, private).
 - **Skills** (`skills/`, symlinked as `~/.claude/skills`), each carrying
-  knowledge for one situation: `what-waits-on-me` for a status report
-  read from `context/`; `start-project` for the conversation that
-  starts, extends or onboards a project, with the base for each project's
-  review skill; `manage-subagents` for running a large task as pieces
-  built in parallel; `tech-debt-pass` for a review of existing code when the
-  user asks.
+  knowledge for one situation: `what-waits-on-me` for a status report read
+  from `context/`; `start-project` for the conversation that starts, extends
+  or onboards a project, with the base for each project's review skill;
+  `manage-subagents` for running a large task as pieces built in parallel;
+  `finish-session` for ending a session and merging beside others;
+  `tech-debt-pass` for a review of existing code when the user asks.
 - **A machine lock** (`bin/machine-lock`): one queue across every
   session on the machine, so heavy, timing-sensitive work runs alone
   while light work carries on.

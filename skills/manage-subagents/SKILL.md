@@ -5,11 +5,11 @@ description: How a session runs a large task as the manager of its subagents - s
 
 # Managing subagents
 
-For a task the global file calls large ("Sizing the work"); for a side
-piece of a medium one, sections 4 to 6 are enough. The session owns the
-plan, the pieces that depend on each other, the integration and the
-result; subagents own pieces. The user's preferences ("Parallel work",
-"Models for subagents", "Session reviews") set the limits.
+For a large task: several pieces that can each be built and checked on their
+own. For one side piece of a smaller task, sections 4 to 6 are enough. The
+session owns the plan, the pieces that depend on each other, the integration
+and the result; subagents own pieces. The user's preferences ("Parallel
+work", "Models for subagents", "Session reviews") set the limits.
 
 Splitting buys time. It saves little usage, and quality comes from the
 briefs and the checks, so spend the effort there. When "Parallel work" is
@@ -61,9 +61,14 @@ ones that need it, since a worktree holds only what is committed.
 - **Size the round to the usage left.** Where the session tools show plan
   usage, read it before each round, and keep enough for the integration
   and the review: workers cut off by the limit pay again to reload.
-- **Count the lock.** Heavy commands queue ("Heavy work and the machine
-  lock"), so when most of a piece is one heavy command, more workers wait
-  in line instead of finishing sooner.
+- **Share the limits.** When another session runs subagents at the same
+  time, use at most half of "Parallel work", and at least one, since all
+  share one usage window. Runs that need the Mac's screen, GPU or a window
+  go one at a time.
+- **Count the lock.** Heavy commands queue (`machine-lock`), and a hold
+  doesn't keep a session's own subagents apart, so under one, give heavy
+  steps to one subagent at a time. When most of a piece is one heavy command,
+  more workers wait in line instead of finishing sooner.
 
 ## 4. Pick the model
 
@@ -80,10 +85,6 @@ is the brief exact, and will a check catch a wrong result?
   instructions every session loads; integration.
 - **Haiku, when the choice allows it,** for finding where something lives
   or a quick summary.
-- **Check the version before the first Sonnet piece** (`echo $AI_AGENT` in
-  a shell): below Claude Code 2.1.354, "Sonnet" starts the previous, weaker
-  one, so pieces that build stay on Opus, and the user hears that
-  restarting the Claude app updates it.
 - **Every reviewer runs on Opus.**
 - **A well-written spec can still describe hard work.** When unsure, Opus.
 - **A Sonnet piece that fails its check** goes back once when the brief was
@@ -107,15 +108,16 @@ builds goes to a general-purpose one). Give it:
 - **every check by name and command,** how often to run the slow ones, and
   what passing looks like; for new tests, what each must prove, since a
   test that passes on wrong code hides the fault;
-- **what to do when the fix lies outside its files:** stop and say so
-  early, rather than finish around it;
+- **what to do when a fix lies outside its files:** finish the rest, leave
+  that part alone, and name it in the report;
 - **where to work:** its own worktree and build folder, committing there.
   Make the worktree yourself from the session's branch
   (`git worktree add <path> -b <branch> <session's branch>`) and give its
   path: the Agent tool's own worktree isolation starts from the remote's
   default branch, without round zero;
-- **the report:** what changed, the check's output, assumptions, and what
-  it did not do, look at or test. Long material goes in a file.
+- **the report:** what changed, the check's output, assumptions, and what it
+  did not do, look at or test. Long material goes in a file whose path the
+  brief gives.
 
 ## 6. Check what comes back
 

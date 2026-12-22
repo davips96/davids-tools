@@ -4,13 +4,35 @@
 # install.sh adds it to ~/.claude/settings.json as a SessionStart hook; a
 # session can also run it by hand. It only fast-forwards a clean main. When
 # it leaves the checkout alone it says why in one line, which reaches the
-# session's context; already up to date, it says nothing. It always exits 0,
-# so it never holds a session up.
+# session's context. It also says when the version the user last heard about,
+# in context/README.md, is older than main's, or that file is missing.
+# Otherwise it says nothing. It always exits 0, so it never holds a session up.
 
 TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
-say() { echo "Toolkit sync: $*"; exit 0; }
 
-cd "$TOOLKIT" 2>/dev/null || say "no checkout at $TOOLKIT, nothing synced."
+# The top CHANGES.md heading's version, or the short commit before versions.
+version() {
+  v=$(git show "$1:CHANGES.md" 2>/dev/null | sed -n 's/^## \([0-9][0-9.]*\) .*/\1/p' | head -n 1)
+  echo "${v:-$(git rev-parse --short "$1")}"
+}
+# Says when the user hasn't heard about the version that sessions now run.
+news() {
+  [ "$branch" = main ] || return 0
+  now=$(git show HEAD:CHANGES.md 2>/dev/null | sed -n 's/^## \([0-9][0-9.]*\) .*/\1/p' | head -n 1)
+  [ -n "$now" ] || return 0
+  if [ ! -f context/README.md ]; then
+    echo "Toolkit sync: context/README.md is missing in $TOOLKIT, so every CHANGES.md entry is new: follow that file's header."
+    return 0
+  fi
+  seen=$(sed -n 's/^Toolkit version seen: *\([0-9][0-9.]*\).*/\1/p' context/README.md | head -n 1)
+  [ "$seen" = "$now" ] && return 0
+  [ "$(printf '%s\n%s\n' "${seen:-0}" "$now" | sort -V | tail -n 1)" = "$now" ] || return 0
+  echo "Toolkit sync: CHANGES.md in $TOOLKIT has new entries, up to $now; the user last heard about ${seen:-an older version}. Do their steps and tell the user, as that file's header says."
+}
+done_() { news; exit 0; }
+say() { echo "Toolkit sync: $*"; done_; }
+
+cd "$TOOLKIT" 2>/dev/null || { echo "Toolkit sync: no checkout at $TOOLKIT, nothing synced."; exit 0; }
 branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
   say "$TOOLKIT has no branch checked out (detached HEAD), not updated."
 [ "$branch" = main ] ||
@@ -24,9 +46,9 @@ git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 fetch --quiet origin main 
 
 old=$(git rev-parse HEAD)
 new=$(git rev-parse origin/main)
-[ "$old" = "$new" ] && exit 0
+[ "$old" = "$new" ] && done_
 # Ahead of origin with nothing new there: nothing to bring in.
-git merge-base --is-ancestor "$new" "$old" && exit 0
+git merge-base --is-ancestor "$new" "$old" && done_
 git merge-base --is-ancestor "$old" "$new" ||
   say "$TOOLKIT main has commits that origin/main lacks and the two have diverged, so it was not updated."
 
@@ -43,14 +65,6 @@ done
 git merge --ff-only --quiet "$new" >/dev/null 2>&1 ||
   say "fast-forwarding $TOOLKIT failed (an untracked file in the way, or another git command running), so it stays $behind commit(s) behind origin/main."
 
-# The top CHANGES.md heading's version, or the short commit before versions.
-version() {
-  v=$(git show "$1:CHANGES.md" 2>/dev/null | sed -n 's/^## \([0-9][0-9.]*\) .*/\1/p' | head -n 1)
-  echo "${v:-$(git rev-parse --short "$1")}"
-}
 from=$(version "$old") to=$(version "$new")
 [ "$from" = "$to" ] && to="$to ($(git rev-parse --short "$new"))"
-msg="fast-forwarded $TOOLKIT from $from to $to ($behind commit(s))."
-git diff --quiet "$old" "$new" -- CHANGES.md ||
-  msg="$msg CHANGES.md has new entries: see the global file's \"Toolkit changes\"."
-say "$msg"
+say "fast-forwarded $TOOLKIT from $from to $to ($behind commit(s))."
