@@ -39,6 +39,50 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.6.0 · 2026-12-22.1: sessions manage their subagents
+
+**Tell the user:**
+
+- One question for you, only if your notes hold no word on it yet: should
+  each subagent's model be matched to its piece? "Matched to the piece"
+  gives well-described work that a test can check to Sonnet, at half the
+  price per word, and everything else, every review included, to Opus. If
+  you had chosen Sonnet or Haiku for small tasks, this now covers more:
+  settled features with tests go to Sonnet too.
+- Sessions size each task before they start. Small ones they just do.
+  Medium ones they build themselves, with subagents reading and reviewing.
+  Large ones they run as a manager: they map what depends on what, start
+  every independent piece at once within your "Parallel work" setting,
+  and check what comes back.
+- With "Standard" session reviews, a small change whose whole effect a
+  test proves (a value, a rename, a typo) no longer gets a reviewer.
+  Changes to logic or instructions still do. Say so if you want a reviewer
+  on those too.
+- Expect big tasks to finish sooner rather than cost much less.
+- Fixed: a session that reserved the Mac for several steps lost the time it
+  had spent queueing from its reservation, and a time with a leading zero
+  ("08") left the queue locked for a minute.
+
+**Steps,** each skipped when already done:
+
+1. In `context/preferences.md`, replace the "Models for small tasks"
+   section with "Models for subagents" from
+   `global/PREFERENCES.example.md`, and update the "Standard" explanation
+   under "Session reviews" from there. Mark the choice: the user's word on
+   matching models to pieces when `context/` holds one; otherwise carry the
+   old choice over ("Same as the session" stays, Sonnet becomes "Matched to
+   the piece", Haiku becomes "Matched, with Haiku for lookups") and ask the
+   question above, recording the answer there, or, when they are away,
+   putting it under what waits on them in the toolkit's file in
+   `context/projects/`. Rename the setting and carry over its value the
+   same way in each project's "Preferences" in `context/projects/`, and
+   rename it in the index. Commit in `context/`.
+2. When that choice, or a project's own, is one of the "Matched" ones, check
+   the Claude Code version (`echo $AI_AGENT` in a shell). Below 2.1.354,
+   "Sonnet" still starts the previous, weaker Sonnet: tell the user to
+   restart the Claude app so it updates. Until then the `manage-subagents`
+   skill keeps pieces that build on Opus.
+
 ## 1.5.0 · 2026-12-20.2: one OK for a change to another project
 
 **Tell the user:**

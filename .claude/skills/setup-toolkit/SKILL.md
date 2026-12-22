@@ -206,7 +206,7 @@ When `context/preferences.md` exists, this is a redo: ask only which
 settings the user wants to change. Otherwise copy
 `global/PREFERENCES.example.md` there and drop its comment. Then walk the
 user through its six settings, one numbered question each, in their
-order: parallel work, models for small tasks, the three review-density
+order: parallel work, models for subagents, the three review-density
 settings (session reviews, review rounds, phase-end review), and changes
 to another project (whether the session the user OKs a change in may
 make it in another project's own files). For each, say what each choice
@@ -214,7 +214,9 @@ does and whether it uses more or less usage (for the last, what it
 trades: one OK instead of two, made by a session that knows that project
 less well), from the file's explanations: usage grows faster than the
 work as more subagents run in parallel, so sequential is the least; they
-can ask for Sonnet or Haiku for small tasks, while reviewer subagents always run on Opus to catch what a smaller model missed; and each review setting turned
+can have each piece matched to a model (Sonnet for well-described work a
+check can prove, Opus for the rest), while reviewer subagents always run
+on Opus to catch what another model missed; and each review setting turned
 down saves usage and may let more slip through, turned up costs more and
 catches more. Tests and scripted runs always run. Mark each answer on its
 "Choice:" line (the global file's default when they skip one), and tell

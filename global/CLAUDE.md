@@ -152,11 +152,10 @@ often on the phone or through Claude Duet, which can't open files.
   it in, or the project their request names, with absolute paths. The
   user opens one wherever they want work done, at the Mac or from their
   phone, and it does the work itself.
-- **Parallel work goes to subagents,** within the "Parallel work"
-  preference: independent pieces such as wide reading, parts in different
-  files, reviews. Subagents report; the session writes the files. Two
-  subagents that change the project at once each work in their own
-  worktree, and the session merges their branches.
+- **The session manages its subagents** ("Sizing the work"): it keeps the
+  plan, the notes and the merges. Two subagents that change the project at
+  once each work in their own worktree, and the session merges their
+  branches.
 - **Delegate wide reading and read big files in slices,** since a
   session that reads everything itself fills its context and compacts
   early.
@@ -176,6 +175,29 @@ often on the phone or through Claude Duet, which can't open files.
   names, noted in that project's file in place of any queued wait. When
   one is working there, it queues the wording as above. An OK relayed by
   another session never counts.
+
+### Sizing the work
+
+Size each task before starting it, and again when it grows. What counts is
+how many pieces can be built and checked on their own, not how hard it is:
+
+- **Small** (a question, an edit, a fix in a few files): the session does
+  it itself. A subagent reads in about 75k tokens before it starts, more
+  than a few minutes' work costs. "Session reviews" says whether it gets
+  a reviewer.
+- **Medium** (one task, or a chain where each step needs the last, however
+  hard or long): the session builds it. Wide reading, the review and any
+  independent side piece go to subagents, beside its own work.
+- **Large** (several independent pieces, or an audit or wide reading that
+  one context can't hold): the session runs it as a manager.
+
+Load the `manage-subagents` skill for a large task, and before handing any
+subagent something to build: it covers what depends on what, rounds in
+parallel, the model and brief for each piece, and checking what comes
+back.
+
+**A subagent does its own piece itself:** it starts no subagents, and
+leaves the plan, `context/`, the review and the merge to the session.
 
 ### Several sessions in one project
 
@@ -276,13 +298,15 @@ spell out the full path in every call. Light work never waits.
 - **Run at most the subagents at once that "Parallel work" allows;**
   when another session runs subagents at the same time, at most half,
   and at least one, since all share one account's usage window.
-- **Work that needs the Mac's screen, GPU or a window** runs one
-  subagent at a time, whatever "Parallel work" says.
+- **Runs that need the Mac's screen, GPU or a window** go one at a time,
+  whatever "Parallel work" says; the pieces around them can overlap.
 - **Give a subagent several small items at once** (images to look at,
   files to review) rather than one subagent each, since every subagent
   pays a large fixed start-up cost.
-- **Small, well-defined subagent tasks** run on the model "Models for
-  small tasks" names; **reviewer subagents always run on Opus.**
+- **Each subagent runs on the model "Models for subagents" gives it.**
+  The "Matched" choices mean Sonnet when the brief is exact and a check
+  will catch a wrong result, and Opus otherwise. **Reviewer subagents
+  always run on Opus.** Name the model in the call.
 - **When the user asks about a setting,** explain it from
   `global/PREFERENCES.example.md`, and record a change in their defaults
   or the project's "Preferences".
@@ -373,9 +397,9 @@ and check it, and points to `agent/`.
    any building.
 2. **Plan without the user.** From the intent, write the plan: phases with
    the MVP marked, specs and design in their own files, and tasks sized for
-   one reviewable change (around 500 lines). Order the later phases as a
-   first guess with no "after the user tries it" gates; their use reorders
-   it later.
+   one reviewable change (around 500 lines), each naming what it needs
+   first. Order the later phases as a first guess with no "after the user
+   tries it" gates; their use reorders it later.
 3. **Checks come first.** The first phase builds the means to check the
    work: tests, lint, and a way to run the product, see it and capture it.
    A windowed capture gives each frame a deadline and fails fast with a

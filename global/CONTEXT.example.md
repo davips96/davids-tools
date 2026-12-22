@@ -26,7 +26,7 @@ Toolkit version seen: [version of the newest entry in CHANGES.md]
   this sitting, with the time, and dated reminders that belong to no one
   project.
 - **`preferences.md`, the user's usage preferences:** their defaults for
-  parallel work, models for small tasks and review density, with what
+  parallel work, models for subagents and review density, with what
   each choice costs.
 - **`standing.md`, the user's standing word:** each OK or instruction
   about how to work, across projects, quoted and dated. It changes only

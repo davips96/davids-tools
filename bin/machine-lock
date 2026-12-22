@@ -258,8 +258,11 @@ nested() {
     [ -z "$(stale_reason)" ]
 }
 
+# The lease is counted from here, when the machine is taken, so time spent in
+# the queue never eats into it.
 write_owner() {
-  mode=$1 until=$2
+  mode=$1 until=0
+  [ "$mode" = hold ] && until=$(( $(now) + LEASE * 60 ))
   {
     echo "mode=$mode"
     echo "label=$LABEL"
@@ -286,7 +289,7 @@ write_entry() {
 
 # Waits its turn, then takes the lock. Returns 1 when -w ran out.
 acquire() {
-  mode=$1 until=$2
+  mode=$1
   entry="$QUEUE/$(now)-$$"
   write_entry
   trap 'rm -f "$entry"; exit 130' INT TERM HUP
@@ -305,7 +308,7 @@ acquire() {
     if [ ! -d "$HELD" ] && [ "$first" = "$(basename "$entry")" ] && mkdir "$HELD" 2>/dev/null; then
       # A break that slipped in before the owner file was written took the
       # lock away: back in line.
-      write_owner "$mode" "$until" 2>/dev/null || continue
+      write_owner "$mode" 2>/dev/null || continue
       rm -f "$entry"
       trap - INT TERM HUP
       log "take $(project): $LABEL ($mode, session $(echo "$OWNER_KEY" | cut -c1-8))"
@@ -356,7 +359,9 @@ parse_opts() {
       -l) LABEL=$2; shift 2 ;;
       -w|-f)
         case $2 in ''|*[!0-9]*) die "$1 takes whole minutes, not '$2'" ;; esac
-        [ "$1" = -w ] && WAIT=$2 || LEASE=$2
+        # Without leading zeros, which shell arithmetic reads as octal.
+        mins=$(echo "$2" | sed 's/^0*\([0-9]\)/\1/')
+        [ "$1" = -w ] && WAIT=$mins || LEASE=$mins
         shift 2 ;;
       --) shift; break ;;
       -*) die "unknown option $1 (see '$ML help')" ;;
@@ -381,7 +386,7 @@ case $cmd in
     [ $# -gt 0 ] || die "run needs a command after --"
     [ -n "$LABEL" ] || LABEL=$(echo "$*" | cut -c1-60)
     if nested; then exec "$@"; fi
-    acquire run 0 || exit $BUSY
+    acquire run || exit $BUSY
     MACHINE_LOCK_TOKEN=$TOKEN
     export MACHINE_LOCK_TOKEN
     trap 'release_held "$TOKEN"' EXIT
@@ -417,8 +422,7 @@ case $cmd in
       say "this session's hold was cleared before it could be renewed; taking the machine again."
     fi
     [ -n "$LEASE" ] || LEASE=60
-    until=$(( $(now) + LEASE * 60 ))
-    acquire hold "$until" || exit $BUSY
+    acquire hold || exit $BUSY
     say "holding the machine to $(clock "$until"); '$ML release' when done, '$ML hold' again to renew."
     ;;
   release)
