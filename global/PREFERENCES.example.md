@@ -70,9 +70,10 @@ looking at screenshots.
 - **Light:** one review per batch of related tasks, and screenshots only
   where the user will see a change. Least usage; problems may surface
   later.
-- **Standard:** a reviewer subagent on every task, apart from a small
-  change that a deterministic check proves in full, and a capture of each
-  visible change.
+- **Standard:** a reviewer subagent on every task, and a capture of each
+  visible change. The one exception is a small change whose whole effect a
+  deterministic check proves (a value, a rename, a typo), in a released
+  product too; a change to logic or to instructions always gets a reviewer.
 - **Thorough:** a reviewer subagent on every task, plus testing each
   change by hand with captures. Most usage.
 

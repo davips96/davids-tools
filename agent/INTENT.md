@@ -79,8 +79,8 @@ They open a session in a project, in Claude Code or through Claude Duet
 contradictions, and they have the final call. Then that session runs the
 project as the manager of its subagents: it sizes each task, does the
 small ones itself, and divides the large ones by what depends on what,
-with each piece on the model that suits it, for uncompromised quality with
-better time and cost. It asks only what only they can answer, and keeps
+with each piece on the model that suits it, so the work keeps its quality
+and takes less time, and less usage where it can. It asks only what only they can answer, and keeps
 captures of the work for them to see when they ask.
 Every session works in its own project and keeps that project's notes in
 `context/` current, writing down only what its tools can't show the next

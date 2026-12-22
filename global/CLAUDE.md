@@ -183,9 +183,8 @@ how many pieces can be built and checked on their own, not how hard it is:
 
 - **Small** (a question, an edit, a fix in a few files): the session does
   it itself. A subagent reads in about 75k tokens before it starts, more
-  than a few minutes' work costs. A small change that a deterministic
-  check proves in full needs no reviewer either; shipped logic and
-  instructions still get one.
+  than a few minutes' work costs. "Session reviews" says whether it gets
+  a reviewer.
 - **Medium** (one task, or a chain where each step needs the last, however
   hard or long): the session builds it. Wide reading, the review and any
   independent side piece go to subagents, beside its own work.

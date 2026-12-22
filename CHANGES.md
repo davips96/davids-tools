@@ -53,8 +53,11 @@ had no versions before 1.0.0, the first release with this file.
   Medium ones they build themselves, with subagents reading and reviewing.
   Large ones they run as a manager: they map what depends on what, start
   every independent piece at once within your "Parallel work" setting,
-  and check what comes back. A small change that a test proves in full no
-  longer gets a reviewer.
+  and check what comes back.
+- With "Standard" session reviews, a small change whose whole effect a
+  test proves (a value, a rename, a typo) no longer gets a reviewer.
+  Changes to logic or instructions still do. Say so if you want a reviewer
+  on those too.
 - Expect big tasks to finish sooner rather than cost much less.
 - Fixed: a session that reserved the Mac for several steps lost the time it
   had spent queueing from its reservation.
@@ -73,7 +76,7 @@ had no versions before 1.0.0, the first release with this file.
    `context/projects/`. Rename the setting and carry over its value the
    same way in each project's "Preferences" in `context/projects/`, and
    rename it in the index. Commit in `context/`.
-2. When that choice is one of the "Matched" ones, check the Claude Code
+2. When that choice, or a project's own, is one of the "Matched" ones, check the Claude Code
    version (the `AI_AGENT` variable in a shell carries it). Below 2.1.354,
    "Sonnet" still starts the previous, weaker Sonnet: tell the user to
    restart the Claude app so it updates, and add under the choice in

@@ -1,13 +1,14 @@
 ---
 name: manage-subagents
-description: How a session runs a large task as the manager of its subagents - splits it into pieces, maps what depends on what, plans rounds that run in parallel, picks Opus or Sonnet for each piece, writes the briefs and checks what comes back. Use when a task has several pieces that can each be built and checked on their own, when it is more work than one context holds, when the user asks to split, parallelize or speed up a big task, or before handing any subagent something to build.
+description: How a session runs a large task as the manager of its subagents - splits it into pieces, maps what depends on what, plans rounds that run in parallel, picks Opus or Sonnet for each piece, writes the briefs and checks what comes back. Use when a task has several pieces that can each be built and checked on their own, when an audit or wide reading is more than one context holds, when the user asks to split, parallelize or speed up a big task, or before handing any subagent something to build.
 ---
 
 # Managing subagents
 
 For a task the global file calls large ("Sizing the work"); for a side
-piece of a medium one, sections 4 to 6 are enough. The session owns the plan, the pieces that depend on each other, the integration and
-the result; subagents own pieces. The user's preferences ("Parallel work",
+piece of a medium one, sections 4 to 6 are enough. The session owns the
+plan, the pieces that depend on each other, the integration and the
+result; subagents own pieces. The user's preferences ("Parallel work",
 "Models for subagents", "Session reviews") set the limits.
 
 Splitting buys time. It saves little usage, and quality comes from the
@@ -50,8 +51,8 @@ Round zero is what every piece leans on, built before the workers start:
 ## 3. Run the rounds
 
 - **Start every piece whose needs are met, longest first,** up to the
-  "Parallel work" limit (a reviewer counts toward it), and start the next as soon as its own needs land
-  rather than when the whole round ends.
+  "Parallel work" limit (a reviewer counts toward it), and start the next
+  as soon as its own needs land rather than when the whole round ends.
 - **The session works too:** it takes the piece on the main chain or
   prepares the next briefs while workers run.
 - **Size the round to the usage left.** Where the session tools show plan
@@ -69,8 +70,7 @@ is the brief exact, and will a check catch a wrong result?
 - **Sonnet, when both are yes:** a feature or fix with a settled design
   and tests; a mechanical change across files; data or files in a set
   format; finding and listing facts with their file and line; docs that
-  follow a finished change. A worked example to copy, with a check that
-  fails without the change, makes hard-looking work exact too.
+  follow a finished change.
 - **Opus, when either is no:** open design and tuning; what the user
   judges by feel or by eye; concurrency and engine internals; a bug
   whose cause is unknown; fixes for review findings, which can be wrong;

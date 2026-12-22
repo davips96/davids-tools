@@ -48,8 +48,8 @@ Don't make the symlinks or write their profile before that conversation.
   whether each subagent's model is matched to its piece (Sonnet for
   well-described work a check can prove, Opus for the rest and for every
   review), and how dense reviews are: how often a session reviews and
-  checks by hand, how many rounds a review runs, and whether a phase ends with a review.
-  Turning a setting up catches more and costs more. Tests and scripted
+  checks by hand, how many rounds a review runs, and whether a phase ends
+  with a review. Turning a setting up catches more and costs more. Tests and scripted
   runs always run. One more setting says whether an OK you give in one
   session lets it change another project's own instructions. Your
   defaults are in `context/preferences.md`, and a project can differ.
