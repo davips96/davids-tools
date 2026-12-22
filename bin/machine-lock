@@ -258,8 +258,11 @@ nested() {
     [ -z "$(stale_reason)" ]
 }
 
+# The lease is counted from here, when the machine is taken, so time spent in
+# the queue never eats into it.
 write_owner() {
-  mode=$1 until=$2
+  mode=$1 until=0
+  [ "$mode" = hold ] && until=$(( $(now) + LEASE * 60 ))
   {
     echo "mode=$mode"
     echo "label=$LABEL"
@@ -286,7 +289,7 @@ write_entry() {
 
 # Waits its turn, then takes the lock. Returns 1 when -w ran out.
 acquire() {
-  mode=$1 until=$2
+  mode=$1
   entry="$QUEUE/$(now)-$$"
   write_entry
   trap 'rm -f "$entry"; exit 130' INT TERM HUP
@@ -305,7 +308,7 @@ acquire() {
     if [ ! -d "$HELD" ] && [ "$first" = "$(basename "$entry")" ] && mkdir "$HELD" 2>/dev/null; then
       # A break that slipped in before the owner file was written took the
       # lock away: back in line.
-      write_owner "$mode" "$until" 2>/dev/null || continue
+      write_owner "$mode" 2>/dev/null || continue
       rm -f "$entry"
       trap - INT TERM HUP
       log "take $(project): $LABEL ($mode, session $(echo "$OWNER_KEY" | cut -c1-8))"
@@ -381,7 +384,7 @@ case $cmd in
     [ $# -gt 0 ] || die "run needs a command after --"
     [ -n "$LABEL" ] || LABEL=$(echo "$*" | cut -c1-60)
     if nested; then exec "$@"; fi
-    acquire run 0 || exit $BUSY
+    acquire run || exit $BUSY
     MACHINE_LOCK_TOKEN=$TOKEN
     export MACHINE_LOCK_TOKEN
     trap 'release_held "$TOKEN"' EXIT
@@ -417,8 +420,7 @@ case $cmd in
       say "this session's hold was cleared before it could be renewed; taking the machine again."
     fi
     [ -n "$LEASE" ] || LEASE=60
-    until=$(( $(now) + LEASE * 60 ))
-    acquire hold "$until" || exit $BUSY
+    acquire hold || exit $BUSY
     say "holding the machine to $(clock "$until"); '$ML release' when done, '$ML hold' again to renew."
     ;;
   release)
