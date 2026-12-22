@@ -359,7 +359,9 @@ parse_opts() {
       -l) LABEL=$2; shift 2 ;;
       -w|-f)
         case $2 in ''|*[!0-9]*) die "$1 takes whole minutes, not '$2'" ;; esac
-        [ "$1" = -w ] && WAIT=$2 || LEASE=$2
+        # Without leading zeros, which shell arithmetic reads as octal.
+        mins=$(echo "$2" | sed 's/^0*\([0-9]\)/\1/')
+        [ "$1" = -w ] && WAIT=$mins || LEASE=$mins
         shift 2 ;;
       --) shift; break ;;
       -*) die "unknown option $1 (see '$ML help')" ;;

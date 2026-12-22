@@ -76,13 +76,11 @@ had no versions before 1.0.0, the first release with this file.
    `context/projects/`. Rename the setting and carry over its value the
    same way in each project's "Preferences" in `context/projects/`, and
    rename it in the index. Commit in `context/`.
-2. When that choice, or a project's own, is one of the "Matched" ones, check the Claude Code
-   version (the `AI_AGENT` variable in a shell carries it). Below 2.1.354,
+2. When that choice, or a project's own, is one of the "Matched" ones, check
+   the Claude Code version (`echo $AI_AGENT` in a shell). Below 2.1.354,
    "Sonnet" still starts the previous, weaker Sonnet: tell the user to
-   restart the Claude app so it updates, and add under the choice in
-   `context/preferences.md`: "Until `AI_AGENT` shows 2.1.354 or later,
-   pieces that build stay on Opus; the first session that sees it there
-   removes this line." Commit in `context/`.
+   restart the Claude app so it updates. Until then the `manage-subagents`
+   skill keeps pieces that build on Opus.
 
 ## 1.5.0 · 2026-12-20.2: one OK for a change to another project
 

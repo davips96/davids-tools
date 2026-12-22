@@ -48,6 +48,9 @@ Round zero is what every piece leans on, built before the workers start:
   the same fault in every piece;
 - a faster check, when each worker would wait on a slow one.
 
+Commit it before the first worker starts, and each landed piece before the
+ones that need it, since a worktree holds only what is committed.
+
 ## 3. Run the rounds
 
 - **Start every piece whose needs are met, longest first,** up to the
@@ -77,6 +80,10 @@ is the brief exact, and will a check catch a wrong result?
   instructions every session loads; integration.
 - **Haiku, when the choice allows it,** for finding where something lives
   or a quick summary.
+- **Check the version before the first Sonnet piece** (`echo $AI_AGENT` in
+  a shell): below Claude Code 2.1.354, "Sonnet" starts the previous, weaker
+  one, so pieces that build stay on Opus, and the user hears that
+  restarting the Claude app updates it.
 - **Every reviewer runs on Opus.**
 - **A well-written spec can still describe hard work.** When unsure, Opus.
 - **A Sonnet piece that fails its check** goes back once when the brief was
@@ -102,7 +109,11 @@ builds goes to a general-purpose one). Give it:
   test that passes on wrong code hides the fault;
 - **what to do when the fix lies outside its files:** stop and say so
   early, rather than finish around it;
-- **where to work:** its own worktree and build folder, committing there;
+- **where to work:** its own worktree and build folder, committing there.
+  Make the worktree yourself from the session's branch
+  (`git worktree add <path> -b <branch> <session's branch>`) and give its
+  path: the Agent tool's own worktree isolation starts from the remote's
+  default branch, without round zero;
 - **the report:** what changed, the check's output, assumptions, and what
   it did not do, look at or test. Long material goes in a file.
 
