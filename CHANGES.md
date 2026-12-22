@@ -60,7 +60,8 @@ had no versions before 1.0.0, the first release with this file.
   on those too.
 - Expect big tasks to finish sooner rather than cost much less.
 - Fixed: a session that reserved the Mac for several steps lost the time it
-  had spent queueing from its reservation.
+  had spent queueing from its reservation, and a time with a leading zero
+  ("08") left the queue locked for a minute.
 
 **Steps,** each skipped when already done:
 

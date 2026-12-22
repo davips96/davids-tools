@@ -26,8 +26,7 @@ Duet, plainer questions, a lighter global file, and the toolkit's own
 
 Phase 10 (1.6.0) makes each session the manager of its subagents: it
 sizes the task, maps what depends on what, runs independent pieces in
-parallel and matches each to Opus or Sonnet. Next: watch the first large
-task run this way (the open item in Phase 10).
+parallel and matches each to Opus or Sonnet.
 
 Next: the user's first tries, listed in Phases 5, 9 and 10. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
@@ -252,12 +251,12 @@ of real sessions, and three past tasks replayed on both models.
   briefs, checking what comes back, and a line of results per task.
 - [x] "Models for small tasks" becomes "Models for subagents", with
   "Matched to the piece". Reviewers stay on Opus.
-- [x] "Standard" session reviews skip the reviewer on a small change whose
-  whole effect a deterministic check proves.
   Note: in the replays Sonnet built a well-described feature as correctly
   as Opus for about a quarter less, with weaker tests, and its review
   missed one more of ten known faults. One run each, so the split is a
   starting point.
+- [x] "Standard" session reviews skip the reviewer on a small change whose
+  whole effect a deterministic check proves.
 - [x] `bin/machine-lock`: a hold's lease counts from when it is taken.
   Note: found by the replayed review. Exercised in a scratch folder.
 - [ ] Exercised on real work (written, not yet tried): a session given a
