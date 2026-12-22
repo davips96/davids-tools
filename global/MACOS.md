@@ -19,13 +19,11 @@ identities, settings, installed tools) are in the private
   at the Mac. When one times out, end the orphaned `debugserver`
   (`pkill -x debugserver`), since it keeps the prompt on screen. Turning
   developer mode on (`DevToolsSecurity -enable`) is the user's call.
-- **Shell.** zsh's `=` quirk is in the global file's "The machine".
-  `sed` is BSD sed (`-i ''`, no GNU extensions). In Claude Code's Bash,
-  `grep` is a wrapper over ugrep that skips `.git` and ignored files;
-  `command grep` is the system grep. To change a running shell script,
-  write a new file or `mv` a new one into place: zsh and bash read a
-  script as it runs, so copying or editing over it makes it go on with
-  the new bytes.
+- **Shell.** `sed` is BSD sed (`-i ''`, no GNU extensions). In Claude Code's
+  Bash, `grep` is a wrapper over ugrep that skips `.git` and ignored files;
+  `command grep` is the system grep. To change a running shell script, write
+  a new file or `mv` a new one into place: zsh and bash read a script as it
+  runs, so copying or editing over it makes it go on with the new bytes.
 - **A locked screen composites nothing,** so windowed runs and
   measurements stop when it locks. The screen locks when the display
   sleeps; `pmset -g custom` shows the display-sleep settings on power and

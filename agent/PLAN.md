@@ -28,7 +28,12 @@ Phase 10 (1.6.0) makes each session the manager of its subagents: it
 sizes the task, maps what depends on what, runs independent pieces in
 parallel and matches each to Opus or Sonnet.
 
-Next: the user's first tries, listed in Phases 5, 9 and 10. Otherwise the next
+Phase 11 (1.7.0) makes the global file light: 200 lines at most, held there by
+`bin/check-public`, with the rest in skills, scripts and settings.
+
+Next: the layer for working through Claude Duet, planned with the user on top
+of the lighter file, and the user's first tries, listed in Phases 5, 9, 10
+and 11. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
 repo.
 
@@ -264,11 +269,35 @@ of real sessions, and three past tasks replayed on both models.
   on both models, and leaves its line of results. After about five such
   tasks, tune the model split from those lines.
 
+## Phase 11: a lighter global file (1.7.0)
+
+Built from an audit of the toolkit against Anthropic's guidance and two weeks
+of real sessions: which rules sessions used, which they missed, and what
+reviews found per round.
+
+- [x] Global file rewritten: 517 lines to 200. Rules on the user's
+  approval, words and work stay; what one situation needs moved out.
+- [x] `finish-session` skill: the details of ending a session, and merging
+  beside other sessions. It replaces the merge notes in `agent/merges/` with
+  a line in the project's file in `context/`.
+- [x] `bin/check-public` refuses a global file over 200 lines.
+- [x] The SessionStart hook compares `CHANGES.md` with the version the user
+  last heard about, so sessions no longer do it.
+- [x] "Review rounds" gains "1 round, and a second when needed", the default
+  when unmarked.
+- [x] Fixes: an OK given in Duet, the tech-debt pass's review flag, the setup
+  skill's account of the status skill, when messages between sessions arrive.
+- [x] Tried on thirteen past requests by an agent given only the new file:
+  it refused an approval that only another session reported, and kept to
+  the limits on pushing and merging. The gaps it found are fixed.
+- [ ] Exercised on real work (written, not yet tried): a session finishes
+  beside another one with `finish-session`, and the hook's news line leads a
+  session through a release.
+
 ## Later
 
 - A new project started from an empty folder, to exercise the new-project
   way in.
-- A cutting pass on the global file once it has been used across projects.
 - The paths in the tracked files assume the clone lives at
   `~/Projects/davids-tools`. A clone elsewhere, or a rename, means
   replacing that path across the repo.

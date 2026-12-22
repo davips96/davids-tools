@@ -56,8 +56,9 @@ In a few short paragraphs, in conversation, from `README.md`:
   builds it.
 - **Asking where things stand:** any session answers "what waits on
   me?" or "where do my projects stand?" with the `what-waits-on-me`
-  skill, which reads the notes in `context/` and reports without
-  changing them.
+  skill, which reads the notes in `context/`. It changes a note only to
+  correct a fact that a more direct note settles, or to remove a reminder
+  it delivered.
 - **How the files relate to the user:**
   - the global file is about working with "the user", whoever that is,
     and is the same for everyone who uses the toolkit;
@@ -202,26 +203,25 @@ list all three: the private side stays out of the repo.
 
 ## 7. Usage preferences
 
-When `context/preferences.md` exists, this is a redo: ask only which
-settings the user wants to change. Otherwise copy
-`global/PREFERENCES.example.md` there and drop its comment. Then walk the
-user through its six settings, one numbered question each, in their
-order: parallel work, models for subagents, the three review-density
-settings (session reviews, review rounds, phase-end review), and changes
-to another project (whether the session the user OKs a change in may
-make it in another project's own files). For each, say what each choice
-does and whether it uses more or less usage (for the last, what it
-trades: one OK instead of two, made by a session that knows that project
-less well), from the file's explanations: usage grows faster than the
-work as more subagents run in parallel, so sequential is the least; they
-can have each piece matched to a model (Sonnet for well-described work a
-check can prove, Opus for the rest), while reviewer subagents always run
-on Opus to catch what another model missed; and each review setting turned
-down saves usage and may let more slip through, turned up costs more and
-catches more. Tests and scripted runs always run. Mark each answer on its
-"Choice:" line (the global file's default when they skip one), and tell
-them a project can differ: its session records
-the override in that project's file. Commit the file in `context/`.
+When `context/preferences.md` exists, this is a redo: ask only which settings
+the user wants to change. Otherwise copy `global/PREFERENCES.example.md`
+there and drop its comment. Then walk the user through its six settings, one
+numbered question each, in their order: parallel work, models for subagents,
+the three review-density settings (session reviews, review rounds, phase-end
+review), and changes to another project (whether the session the user OKs a
+change in may make it in another project's own files). For each, say what
+each choice does and whether it uses more or less usage (for the last, what
+it trades: one OK instead of two, made by a session that knows that project
+less well), from the file's explanations: usage grows faster than the work as
+more subagents run in parallel, so sequential is the least; they can have
+each piece matched to a model (Sonnet for well-described work a check can
+prove, Opus for the rest), while reviewer subagents always run on Opus to
+catch what another model missed; and each review setting turned down saves
+usage and may let more slip through, turned up costs more and catches more.
+Tests and scripted runs always run. Mark each answer on its "Choice:" line
+(the default its opening names when they skip one), and tell them a project
+can differ: its session records the override in that project's file. Commit
+the file in `context/`.
 
 ## 8. Check it loads
 

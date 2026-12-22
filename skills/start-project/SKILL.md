@@ -1,6 +1,6 @@
 ---
 name: start-project
-description: The conversation with the user that starts a project, adds a major feature or rework, settles a decision that changes a project's intent, or onboards an existing project onto the agent/ files. Use when the user wants to start, spin up or begin a project, talk through a new feature, a rework or a change of intent, or onboard, convert or migrate a project that has no agent/ folder or an older one. It starts from a written proposal the user answers by number. Runs in a session in the project's folder that the user talks to directly, before any building, and ends with agent/INTENT.md read back to the user, the project's CLAUDE.md, its review skill and agent/PLAN.md.
+description: The conversation with the user, before any building, that starts a project, adds a major feature or rework, changes a project's intent, or onboards an existing project onto the agent/ files. Use when the user wants to start or spin up a project, talk through a new feature, a rework or a change of intent, or onboard or migrate a project with no agent/ folder or an older one.
 ---
 
 # Starting a project
@@ -141,8 +141,15 @@ same commit, remove the draft mark, and commit.
   review skill in `.claude/skills/review/SKILL.md`, starting from
   `review-base.md` in this skill's folder. Check with `git check-ignore`
   that the path is tracked: a local exclude can hide `.claude/`.
-- **The plan:** write `agent/PLAN.md` without the user, as the global file's
-  "How projects run" describes. Its first phase builds the checks.
+- **The plan:** write `agent/PLAN.md` without the user: phases with the MVP
+  marked, specs and design in their own files under `agent/`, and tasks
+  sized for one reviewable change (around 500 lines), each naming what it
+  needs first and ticked in the commit that finishes it. Order the later
+  phases as a first guess, with no "after the user tries it" gates; their
+  use reorders it later. The first phase builds the checks: tests, lint, and
+  a way to run, see and capture the product. A windowed capture gives each
+  frame a deadline and fails with a message, since some engines stop drawing
+  while their window is covered.
 - **Record the project in `context/`** with where the plan starts: write
   its file where the context index (`~/Projects/davids-tools/context/README.md`)
   says project files live, so the status report finds it.
