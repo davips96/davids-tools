@@ -46,7 +46,8 @@ code. Two kinds of attempt showed where this breaks:
   knowledge for one situation: `what-waits-on-me` for a status report
   read from `context/`; `start-project` for the conversation that
   starts, extends or onboards a project, with the base for each project's
-  review skill; `tech-debt-pass` for a review of existing code when the
+  review skill; `manage-subagents` for running a large task as pieces
+  built in parallel; `tech-debt-pass` for a review of existing code when the
   user asks.
 - **A machine lock** (`bin/machine-lock`): one queue across every
   session on the machine, so heavy, timing-sensitive work runs alone
@@ -61,8 +62,8 @@ code. Two kinds of attempt showed where this breaks:
   advice that sessions reshape around the user's needs.
 - **Usage preferences** (template `global/PREFERENCES.example.md`, the
   user's copy in `context/preferences.md`, project overrides in each
-  project's file): how much work runs in parallel, which model takes
-  small tasks, and how dense reviews are, each explained with what it
+  project's file): how much work runs in parallel, how each subagent's
+  model is chosen, and how dense reviews are, each explained with what it
   costs, so the user trades usage against quality knowingly.
 - **A `CHANGES.md` with a semantic version per release** that a session
   reads after the toolkit updates, so the user knows which version they
@@ -76,7 +77,10 @@ They open a session in a project, in Claude Code or through Claude Duet
 (which starts a Claude Code session), say "spin up the X project" or
 "carry on with Y", and get a partner: both suggest, Claude pushes back on
 contradictions, and they have the final call. Then that session runs the
-project, spreading parallel work over subagents, asks only what only they
+project as the manager of its subagents: it sizes each task, does the
+small ones itself, and divides the large ones by what depends on what,
+with each piece on the model that suits it, for uncompromised quality in
+less time and at less cost. It asks only what only they
 can answer, and keeps captures of the work for them to see when they ask.
 Every session works in its own project and keeps that project's notes in
 `context/` current, writing down only what its tools can't show the next
@@ -108,7 +112,8 @@ gets built.
 
 ## Out of scope
 
-- Organizations of agents with roles and tiers.
+- Organizations of agents with roles and tiers: one session leads its own
+  subagents, one level deep, and divides work by piece, not by role.
 - Unattended-session machinery: a session running without the user is
   the normal case.
 - A session that manages other sessions, and the handovers a

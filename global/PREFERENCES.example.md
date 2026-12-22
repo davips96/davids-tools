@@ -25,7 +25,8 @@ How many subagents a session runs at once. Each subagent starts cold: it
 reads the files and context it needs from scratch, and can't build on
 what another one, running beside it, finds. So usage grows faster than
 the work as more run in parallel. Sequential work is the least
-usage-intensive, and the slowest by the clock.
+usage-intensive, and the slowest by the clock. Whatever the choice, a
+session splits a task only when its pieces are independent.
 
 - **Sequential:** the session does the work itself, or hands it to one
   subagent at a time. Least usage.
@@ -36,21 +37,24 @@ usage-intensive, and the slowest by the clock.
 
 Choice: [Sequential | Some | Wide]
 
-## Models for small tasks
+## Models for subagents
 
-Which model a session gives subagents for small, well-defined tasks
-(finding where something lives, a mechanical edit, a quick summary).
-Smaller models use less usage and can miss things, so **reviewer
-subagents always run on Opus**, to catch what a smaller model may have
-missed.
+Which model a session gives each subagent. Sonnet costs half of what Opus
+does for the same amount of text, and holds up on well-described work that
+a test or a tool can check; on open or hard work it misses more, and
+redoing a piece costs more than it saved. **Reviewer subagents always run
+on Opus**, to catch what another model missed.
 
 - **Same as the session:** every subagent uses the session's model. Most
-  usage.
-- **Sonnet:** small tasks go to Sonnet. Less usage.
-- **Haiku:** small tasks go to Haiku. Least usage, for the simplest
-  tasks.
+  usage, nothing to weigh.
+- **Matched to the piece:** Sonnet when the brief is exact and a check will
+  catch a wrong result (a settled feature with tests, a mechanical change,
+  finding facts in files), and Opus for everything else. Less usage.
+- **Matched, with Haiku for lookups:** the same, and Haiku finds where
+  something lives or makes a quick summary. Least usage, for work where a
+  miss is cheap.
 
-Choice: [Same as the session | Sonnet | Haiku]
+Choice: [Same as the session | Matched to the piece | Matched, with Haiku for lookups]
 
 ## Review density
 

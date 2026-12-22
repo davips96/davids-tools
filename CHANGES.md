@@ -39,6 +39,39 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.6.0 · 2026-12-22.1: sessions manage their subagents
+
+**Tell the user:**
+
+- One question for you, only if your notes hold no word on it yet: should
+  each subagent's model be matched to its piece? "Matched to the piece"
+  gives well-described work that a test can check to Sonnet, at half the
+  price per word, and everything else, every review included, to Opus.
+- Sessions size each task before they start. Small ones they just do.
+  Medium ones they build themselves, with subagents reading and reviewing.
+  Large ones they run as a manager: they map what depends on what, start
+  every independent piece at once within your "Parallel work" setting,
+  and check what comes back.
+- Expect big tasks to finish sooner rather than cost much less.
+- Fixed: a session that reserved the Mac for several steps lost the time it
+  had spent queueing from its reservation.
+
+**Steps,** each skipped when already done:
+
+1. In `context/preferences.md`, replace the "Models for small tasks"
+   section with "Models for subagents" from
+   `global/PREFERENCES.example.md`, and mark its choice: the user's word on
+   it when `context/` holds one; otherwise "Same as the session" stays as
+   it is, Sonnet becomes "Matched to the piece", and Haiku becomes
+   "Matched, with Haiku for lookups". Rename the setting the same way in
+   each project's "Preferences" in `context/projects/`, and in the index.
+   Commit in `context/`.
+2. Check the Claude Code version (the `AI_AGENT` variable in a shell
+   carries it). Below 2.1.354, "Sonnet" still starts the previous, weaker
+   Sonnet: keep every subagent that builds on Opus, tell the user to
+   restart the Claude app so it updates, and put that under what waits on
+   them in the toolkit's file in `context/projects/`.
+
 ## 1.5.0 · 2026-12-20.2: one OK for a change to another project
 
 **Tell the user:**

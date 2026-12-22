@@ -20,9 +20,11 @@ Don't make the symlinks or write their profile before that conversation.
 ## How the work runs
 
 - **Every session works in its own project:** the folder you open it in,
-  or the project you name. It does the work itself, digging into docs,
-  planning or building, and spreads parallel pieces over subagents. No
-  session starts another: you open a session wherever you want work done,
+  or the project you name. It sizes each task first: a small one it just
+  does, a medium one it builds while subagents read and review, and a
+  large one it runs as a manager, mapping what depends on what and handing
+  independent pieces to subagents in parallel (the `manage-subagents`
+  skill). No session starts another: you open a session wherever you want work done,
   at the Mac or from your phone. Several sessions can share a project,
   each on its own branch; the last to finish merges the finished ones and
   cleans up.
@@ -43,8 +45,9 @@ Don't make the symlinks or write their profile before that conversation.
   delivered.
 - **You choose how much usage goes to subagents and reviews:** whether
   work runs in sequence (the least usage) or in parallel and how wide,
-  whether small tasks go to Sonnet or Haiku (reviewer subagents stay on Opus), and
-  how dense reviews are: how often a session reviews and checks by hand,
+  whether each subagent's model is matched to its piece (Sonnet for
+  well-described work a check can prove, Opus for the rest and for every
+  review), and how dense reviews are: how often a session reviews and checks by hand,
   how many rounds a review runs, and whether a phase ends with a review.
   Turning a setting up catches more and costs more. Tests and scripted
   runs always run. One more setting says whether an OK you give in one

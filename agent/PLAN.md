@@ -24,7 +24,11 @@ checklist, parallel sessions in one project, sessions started by Claude
 Duet, plainer questions, a lighter global file, and the toolkit's own
 `CLAUDE.md` and review skill.
 
-Next: the user's first tries, listed in Phases 5 and 9. Otherwise the next
+Phase 10 (1.6.0) makes each session the manager of its subagents: it
+sizes the task, maps what depends on what, runs independent pieces in
+parallel and matches each to Opus or Sonnet.
+
+Next: the user's first tries, listed in Phases 5, 9 and 10. Otherwise the next
 session starts on "Later" below, or on whatever lesson is queued for this
 repo.
 
@@ -233,6 +237,30 @@ change.
   private words.
 - [ ] Exercised by the user: a session Duet starts with a short brief
   finishes with worktrees cleaned up and captures sent, unprompted.
+
+## Phase 10: sessions manage their subagents (1.6.0)
+
+Built from the published material on the current Opus and Sonnet, two weeks
+of real sessions, and three past tasks replayed on both models.
+
+- [x] Global file, "Sizing the work": small, medium and large, by how many
+  pieces can be built and checked on their own.
+  Note: sized by independent pieces rather than difficulty, since the
+  hardest work in the sessions was often one chain that no split speeds up.
+- [x] `manage-subagents` skill: the piece map, rounds, model choice,
+  briefs, checking what comes back, and a line of results per task.
+- [x] "Models for small tasks" becomes "Models for subagents", with
+  "Matched to the piece". Reviewers stay on Opus.
+  Note: in the replays Sonnet built a well-described feature as correctly
+  as Opus for about a quarter less, with weaker tests, and its review
+  missed one more of ten known faults. One run each, so the split is a
+  starting point.
+- [x] `bin/machine-lock`: a hold's lease counts from when it is taken.
+  Note: found by the replayed review. Exercised in a scratch folder.
+- [ ] Exercised on real work (written, not yet tried): a session given a
+  large task loads the skill unprompted, writes the piece map, runs a round
+  on both models, and leaves its line of results. After about five such
+  tasks, tune the model split from those lines.
 
 ## Later
 

@@ -1,0 +1,122 @@
+---
+name: manage-subagents
+description: How a session runs a large task as the manager of its subagents - splits it into pieces, maps what depends on what, plans rounds that run in parallel, picks Opus or Sonnet for each piece, writes the briefs and checks what comes back. Use when a task has several pieces that can each be built and checked on their own, when it is more work than one context holds, when the user asks to split, parallelize or speed up a big task, or before starting three or more subagents that build.
+---
+
+# Managing subagents
+
+For a task the global file calls large ("Sizing the work"). The session
+owns the plan, the pieces that depend on each other, the integration and
+the result; subagents own pieces. The user's preferences ("Parallel work",
+"Models for subagents", "Session reviews") set the limits.
+
+Splitting buys time. It saves little usage, and quality comes from the
+briefs and the checks, so spend the effort there.
+
+## 1. Map the pieces
+
+Write a table in the current phase of `agent/PLAN.md`, one row per piece:
+what it delivers, the check that proves it, what it needs first, the
+files it owns, its model, and its rough size.
+
+- **Split by what a worker has to know,** not by role: a piece carries its
+  own code, tests and docs, since handing a feature from a planner to a
+  coder to a tester makes each one read it all again.
+- **One owner for each file, and for each cause and its effect** (a
+  movement and the moment it hits, a format and its reader): split between
+  two workers, each half passes alone and they fail together.
+- **A piece needs another** when it uses its result, edits the same file
+  or shares its build folder. A worktree with its own build folder
+  removes the last one. "It is tidier in order" is not a need.
+- **Join pieces that are too small:** a worker reads in about 75k tokens
+  before it starts, so a piece of a few minutes goes with a neighbour or
+  stays with the session. Several small looks (images, files) go to one
+  worker.
+- **A chain stays whole.** Work where each step depends on what the last
+  one showed (tuning, tracing a bug) is one piece, however long.
+
+## 2. Lay the ground first
+
+Round zero is what every piece leans on, built before the workers start:
+
+- the shared helpers and interfaces;
+- **the check itself.** When the result is judged by eye, build a tool
+  that measures what can be measured, since wide work without one repeats
+  the same fault in every piece;
+- a faster check, when each worker would wait on a slow one.
+
+## 3. Run the rounds
+
+- **Start every piece whose needs are met, longest first,** up to the
+  "Parallel work" limit, and start the next as soon as its own needs land
+  rather than when the whole round ends.
+- **The session works too:** it takes the piece on the main chain or
+  prepares the next briefs while workers run.
+- **Size the round to the usage left.** Where the session tools show plan
+  usage, read it before each round, and keep enough for the integration
+  and the review: workers cut off by the limit pay again to reload.
+- **Count the lock.** Heavy commands queue ("Heavy work and the machine
+  lock"), so when most of a piece is one heavy command, more workers wait
+  in line instead of finishing sooner.
+
+## 4. Pick the model
+
+When "Models for subagents" is "Matched to the piece", ask two things:
+is the brief exact, and will a check catch a wrong result?
+
+- **Sonnet, when both are yes:** a feature or fix with a settled design
+  and tests; a mechanical change across files; data or files in a set
+  format; finding and listing facts with their file and line; docs that
+  follow a finished change.
+- **Opus, when either is no:** open design and tuning; what the user
+  judges by feel or by eye; concurrency and engine internals; a bug
+  whose cause is unknown; fixes for review findings, which can be wrong;
+  instructions every session loads; integration.
+- **Every reviewer runs on Opus.**
+- **A well-written spec can still describe hard work.** When unsure, Opus.
+- **A Sonnet piece that fails its check** goes back once when the brief was
+  at fault, with the brief fixed; otherwise to Opus, with what was tried.
+  Leave the effort level alone: Sonnet at a high level costs about as much
+  as Opus at a low one, and does hard work less well.
+- Name the model in every Agent call, since a call without one runs on the
+  session's.
+
+## 5. Write the brief
+
+A worker sees the global file and the project's `CLAUDE.md`, not the
+conversation. Give it:
+
+- **the goal and why,** with the user's words where they judge the result;
+- **the files it owns** and what to leave alone;
+- **what is known and what is a guess,** marked as such, with "check this
+  first" on each guess: a worker builds on a wrong cause without
+  noticing;
+- **every check by name and command,** how often to run the slow ones, and
+  what passing looks like; for new tests, what each must prove, since a
+  test that passes on wrong code hides the fault;
+- **what to do when the fix lies outside its files:** stop and say so
+  early, rather than finish around it;
+- **where to work:** its own worktree and build folder, committing there;
+- **the report:** what changed, the check's output, assumptions, and what
+  it did not do, look at or test. Long material goes in a file.
+
+## 6. Check what comes back
+
+- **Go by the evidence, not the summary:** run the piece's check or read
+  its output, and read the diff. Look yourself where the worker says it
+  did not.
+- **Merge one piece at a time,** and run the full check after the last.
+- **See the whole at once** when pieces share a look or a feel: side by
+  side, against what the user asked for. No worker saw it.
+- **Review** as "Session reviews" says. Small related pieces of one round
+  count as one task, up to about 500 changed lines. The reviewer gets the
+  request and the diff, not the worker's verdict.
+- **When two pieces fail the same way,** fix the brief or the check before
+  starting more.
+
+## 7. Leave a trace
+
+Tick each row in the plan with its result. At the end, add one line to the
+project's file in `context/`: how many pieces each model took, which came
+back for rework, and why. These lines show whether the model split
+holds, and a toolkit session tunes it from them.
