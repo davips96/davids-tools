@@ -183,14 +183,22 @@ how many pieces can be built and checked on their own, not how hard it is:
 
 - **Small** (a question, an edit, a fix in a few files): the session does
   it itself. A subagent reads in about 75k tokens before it starts, more
-  than a few minutes' work costs.
+  than a few minutes' work costs. A small change that a deterministic
+  check proves in full needs no reviewer either; shipped logic and
+  instructions still get one.
 - **Medium** (one task, or a chain where each step needs the last, however
-  hard): the session builds it. Wide reading, the review and any
+  hard or long): the session builds it. Wide reading, the review and any
   independent side piece go to subagents, beside its own work.
-- **Large** (several independent pieces, or more than one context holds):
-  the session runs it as a manager, with the `manage-subagents` skill:
-  what depends on what, rounds in parallel, a model for each piece, and a
-  check on everything that comes back.
+- **Large** (several independent pieces, or an audit or wide reading that
+  one context can't hold): the session runs it as a manager.
+
+Load the `manage-subagents` skill for a large task, and before handing any
+subagent something to build: it covers what depends on what, rounds in
+parallel, the model and brief for each piece, and checking what comes
+back.
+
+**A subagent does its own piece itself:** it starts no subagents, and
+leaves the plan, `context/`, the review and the merge to the session.
 
 ### Several sessions in one project
 
@@ -291,13 +299,13 @@ spell out the full path in every call. Light work never waits.
 - **Run at most the subagents at once that "Parallel work" allows;**
   when another session runs subagents at the same time, at most half,
   and at least one, since all share one account's usage window.
-- **Work that needs the Mac's screen, GPU or a window** runs one
-  subagent at a time, whatever "Parallel work" says.
+- **Runs that need the Mac's screen, GPU or a window** go one at a time,
+  whatever "Parallel work" says; the pieces around them can overlap.
 - **Give a subagent several small items at once** (images to look at,
   files to review) rather than one subagent each, since every subagent
   pays a large fixed start-up cost.
 - **Each subagent runs on the model "Models for subagents" gives it.**
-  Matched to the piece means Sonnet when the brief is exact and a check
+  The "Matched" choices mean Sonnet when the brief is exact and a check
   will catch a wrong result, and Opus otherwise. **Reviewer subagents
   always run on Opus.** Name the model in the call.
 - **When the user asks about a setting,** explain it from
@@ -391,9 +399,8 @@ and check it, and points to `agent/`.
 2. **Plan without the user.** From the intent, write the plan: phases with
    the MVP marked, specs and design in their own files, and tasks sized for
    one reviewable change (around 500 lines), each naming what it needs
-   first. Order the later phases as a
-   first guess with no "after the user tries it" gates; their use reorders
-   it later.
+   first. Order the later phases as a first guess with no "after the user
+   tries it" gates; their use reorders it later.
 3. **Checks come first.** The first phase builds the means to check the
    work: tests, lint, and a way to run the product, see it and capture it.
    A windowed capture gives each frame a deadline and fails fast with a

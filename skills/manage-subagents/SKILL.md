@@ -1,17 +1,19 @@
 ---
 name: manage-subagents
-description: How a session runs a large task as the manager of its subagents - splits it into pieces, maps what depends on what, plans rounds that run in parallel, picks Opus or Sonnet for each piece, writes the briefs and checks what comes back. Use when a task has several pieces that can each be built and checked on their own, when it is more work than one context holds, when the user asks to split, parallelize or speed up a big task, or before starting three or more subagents that build.
+description: How a session runs a large task as the manager of its subagents - splits it into pieces, maps what depends on what, plans rounds that run in parallel, picks Opus or Sonnet for each piece, writes the briefs and checks what comes back. Use when a task has several pieces that can each be built and checked on their own, when it is more work than one context holds, when the user asks to split, parallelize or speed up a big task, or before handing any subagent something to build.
 ---
 
 # Managing subagents
 
-For a task the global file calls large ("Sizing the work"). The session
-owns the plan, the pieces that depend on each other, the integration and
+For a task the global file calls large ("Sizing the work"); for a side
+piece of a medium one, sections 4 to 6 are enough. The session owns the plan, the pieces that depend on each other, the integration and
 the result; subagents own pieces. The user's preferences ("Parallel work",
 "Models for subagents", "Session reviews") set the limits.
 
 Splitting buys time. It saves little usage, and quality comes from the
-briefs and the checks, so spend the effort there.
+briefs and the checks, so spend the effort there. When "Parallel work" is
+Sequential it buys no time either: build the pieces yourself in order, and
+hand one off only to spare your context.
 
 ## 1. Map the pieces
 
@@ -48,7 +50,7 @@ Round zero is what every piece leans on, built before the workers start:
 ## 3. Run the rounds
 
 - **Start every piece whose needs are met, longest first,** up to the
-  "Parallel work" limit, and start the next as soon as its own needs land
+  "Parallel work" limit (a reviewer counts toward it), and start the next as soon as its own needs land
   rather than when the whole round ends.
 - **The session works too:** it takes the piece on the main chain or
   prepares the next briefs while workers run.
@@ -61,17 +63,20 @@ Round zero is what every piece leans on, built before the workers start:
 
 ## 4. Pick the model
 
-When "Models for subagents" is "Matched to the piece", ask two things:
+When "Models for subagents" is one of the "Matched" choices, ask two things:
 is the brief exact, and will a check catch a wrong result?
 
 - **Sonnet, when both are yes:** a feature or fix with a settled design
   and tests; a mechanical change across files; data or files in a set
   format; finding and listing facts with their file and line; docs that
-  follow a finished change.
+  follow a finished change. A worked example to copy, with a check that
+  fails without the change, makes hard-looking work exact too.
 - **Opus, when either is no:** open design and tuning; what the user
   judges by feel or by eye; concurrency and engine internals; a bug
   whose cause is unknown; fixes for review findings, which can be wrong;
   instructions every session loads; integration.
+- **Haiku, when the choice allows it,** for finding where something lives
+  or a quick summary.
 - **Every reviewer runs on Opus.**
 - **A well-written spec can still describe hard work.** When unsure, Opus.
 - **A Sonnet piece that fails its check** goes back once when the brief was
@@ -84,7 +89,8 @@ is the brief exact, and will a check catch a wrong result?
 ## 5. Write the brief
 
 A worker sees the global file and the project's `CLAUDE.md`, not the
-conversation. Give it:
+conversation (Explore and Plan agents see neither file, so a piece that
+builds goes to a general-purpose one). Give it:
 
 - **the goal and why,** with the user's words where they judge the result;
 - **the files it owns** and what to leave alone;
@@ -105,7 +111,11 @@ conversation. Give it:
 - **Go by the evidence, not the summary:** run the piece's check or read
   its output, and read the diff. Look yourself where the worker says it
   did not.
-- **Merge one piece at a time,** and run the full check after the last.
+- **Merge one piece at a time,** with the full check after each merge that
+  could reach it. When the check is slow, merge a few and check once, and
+  on a failure take them one by one. While workers still run, take that
+  check with `machine-lock run`, not under a `hold`, which would let their
+  heavy commands through beside it.
 - **See the whole at once** when pieces share a look or a feel: side by
   side, against what the user asked for. No worker saw it.
 - **Review** as "Session reviews" says. Small related pieces of one round
@@ -117,6 +127,6 @@ conversation. Give it:
 ## 7. Leave a trace
 
 Tick each row in the plan with its result. At the end, add one line to the
-project's file in `context/`: how many pieces each model took, which came
-back for rework, and why. These lines show whether the model split
-holds, and a toolkit session tunes it from them.
+lessons queue in `context/projects/davids-tools.md`, starting "Model
+split:": the project, how many pieces each model took, which came back for
+rework, and why. A toolkit session tunes the split from these lines.

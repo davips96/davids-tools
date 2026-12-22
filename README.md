@@ -24,8 +24,8 @@ Don't make the symlinks or write their profile before that conversation.
   does, a medium one it builds while subagents read and review, and a
   large one it runs as a manager, mapping what depends on what and handing
   independent pieces to subagents in parallel (the `manage-subagents`
-  skill). No session starts another: you open a session wherever you want work done,
-  at the Mac or from your phone. Several sessions can share a project,
+  skill). No session starts another: you open a session wherever you want
+  work done, at the Mac or from your phone. Several sessions can share a project,
   each on its own branch; the last to finish merges the finished ones and
   cleans up.
 - **A building session** runs a build, check and review loop with a
@@ -47,8 +47,8 @@ Don't make the symlinks or write their profile before that conversation.
   work runs in sequence (the least usage) or in parallel and how wide,
   whether each subagent's model is matched to its piece (Sonnet for
   well-described work a check can prove, Opus for the rest and for every
-  review), and how dense reviews are: how often a session reviews and checks by hand,
-  how many rounds a review runs, and whether a phase ends with a review.
+  review), and how dense reviews are: how often a session reviews and
+  checks by hand, how many rounds a review runs, and whether a phase ends with a review.
   Turning a setting up catches more and costs more. Tests and scripted
   runs always run. One more setting says whether an OK you give in one
   session lets it change another project's own instructions. Your
@@ -152,6 +152,7 @@ shape.
 | `setup-toolkit` | this repo | Explains the toolkit, interviews you for your profile and machine notes, and makes the symlinks. Run it from this repo's folder. |
 | `what-waits-on-me` | this repo | A status report across your projects, read from `context/`; loads when you ask "what waits on me?" or "where do my projects stand?" |
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
+| `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install

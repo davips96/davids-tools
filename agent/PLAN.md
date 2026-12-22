@@ -132,7 +132,7 @@ repo.
   start-project and a `CHANGES.md` entry ask for them.
 - [ ] Exercised by the user (written, not yet tried):
   - sessions follow the chosen preferences: how many subagents at once,
-    small tasks on the chosen model, the review settings;
+    each subagent on the chosen model, the review settings;
   - a fresh session in any folder asked "what waits on me?" loads
     `what-waits-on-me` on its own and reports from `context/`;
   - from Duet: a session started in the toolkit's folder with the same
