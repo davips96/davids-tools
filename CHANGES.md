@@ -63,7 +63,10 @@ had no versions before 1.0.0, the first release with this file.
 - The instructions for your Duet channels were too long for a channel to hold.
   They are shorter now and fit, so Duet offers you a new card for each channel.
 - Before you approve a deletion, a push or a merge in Duet, it names each item to
-  you, so a short yes is enough and you aren't asked again in Claude Code.
+  you and passes that list on with your yes, so a short yes is enough. Only a
+  permission check can still ask you in Claude Code.
+- Duet's checks on open sessions start at 7:47 AM instead of 10:47, so what
+  finished overnight is in its own channel in the morning.
 
 **Steps,** each skipped when already done:
 

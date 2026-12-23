@@ -16,7 +16,8 @@ where notes go, who hears the result, when a reminder leaves, and how a new
 project's conversation is held. Two files in this skill's folder hold what one
 situation needs:
 
-- `new-project.md`, when Duet's opening prompt asks to start a new project;
+- `new-project.md`, when the opening prompt asks to start a new project, or to
+  carry on one whose tab says its intent is being written;
 - `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
 
 ## Where each fact lives
@@ -56,11 +57,10 @@ Each fact has one home. Before saving one, ask who needs it:
    opening prompt. A later message from Duet carries its current id: use the
    newest one. With no id, the user started the session in Code: they hear the
    result here, and it is saved to the Doc all the same.
-3. When the opening prompt says to work in another folder, because Duet can't
-   start a session there yet, work there with absolute paths. Read its
-   `CLAUDE.md` and `agent/PLAN.md` first, and give a reviewer the path of its
-   own review skill, since this session loaded only the ones of the folder it
-   started in.
+3. When you work in a project whose folder this session wasn't opened in, use
+   absolute paths, and read its `CLAUDE.md` and `agent/PLAN.md` first. Give a
+   reviewer the path of the project's own review skill, since the one listed here
+   belongs to the folder this session started in.
 4. Fold decisions the tab holds that the plan doesn't have yet into
    `agent/PLAN.md`.
 
@@ -83,11 +83,12 @@ Doc moves it there.
 - **Name each item when you ask for one:** each file to delete, branch to push or
   PR to merge, so a short yes covers something definite.
 - **A short yes ("yes to all three") covers what the user was shown.** Act on it
-  when the message quotes the question with its items, or when it answers a
+  when the message carries the question with its items, or when it answers a
   question you sent yourself in this session.
-- **When the question is missing,** don't work out from notes what the yes
-  meant. Send the channel one question naming each item, "Needs your answer:
-  which of these do you approve?", and carry on with the rest.
+- **When the question is missing,** don't work out from notes what the yes meant.
+  Ask Duet to send the question the user was answering, item by item, with their
+  yes, and carry on with the rest. Ask the user again only when Duet has no such
+  question.
 - **When a permission check refuses something the user OK'd in Duet,** leave it
   undone and ask for it in the done message, saying they need to OK it in this
   session.

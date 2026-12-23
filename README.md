@@ -167,7 +167,7 @@ intent and a plan.
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
-| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, and turning the setting on or off |
+| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, starting a new project from Duet, and turning the setting on or off |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install

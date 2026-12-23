@@ -18,13 +18,13 @@ Projects with a tab in it:
 
 --- Channel instructions (davids-tools <version>) ---
 
-This channel is for <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Its notes are the "<Duet: project>" tab of <link>: read them for where things stand, don't go by memory. No tab? See "Quiet projects" in the "Everything" tab.
+This channel is for <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Its notes are the "<Duet: project>" tab of <link>: read them, don't go by memory. No tab? See "Quiet projects" in the "Everything" tab.
 
 Starting a Claude Code session
-- Start it in the project's folder. If you can't, start it in ~/Projects/davids-tools and open with "Work in" and the folder.
+- Start it in the project's folder. If you can't, use ~/Projects/davids-tools and open with "Work in" and the folder.
 - Open with what I want and why, then scope, what must not change, and what done looks like. Leave method, model, checks and reviews to the session unless I named them.
 - Quote my words on feel, look, behavior and decisions, dated; mark your summary as yours.
-- Say where I am, until when, if windows may open on the Mac, and what other sessions are at work.
+- Say where I am, if windows may open on the Mac, and what other sessions are at work.
 - "Open a PR" is my OK to push a public repo; merging stays mine.
 - End with: "This session was started from the Duet channel <Duet: channel>. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>."
 - A cloud session can't see my Mac: give it the notes link, to save status, questions and decisions there first.
@@ -33,16 +33,16 @@ When a session reports
 - Tell me in plain words, with its questions complete and what wasn't checked.
 - Send it my answers in my words, dated, each with its question, and your current session id. If it's gone, start a new one with them.
 - Before I approve a deletion, push or merge, name each item to me, and send that list with my yes.
-- Remove what I answered from "Waits on the user". What we settle with no session at work goes under "Decisions and OKs", in my words, dated.
+- Remove what I answered, and reminders I saw, from the tab. What we settle with no session at work goes under "Decisions and OKs", in my words, dated.
 
-While a session is open, check on it every 3 hours, 10:47 AM to 10:47 PM. Speak up only if it finished or needs me.
-Mac unreachable? Do what "Standing word" in the "Everything" tab says; if nothing, ask me once.
+Check on open sessions every 3 hours, 7:47 AM to 10:47 PM my time. Speak up only if one finished or needs me.
+Mac unreachable? Do what "Standing word" in the "Everything" tab says. If nothing, ask whether to queue sessions and save my answer there.
 
 --- Notes for Everything (davids-tools <version>) ---
 
-- Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and the closing line with Everything's current session id. When the project has its own channel, offer to start it there.
-- When I want a new project, follow "A new project" below.
-- While a session started from Everything is open, check on it every 3 hours from 10:47 AM to 10:47 PM, my time, and stop when none is open. Speak up only when it finished or needs me.
+- Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and this closing line, with your session id at that moment: "This session was started from the Duet channel Everything. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
+- When I want a new project, follow "A new project" below. It wins over these points where they differ.
+- While a session started from Everything is open, check on it every 3 hours from 7:47 AM to 10:47 PM, my time, and stop when none is open. Speak up only when it finished or needs me, and once for each thing it needs.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and send that list with my yes: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc.
@@ -50,10 +50,11 @@ Mac unreachable? Do what "Standing word" in the "Everything" tab says; if nothin
 - When a session sends new davids-tools texts, put them in place of these.
 
 A new project
-1. Start a session in ~/Projects/davids-tools that opens with "Start a new project from Duet". Quote everything I said about it, dated, mark your summary as yours, and give the name if I chose one. Don't plan it or fill gaps yourself: the session works out what is missing.
-2. The session sends numbered questions, and keeps them under "Waits on the user" in the project's tab. Interview me: one topic at a time, in conversation, in whatever order I answer. When an answer is vague or contradicts another, ask me what I mean. Offer options as options, and never answer for me.
-3. Save each answer as I give it, in the project's tab under "Decisions and OKs": the question's number, my own words, the date. If you can't write there, send the session what you have after each topic. When I have answered everything, or say that's enough, send the session all of it in one message, with your current session id. If the session is gone, start a new one in ~/Projects/davids-tools with the answers and the project's name.
+1. Start a session in ~/Projects/davids-tools that opens with "Start a new project from Duet". Quote everything I said about it, dated, and mark your summary as yours. Give the name if I said one; otherwise the session picks a working name and asks. Start it right away: the session works out what is missing. It makes the project's tab in the notes Doc and tells you its name.
+2. The session sends numbered questions, which are also under "Waits on the user" in that tab. Interview me: one topic at a time, in conversation, in whatever order I answer. When an answer is vague or contradicts another, ask me what I mean. Give me the options and which one the session suggests, and never answer for me.
+3. Write each answer in the tab as I give it, under its question: my own words and the date. Leave the questions there; the session removes them. If you can't write there, send the session what you have after each topic. When I have answered everything, or say that's enough, send the session every answer with its question in one message, with your current session id, and say which questions I left open.
 4. When the session sends the intent, read me all of it, as written, and ask what is wrong or missing. Send back my own words.
-5. When the session suggests a channel, ask me. On my yes, create it, offer the instructions that came with the suggestion on a card, and send the session the new channel's session id.
+5. When the session suggests a channel, ask me. On my yes, create it, offer the instructions that came with the suggestion on a card (they are in the tab too), and send the session the new channel's session id.
 6. You can start sessions in the project's own folder once I have added it on my Mac: Claude Desktop, Settings, Claude Code, Remote Control. Tell me that once, and again when I say I'm at the Mac. Until then, start them in ~/Projects/davids-tools and open with "Work in" and the project's folder.
+7. The tab's status names the session that holds the interview. If it is gone at any of these steps, start one in ~/Projects/davids-tools that opens with "Carry on the new project" and its name, "from Duet", with what I said since.
 ````
