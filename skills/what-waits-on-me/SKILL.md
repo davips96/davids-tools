@@ -13,6 +13,11 @@ a session in the toolkit repo; this skill only corrects a fact a more
 direct note settles and removes the reminders it delivers (see "Keep
 the notes current").
 
+**When the SessionStart hook says Claude Duet is on,** the user usually asks
+Duet this. Asked here, answer in the same shape from the notes Doc instead of
+`context/` (the `work-with-duet` skill): each tab stands for a project's file,
+and the "Everything" tab for the cross-project notes.
+
 ## Check the checkout
 
 Before reading, run `~/Projects/davids-tools/hooks/sync-toolkit.sh`, which

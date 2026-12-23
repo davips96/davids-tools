@@ -54,6 +54,10 @@ description: How a change to this toolkit (the global file, skills, README, CHAN
   bumped by the biggest change (major, minor, patch as the header says),
   "Tell the user" in the user's terms, and steps that each say when to
   skip them.
+- **Both kinds of user:** with the "Claude Duet" setting Off, a session
+  behaves as if the Duet side didn't exist; with it On, no rule sends a note to
+  `context/` that belongs in the Doc, and a changed `duet/handover.md` has its
+  step in the `CHANGES.md` entry.
 - **References resolve:** every section name, file path, skill name and
   command a change mentions, or that pointed at text the change moved, still
   exists under that name. Projects' own files cite the global file's

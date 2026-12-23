@@ -5,7 +5,10 @@
 # session can also run it by hand. It only fast-forwards a clean main. When
 # it leaves the checkout alone it says why in one line, which reaches the
 # session's context. It also says when the version the user last heard about,
-# in context/README.md, is older than main's, or that file is missing.
+# in context/README.md, is older than main's, or that file is missing, and,
+# when the "Claude Duet" setting in context/preferences.md is On, tells the
+# session to load the skill for it, with the notes Doc's link; the first
+# session of each day also hears that the daily tidy is its to do.
 # Otherwise it says nothing. It always exits 0, so it never holds a session up.
 
 TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
@@ -29,7 +32,19 @@ news() {
   [ "$(printf '%s\n%s\n' "${seen:-0}" "$now" | sort -V | tail -n 1)" = "$now" ] || return 0
   echo "Toolkit sync: CHANGES.md in $TOOLKIT has new entries, up to $now; the user last heard about ${seen:-an older version}. Do their steps and tell the user, as that file's header says."
 }
-done_() { news; exit 0; }
+# The "Claude Duet" setting: says nothing unless its choice is marked On.
+duet() {
+  setting=$(sed -n '/^## Claude Duet/,/^## [^C]/p' context/preferences.md 2>/dev/null)
+  printf '%s\n' "$setting" | grep -q '^Choice: *On' || return 0
+  doc=$(printf '%s\n' "$setting" | sed -n 's/^Doc: *\(https[^ ]*\).*/\1/p' | head -n 1)
+  tidy="" stamp="$HOME/.cache/davids-tools/duet-tidy" today=$(date +%F)
+  if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
+    mkdir -p "${stamp%/*}" 2>/dev/null && echo "$today" 2>/dev/null >"$stamp" &&
+      tidy=" This is today's first session, so its daily tidy is yours."
+  fi
+  echo "Toolkit: Claude Duet is on. Load the work-with-duet skill before the first step. Notes Doc: ${doc:-no link in context/preferences.md yet}.$tidy"
+}
+done_() { news; duet; exit 0; }
 say() { echo "Toolkit sync: $*"; done_; }
 
 cd "$TOOLKIT" 2>/dev/null || { echo "Toolkit sync: no checkout at $TOOLKIT, nothing synced."; exit 0; }

@@ -41,6 +41,46 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.8.0 · 2026-12-22.3: works from Claude Duet too
+
+**Tell the user:**
+
+- One question for you, only if your notes hold no word on it yet: do you want
+  to follow your projects through Claude Duet? It is off unless you say yes, and
+  then nothing changes for you.
+- With it on, you ask for work in a Duet channel and hear back in that channel
+  when it is done and saved, or when it needs your answer. An OK you give there
+  counts.
+- Your notes about projects (where each stands, what waits on you, your
+  decisions, reminders) move to a private Claude Doc with a tab per project,
+  which sessions and Duet both read. What it takes to build a project goes to
+  its own `agent/` files. Your profile, machine notes and preferences stay on
+  the Mac.
+- Ask Duet what waits on you; a morning brief there can read the same Doc.
+- The first session each day archives the finished ones from earlier days. You
+  can reopen them.
+- Sessions that run on your Mac need it awake with Claude Desktop open. When it
+  isn't, Duet says so once and asks whether to hold a queue for you.
+- The toolkit can now be set up from Duet, starting in any of your projects.
+- This update also looks for leftovers of older versions and gives you a list.
+  Nothing on it is deleted before you say so.
+
+**Steps,** each skipped when already done:
+
+1. When `context/preferences.md` has no "Claude Duet" section, add it from the
+   end of `global/PREFERENCES.example.md`, and bring the opening paragraphs up to
+   date from there, keeping every marked choice.
+2. When its choice is unmarked, mark it by the user's word, in `context/` or in
+   the request that started this session. Without one, ask the question above;
+   when they are away, leave it unmarked, which means Off, and put the question
+   under what waits on them in the toolkit's file in `context/projects/`. Commit
+   in `context/`.
+3. When the choice is On and its `Doc:` line has no link, follow "Turn it on" in
+   `skills/work-with-duet/setting-up.md`: it makes the Doc, moves the notes and
+   hands Duet its texts.
+4. Look for the leftovers named under "Clean up" in that file, whatever the
+   choice, and give the user the list. Delete only what they OK.
+
 ## 1.7.0 · 2026-12-22.2: a lighter global file
 
 **Tell the user:**
