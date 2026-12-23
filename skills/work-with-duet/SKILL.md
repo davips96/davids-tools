@@ -71,8 +71,11 @@ what doesn't depend on it. The user can answer in Code or in Duet, and either
 counts.
 
 **A design talk held in Duet counts** as the conversation `start-project` asks
-for. Take the user's quoted words as their answers, ask only about the gaps, and
-send the read-back of the intent to the channel as "Needs your answer".
+for, and you are responsible for the intent it leads to. Take the user's quoted
+words as their answers, then direct Duet's interview: say what is missing, what to
+ask and what each answer decides, round by round, until the plan test in
+`start-project` passes. Then send the read-back to the channel as "Needs your
+answer".
 
 **When the Doc can't be reached,** carry on, and write what it should get in
 `context/for-the-doc.md`, committed; the next session that reaches the

@@ -99,8 +99,10 @@ manages the others. When they want the big picture, any session answers
 finished when its task is done, what the next session or Duet needs is saved in
 its one home, and a user who asked for it in Duet has heard about it there.
 They talk to a project's session to start a project and for design conversations
-that change what gets built: directly, or through Duet, which interviews them and
-passes on their own words.
+that change what gets built, directly or through Duet. When the talk is held
+through Duet, the session that receives it is responsible for the intent: it
+directs Duet's interview, round by round, until the intent meets what the toolkit
+asks of one and the project can be started.
 
 ## Principles
 

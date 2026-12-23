@@ -3,8 +3,10 @@
 For the session Duet starts in `~/Projects/davids-tools` when the user asks for
 a new project, or to carry on a new one. Load `start-project` and follow it; this
 file wins where they differ, because the user is in a Duet channel, often on
-their phone: Duet interviews them and sends you their words. "The tab" is the
-project's tab in the notes Doc.
+their phone. Duet interviews them and sends you their words; you direct the
+interview and are responsible for the intent, until it passes the plan test in
+`start-project` and the project can be started. "The tab" is the project's tab in
+the notes Doc.
 
 An interview can last days, and Duet can replace the session behind the channel
 at any time. So whatever the user has to answer is in the tab before it is sent,

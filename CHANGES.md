@@ -53,8 +53,9 @@ had no versions before 1.0.0, the first release with this file.
 
 - You can start a project by talking to Duet: say "start a new project" and what
   you have in mind, in your Everything channel. A session makes the repo and
-  sends what it needs to know; Duet interviews you, reads the written intent back
-  to you, and offers you a channel for the project.
+  directs the interview: it tells Duet what to ask until the intent is complete
+  enough to build from. Duet interviews you, reads the written intent back to you,
+  and offers you a channel for the project.
 - You can answer over days. The questions and your answers are kept in the
   project's tab in the notes Doc.
 - One step needs your Mac, whenever you are next at it: adding the new folder in
