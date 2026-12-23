@@ -47,6 +47,9 @@ mark "Off (the user, 2026-01-01)" ""
 silent "Off: silent"
 sed '/^## Claude Duet/,$d' "$top/global/PREFERENCES.example.md" | sed 's/^Choice:.*/Choice: On (the user, 2026-01-01)/' >"$prefs"
 silent "another setting On, no Duet section: silent"
+mark "Off (the user, 2026-01-01)" ""
+printf '\n## Project overrides\n\nChoice: On\n' >>"$prefs"
+silent "Off, with an On in a later section: silent"
 
 mark "On (the user, 2026-01-01)" "https://claude.ai/artifact/abc123"
 out=$(byhand)
@@ -66,6 +69,11 @@ case $out in
   *work-with-duet*abc123*) ok "On, second session today: no tidy" ;;
   *) no "On, second session today: no tidy" "$out" ;;
 esac
+sleep 20 | HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" >"$tmp/held" &
+sleep 5
+grep -q work-with-duet "$tmp/held" && ok "On, stdin held open: doesn't hang" || no "On, stdin held open: doesn't hang"
+out=$(HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" duet)
+case $out in *tidy*) no "after a clear: the Duet line, no tidy" "$out" ;; *work-with-duet*) ok "after a clear: the Duet line, no tidy" ;; *) no "after a clear: the Duet line, no tidy" "$out" ;; esac
 echo 2026-01-01 >"$tmp/home/.cache/davids-tools/duet-tidy"
 case $(hook) in *"tidy is yours"*) ok "On, the next day: tidy again" ;; *) no "On, the next day: tidy again" ;; esac
 mark "On (the user, 2026-01-01)" ""

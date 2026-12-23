@@ -8,14 +8,17 @@ its texts after an update. "The Doc" is the user's private notes Doc.
 1. **Check the tools.** The session needs the Claude Docs connector and
    `SendMessage`. When the connector is missing, ask the user to turn it on,
    and leave the setting Off until then.
-2. **Make the Doc,** private, named "Project notes", with the tabs below. A new
-   user has no notes yet: make the "Everything" tab and one tab for each project
+2. **Make the Doc,** private, named "Project notes", with the tabs below, and put
+   its link on the `Doc:` line under "Claude Duet" in `context/preferences.md` at
+   once. When that line already holds a link, an earlier session began: use that
+   Doc. The setting stays off until its choice is marked. A new user has no notes yet: make the "Everything" tab and one tab for each project
    they are working on now.
 3. **Move the notes** when `context/` already holds some ("Move the notes").
 4. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
-   mark `Choice: On (<the user's name>, <date>)` and put the link on the `Doc:`
-   line. Commit it in `context/`. Run
-   `~/Projects/davids-tools/hooks/sync-toolkit.sh` and see it say that Claude
+   mark `Choice: On (<the user's name>, <date>)`, and commit it in `context/`. Run
+   `~/Projects/davids-tools/hooks/install.sh duet`, which has a session told again
+   after its context is cleared, then
+   `~/Projects/davids-tools/hooks/sync-toolkit.sh`, and see it say that Claude
    Duet is on, with the link.
 5. **Hand over the texts** ("Hand Duet its texts").
 
@@ -60,8 +63,9 @@ Keep the headings, so sessions and Duet find things; leave one empty with
    waiting item, a quoted decision still in force or a reminder that has no
    home. Fix what is missing.
 4. Put a line at the top of `context/README.md`: "The notes about projects moved
-   to the Doc on <date>. `projects/*.md`, `now.md` and `standing.md` are old
-   copies, kept until the user OKs removing them." Bring its index in step.
+   to the Doc on <date>, from commit <commit>. `projects/*.md`, `now.md` and
+   `standing.md` are old copies, kept until the user OKs removing them." Bring
+   its index in step.
 
 ### Clean up
 
@@ -79,7 +83,9 @@ nothing yet:
 Give the user the list in the closing report and the done message: each item,
 where its content is now, and whether it can come back. On their OK, remove what
 it covers with a commit in `context/` (`git rm`), which keeps the history, and
-move files outside a repo to the Trash.
+move files outside a repo to the Trash. Before removing the old copies, diff them
+against the commit in the README line once more, and bring over what sessions that
+were open at the switch still wrote there.
 
 ## Hand Duet its texts
 
@@ -103,6 +109,7 @@ changed.
 ## Turn it off
 
 Write each tab back to `context/projects/<name>.md` and the "Everything" tab to
-`now.md` and `standing.md`, commit, mark `Choice: Off`, and restore the index.
+`now.md` and `standing.md`, move each project's overrides back to "Preferences" in
+its file, commit, mark `Choice: Off`, and restore the index.
 Tell the user to remove the davids-tools text from Duet's channels and notes, and
 leave the Doc for them to delete.

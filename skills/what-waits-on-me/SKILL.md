@@ -70,7 +70,7 @@ In the closing message, in the user's terms, in this order:
    the most work or beats the nearest deadline, with how long it takes
    when the notes say ("Tap Trust on the game build: 10 seconds, then
    it plays until Sat 8:57 PM").
-2. **The checkout line**, only when the sync said something.
+2. **The checkout line**, only when the sync printed a "Toolkit sync:" line.
 3. **What needs them today,** usually two or three items: a deadline in
    the next few days, a session idle until they answer, a reminder due.
    Each is a line or two that stands on its own: what it is, the choice

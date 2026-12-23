@@ -11,9 +11,10 @@ notes Doc says, and may never open the session itself. So a session is done
 when its task is done, what the next session or Duet needs is saved, and the
 channel has been told.
 
-This skill replaces the global file and the other skills on two things only:
-where notes go, and who hears the result. To turn the setting on or off, or to
-hand Duet its texts, follow `setting-up.md` in this skill's folder.
+This skill replaces the global file and the other skills on three things only:
+where notes go, who hears the result, and when a reminder leaves. To turn the
+setting on or off, or to hand Duet its texts, follow `setting-up.md` in this
+skill's folder.
 
 ## Where each fact lives
 
@@ -31,10 +32,11 @@ Each fact has one home. Before saving one, ask who needs it:
   `standing.md` are the "Everything" tab. The rules on them still hold: read
   yours at the start, quote and date the user's words, replace old status and
   waits lines, change the standing word only on the user's word.
-- **A project's own usage preferences** go under "Project overrides" at the end
-  of `context/preferences.md`; its logs go in `context/projects/logs/`.
-- **On a public repo, `agent/` is public too,** so the user's words and
-  anything private go to the Doc only.
+- **A project's own usage preferences** go under `## Project overrides` at the
+  end of `context/preferences.md`; its logs go in `context/projects/logs/`.
+- **On a public repo, `agent/` is public too:** reports and proposals there say it
+  in your words, and the user's quote, with anything private, goes under
+  "Decisions and OKs" in the tab.
 - **A decision goes in both, each its own part:** the user's words, dated, in
   the Doc; what it changes in the plan, in the user's terms without the quote
   when the repo is public.
@@ -45,7 +47,8 @@ Each fact has one home. Before saving one, ask who needs it:
 1. Read the project's tab and the "Everything" tab, from the link in the start
    line (Claude Docs `read`: the Doc lists its tabs, then each tab's body). When
    the project has no tab, add one with the headings in `setting-up.md`, "The
-   Doc's tabs".
+   Doc's tabs". When `context/for-the-doc.md` exists, move what it holds to the
+   Doc and delete it.
 2. Note the session id of the Duet channel that started this session, from the
    opening prompt. A later message from Duet carries its current id: use the
    newest one. With no id, the user started the session in Code: they hear the
@@ -64,8 +67,8 @@ for. Take the user's quoted words as their answers, ask only about the gaps, and
 send the read-back of the intent to the channel as "Needs your answer".
 
 **When the Doc can't be reached,** carry on, and write what it should get in
-`context/for-the-doc.md`, committed. The next session that reaches the Doc
-moves it there and deletes the file.
+`context/for-the-doc.md`, committed; the next session that reaches the
+Doc moves it there.
 
 ## Saving to the Doc
 
@@ -76,8 +79,9 @@ moves it there and deletes the file.
   refused because the line changed, read it again and keep both.
 - Write each item to be answered from the Doc alone, on a phone: what it is,
   the options and what each means, the numbers, the date. Number the questions.
-- A reminder that is due goes in the done message, and leaves the Doc once the
-  user or Duet answers it, since a message can go unseen.
+- A due reminder sent in a done message stays in the Doc until the user or Duet
+  answers it, since a message can go unseen. One given in a reply to the user
+  leaves as usual.
 - Keep a tab short enough to read in a minute. What only a builder needs goes
   to `agent/`, and a settled item leaves "Waits on the user".
 

@@ -80,8 +80,9 @@ had no versions before 1.0.0, the first release with this file.
    request that started this session. Without one, ask the question above; when
    they are away, leave it unmarked, which means Off, and put the question under
    what waits on them in the toolkit's file in `context/projects/`. On a no, mark
-   it Off and commit in `context/`. On a yes, leave it unmarked for step 3, so no
-   other session follows the setting before the Doc is there.
+   it Off and commit in `context/`. On a yes, record their words, dated, in the
+   toolkit's file in `context/projects/`, and leave the choice unmarked for step
+   3, so no other session follows the setting before the Doc is ready.
 3. On a yes, follow "Turn it on" in `skills/work-with-duet/setting-up.md`: it
    makes the Doc, moves the notes, marks the choice On and hands Duet its texts.
 4. Look for the leftovers named under "Clean up" in that file, whatever the
@@ -360,8 +361,8 @@ had no versions before 1.0.0, the first release with this file.
 1. When `context/preferences.md` doesn't exist, copy
    `global/PREFERENCES.example.md` there and drop its comment.
 2. When the user is here, ask them about every setting in the file, including
-   the ones later entries added, one question per setting, as the global file's "Talking with the user" says, using the
-   file's explanations: what each choice does and whether it uses more or
+   the ones later entries added, one question per setting, as the global file's
+   "Talking with the user" says, using the file's explanations: what each choice does and whether it uses more or
    less usage. Mark each answer on its "Choice:" line, and the default the
    file's opening names on a setting they skip. When they are away, mark the
    defaults, leave "Claude Duet" unmarked, and put the questions under what

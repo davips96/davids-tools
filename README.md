@@ -154,8 +154,8 @@ session know where to look:
 
 Plus the project's own `CLAUDE.md` (how to build, run and check it) and its
 review skill in `.claude/skills/review/`. `start-project` writes all of
-these from a conversation with you; this repo's own `agent/` shows the
-shape.
+these from a conversation with you; this repo's own `agent/` shows an
+intent and a plan.
 
 ## Skills
 
