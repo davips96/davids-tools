@@ -110,6 +110,7 @@ changed.
 
 Write each tab back to `context/projects/<name>.md` and the "Everything" tab to
 `now.md` and `standing.md`, move each project's overrides back to "Preferences" in
-its file, commit, mark `Choice: Off`, and restore the index.
+its file, mark `Choice: Off`, empty the `Doc:` line, restore the index and commit.
+Remove the `sync-toolkit.sh duet` entry from `~/.claude/settings.json`.
 Tell the user to remove the davids-tools text from Duet's channels and notes, and
 leave the Doc for them to delete.

@@ -314,6 +314,9 @@ it Off, sessions work as on 1.7.0.
 - [x] Tried in scratch copies: a new user's setup from Duet, an update from
   1.0.0 with the setting On, and one from before `CHANGES.md` with it Off. No
   note was lost, and the order and wording they tripped on is fixed.
+- [x] Tried with two real sessions on the branch: one saved to a real Doc, then
+  messaged its Duet channel; the other's message was refused, and its result was
+  in the Doc.
 - [ ] Exercised on real work (written, not yet tried): Duet applies the texts,
   checks on sessions every 3 hours, writes to the Doc and holds a queue while the
   Mac is unreachable; the daily tidy archives a real day's sessions.

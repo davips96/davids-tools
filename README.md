@@ -98,7 +98,8 @@ hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout
                           origin/main, so a merged change is what the next session runs,
                           and says when CHANGES.md has news for you, or that you work
                           through Claude Duet
-hooks/install.sh          adds that hook to ~/.claude/settings.json
+hooks/install.sh          adds that hook to ~/.claude/settings.json; with "duet", one that
+                          repeats the Duet line after a session's context is cleared
 bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
                           benchmarks, captures), so each runs with the machine to itself;
                           `machine-lock help` says how sessions use it

@@ -53,6 +53,6 @@ When my Mac can't be reached
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc.
-- When my Mac can't be reached, do what the "Channel instructions" say under that heading.
+- Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't. When my Mac can't be reached, look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
 - When a session sends new davids-tools texts, put them in place of these.
 ````
