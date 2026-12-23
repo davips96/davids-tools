@@ -31,11 +31,13 @@ parallel and matches each to Opus or Sonnet.
 Phase 11 (1.7.0) makes the global file light: 200 lines at most, held there by
 `bin/check-public`, with the rest in skills, scripts and settings.
 
-Next: the layer for working through Claude Duet, planned with the user on top
-of the lighter file, and the user's first tries, listed in Phases 5, 9, 10
-and 11. Otherwise the next
-session starts on "Later" below, or on whatever lesson is queued for this
-repo.
+Phase 12 (1.8.0) makes the toolkit work for someone who follows their projects
+through Claude Duet, behind a setting that is off by default. It is built and
+tried in scratch copies; Duet's own part is untried.
+
+Next: the user's first tries, listed in Phases 5, 9, 10, 11 and 12. Otherwise
+the next session starts on "Later" below, or on whatever lesson is queued for
+this repo.
 
 ## Phase 1: the first write (done)
 
@@ -293,6 +295,38 @@ reviews found per round.
 - [ ] Exercised on real work (written, not yet tried): a session finishes
   beside another one with `finish-session`, and the hook's news line leads a
   session through a release.
+
+## Phase 12: works from Claude Duet too (1.8.0)
+
+Someone may use Claude Code only through Claude Duet. With the "Claude Duet"
+setting On, the notes live in a private Claude Doc that sessions and Duet both
+read, and a session tells the Duet channel that started it when it is done. With
+it Off, sessions work as on 1.7.0.
+
+- [x] The setting, and the SessionStart line that loads the `work-with-duet`
+  skill only when it is On. `bin/check-duet` checks that line.
+- [x] `work-with-duet`: one home per fact, the done message, a refused message,
+  decisions made in Duet, the daily tidy. `setting-up.md` beside it turns the
+  setting on or off, moves the notes and lists leftovers.
+- [x] `duet/handover.md`: the texts only Duet can apply, handed over by setup
+  and by an update that changes them.
+- [x] Setup from Duet, starting in any project; migration through `CHANGES.md`.
+- [x] Tried in scratch copies: a new user's setup from Duet, an update from
+  1.0.0 with the setting On, and one from before `CHANGES.md` with it Off. No
+  note was lost, and the order and wording they tripped on is fixed.
+- [ ] Exercised on real work (written, not yet tried): Duet applies the texts,
+  checks on sessions every 3 hours, writes to the Doc and holds a queue while the
+  Mac is unreachable; the daily tidy archives a real day's sessions.
+
+What the app does, as tested on 2026-12-22:
+
+- `SendMessage` reaches a Duet channel by its session id only, and says
+  "delivery isn't confirmed" when it does. The id changes when Duet replaces the
+  channel's session; the old one is refused as "not active".
+- A session can't archive itself, and sessions that finished the same day often
+  refuse to be archived. Hence the tidy on the next day.
+- While the user works over Remote Control, a session can't start another one in
+  a different folder.
 
 ## Later
 

@@ -8,7 +8,8 @@
 # in context/README.md, is older than main's, or that file is missing, and,
 # when the "Claude Duet" setting in context/preferences.md is On, tells the
 # session to load the skill for it, with the notes Doc's link; the first
-# session of each day also hears that the daily tidy is its to do.
+# session of each day also hears that the daily tidy is its to do. Claude Code
+# passes a hook its event on stdin, so a run by hand never claims the tidy.
 # Otherwise it says nothing. It always exits 0, so it never holds a session up.
 
 TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
@@ -38,7 +39,7 @@ duet() {
   printf '%s\n' "$setting" | grep -q '^Choice: *On' || return 0
   doc=$(printf '%s\n' "$setting" | sed -n 's/^Doc: *\(https[^ ]*\).*/\1/p' | head -n 1)
   tidy="" stamp="$HOME/.cache/davids-tools/duet-tidy" today=$(date +%F)
-  if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
+  if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ] && [ -n "$as_hook" ]; then
     mkdir -p "${stamp%/*}" 2>/dev/null && echo "$today" 2>/dev/null >"$stamp" &&
       tidy=" This is today's first session, so its daily tidy is yours."
   fi
@@ -46,6 +47,9 @@ duet() {
 }
 done_() { news; duet; exit 0; }
 say() { echo "Toolkit sync: $*"; done_; }
+
+as_hook=""
+[ -t 0 ] || { grep '"SessionStart"' >/dev/null && as_hook=1; } 2>/dev/null
 
 cd "$TOOLKIT" 2>/dev/null || { echo "Toolkit sync: no checkout at $TOOLKIT, nothing synced."; exit 0; }
 branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||

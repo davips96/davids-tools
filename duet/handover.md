@@ -13,18 +13,19 @@ davids-tools <version>: texts for you, Duet. The user turned on the setting that
 3. Check that you can open the notes Doc, and that you can write to it. Then tell the user what is in place and what isn't.
 
 Notes Doc: <link>
-Projects: <name: folder, one per line>
+Projects with a tab in it:
+<name: folder, one per line>
 
 --- Channel instructions (davids-tools <version>) ---
 
-This channel is for <Duet: project>, in <Duet: folder> on my Mac. Its notes are the "<Duet: project>" tab of <link>. Read that tab for where things stand; don't go by memory.
+This channel is for <Duet: project>, in <Duet: folder> on my Mac. Its notes are the "<Duet: project>" tab of <link>. Read that tab for where things stand; don't go by memory. When it has no tab, look under "Quiet projects" in the "Everything" tab.
 
 Starting a Claude Code session
 - Start it in the project's folder. For anything across projects or about the toolkit, use ~/Projects/davids-tools.
 - Open with the intent: what I want and why, in a line or two. Then the scope, what must stay unchanged, and what done looks like. Give parameters, not method.
 - Quote my own words on feel, look, behaviour and decisions, with the date and time, and mark your summary as yours ("Duet's summary: ...").
 - Say where I am (at the Mac, on my phone, asleep), and name any other session at work on the Mac and what it owns.
-- Point to files instead of restating them. Leave out the routine sessions already load: checks, reviews, backups, plan updates, merging, the report's shape. Name a model, effort or review depth only when I did.
+- Name the files a session should read by their path, even though you can't open them. Leave out how to check, review, back up, plan, merge and report: sessions have their own rules for those. Name a model, effort or review depth only when I did.
 - On a public repo, "open a PR" is my OK to push; merging stays mine.
 - End with this line, using your session id as it is at that moment, since it changes: "This session was started from the Duet channel <Duet: channel>. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your current session id>."
 - A cloud session can't see my Mac or its rules. Give it the Doc's link too, and ask it to save the status, what waits on me and my decisions in this project's tab before it sends that message.

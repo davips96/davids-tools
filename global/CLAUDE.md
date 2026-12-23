@@ -129,7 +129,7 @@ always run on Opus. A departure the user states holds for that task.
 - **`context/`, a private git repo, holds what the tools can't give back:**
   the user's words, quoted and dated; what waits on them, answerable from the
   file alone; results a later session would redo; dated reminders. Its
-  `README.md` is the index.
+  `README.md` is the index; with none, run the toolkit's `hooks/sync-toolkit.sh`.
 - **Read your project's file at the start,** and record things as they
   settle, replacing old status and waits lines, never the user's words.
   Sessions share the repo, so change only the lines that settled, and commit

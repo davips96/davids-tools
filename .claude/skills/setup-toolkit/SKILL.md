@@ -33,8 +33,7 @@ Before explaining anything, look, so the explanation fits what you find:
   only what the user wants to change.
 - **The machine.** That it is a Mac, and whether Claude Code runs in the
   desktop app (`CLAUDE_CODE_ENTRYPOINT` and `CLAUDE_CODE_DESKTOP_APP_VERSION`
-  in the environment say so). Ask whether they also use Claude
-  Duet as a front door from their phone. Without the desktop app, say
+  in the environment say so). Without the desktop app, say
   what that leaves: the global file, the skills and the `agent/` files
   still work, run by hand.
 - **Who started this session, and where.** Claude Duet can start it in any of
@@ -45,8 +44,10 @@ Before explaining anything, look, so the explanation fits what you find:
     takes effect at your next turn) or use absolute paths. Leave the project
     you were opened in as it is.
   - Hold the interview through Duet: when the opening prompt gives the id of
-    its channel, send each batch of questions there with `SendMessage`, complete
-    in itself, and end the turn. Each answer comes back as a message from Duet
+    its channel, send the questions there with `SendMessage`, complete in
+    themselves, and end the turn. Send the interview, the machine questions and
+    the settings in two or three messages rather than one per topic, since each
+    one waits until the user looks at their phone. Each answer comes back as a message from Duet
     quoting the user; keep their quoted words, not Duet's summary. The user can
     also answer here.
 
@@ -106,7 +107,8 @@ restate it, so collect quotes, not summaries.
   from the last.
 - The topics, in order:
   1. Their name and pronouns, and what they do: role, experience, what
-     they build, what they would rather hand off.
+     they build, what they would rather hand off, and which projects they are
+     working on now, with their folders.
   2. What they care about most in the work, and how they like to work day
      to day (GUI or terminal, how much code they want to read).
   3. When the work happens: whether they are away most of the time, and
@@ -198,7 +200,9 @@ Then ask what must never reach the public repo: their name and handles,
 their project names, anything else. Write each on its own line in
 `context/private-words.txt` and commit it;
 `~/Projects/davids-tools/bin/check-public` reads it to check the repo
-before anything is pushed. Run it once to see it pass.
+before anything is pushed. Run it once to see it pass. A hit in a file the
+toolkit came with is an everyday word, not a leak: make that line more exact,
+such as a full name or a handle.
 
 Then the sync, a SessionStart hook in `~/.claude/settings.json` that
 fast-forwards the checkout to `origin/main` whenever a session starts,
@@ -244,14 +248,14 @@ the "Claude Duet" setting in `context/preferences.md` says each choice does. It
 is Off unless they say otherwise; when Duet started this session, say that On is
 the choice made for them. Off: mark it and go on. On: follow "Turn it on" in
 `skills/work-with-duet/setting-up.md`, which makes the Doc, marks the setting and
-hands Duet its texts. The projects they named while you talked get their tabs.
+hands Duet its texts. The projects they are working on now get their tabs.
 
 ## 9. Check it loads
 
 This session read its instructions when it started, so it can't show the
-change. Ask the user to open a new session in any folder and ask it: "What
-is the heading of your user instructions, and who is the user?" The
-answer names "Working with the user" and then them, from their profile.
+change. Ask the user to open a new session in any folder, or to have Duet start
+one, and ask it: "What is the heading of your user instructions, and who is the
+user?" The answer names "Working with the user" and then them, from their profile.
 When it doesn't name them, check that `~/.claude/CLAUDE.md` is the
 symlink and that `global/USER.md` is where the import line in
 `global/CLAUDE.md` says.
@@ -265,5 +269,8 @@ README's "Using Claude Duet" instead: they ask for work in a project's channel,
 hear there when it is done, and answer there; the Mac has to be awake with Claude
 Desktop open for sessions that run on it. Then the setup is done: recap what was
 written where, that every private file stays out of git, and, with Duet On, that
-Duet's cards wait for them to accept. When Duet started this session, that recap
-goes to its channel too.
+Duet's cards wait for them to accept.
+
+Make the first backup of the private side, to the folder named under "Backups" in
+`global/MACHINE.md`. When Duet started this session, send the recap to its channel
+too, as `skills/work-with-duet/SKILL.md` describes a done message.

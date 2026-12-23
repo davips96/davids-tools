@@ -10,7 +10,7 @@ its texts after an update. "The Doc" is the user's private notes Doc.
    and leave the setting Off until then.
 2. **Make the Doc,** private, named "Project notes", with the tabs below. A new
    user has no notes yet: make the "Everything" tab and one tab for each project
-   they name.
+   they are working on now.
 3. **Move the notes** when `context/` already holds some ("Move the notes").
 4. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
    mark `Choice: On (<the user's name>, <date>)` and put the link on the `Doc:`
@@ -31,7 +31,8 @@ Keep the headings, so sessions and Duet find things; leave one empty with
 - **One tab per active project,** named as its folder: a first line with the
   folder and what the project is, then "Status", "Waits on the user",
   "Decisions and OKs", "Reminders".
-- **The toolkit's tab** has "Lessons queue" as well.
+- **The toolkit's tab,** "davids-tools", has "Lessons queue" as well. It is made
+  with the first lesson or the first work on the toolkit, not before.
 
 ## Move the notes
 
@@ -46,13 +47,15 @@ Keep the headings, so sessions and Duet find things; leave one empty with
      dated; reminders;
    - to that project's `agent/`: what a builder needs and the repo doesn't have
      yet. Check the repo first, since most of it is there. A session in that
-     project makes the change, or this one when the "Changes to another project"
-     preference allows it. Until it is made, list it under "Move into the
-     project" at the end of its tab's "Status", with the old file it is in;
+     project makes the change; this one may when the "Changes to another project"
+     preference would let it change that project's `CLAUDE.md`. Until it is made,
+     list it under "Move into the project" at the end of its tab's "Status", with
+     the old file it is in;
    - to `context/preferences.md`, under "Project overrides": a project's own
      usage preferences;
-   - nowhere: what is settled, played, answered or superseded. It stays in
-     `context/`'s git history.
+   - nowhere: what is settled, played, answered or superseded, and an old line on
+     where the user is. It stays in `context/`'s git history.
+   A reminder whose date has passed still moves, with its date.
 3. Check it: read the Doc back, and go through each old file once more for a
    waiting item, a quoted decision still in force or a reminder that has no
    home. Fix what is missing.
@@ -84,8 +87,8 @@ Only Duet can apply them. The texts are in
 `~/Projects/davids-tools/duet/handover.md`; that file is their one home.
 
 1. Fill in the angle brackets: the version (the newest entry in `CHANGES.md`),
-   the Doc's link, and the list of projects with their folders. Leave the ones
-   marked for Duet.
+   the Doc's link, and the projects with a tab, each with its folder. Leave the
+   ones marked for Duet.
 2. **When Duet started this session,** send the filled text to its channel as a
    message of its own, before the done message. **When the user started it in
    Code,** put it in the closing report in one code block, to paste into Duet.

@@ -31,7 +31,11 @@ echo "Toolkit version seen: $now" >"$tmp/seed/context/README.md"
     git fetch -q origin
 ) >/dev/null 2>&1 || { echo "FAIL  couldn't build the scratch checkout"; exit 1; }
 
-hook() { HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh"; }
+byhand() { HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" </dev/null; }
+hook() {
+  echo '{"session_id":"x","hook_event_name":"SessionStart","source":"startup"}' |
+    HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh"
+}
 prefs="$tmp/seed/context/preferences.md"
 silent() { out=$(hook); [ -z "$out" ] && ok "$1" || no "$1" "$out"; }
 
@@ -39,12 +43,18 @@ silent "no preferences file: silent"
 cp "$top/global/PREFERENCES.example.md" "$prefs"
 silent "unmarked setting: silent"
 mark() { sed "/^## Claude Duet/,\$s|^Choice:.*|Choice: $1|; s|^Doc:.*|Doc: $2|" "$top/global/PREFERENCES.example.md" >"$prefs"; }
-mark "Off (Sam, 2026-01-01)" ""
+mark "Off (the user, 2026-01-01)" ""
 silent "Off: silent"
-sed '/^## Claude Duet/,$d' "$top/global/PREFERENCES.example.md" | sed 's/^Choice:.*/Choice: On (Sam, 2026-01-01)/' >"$prefs"
+sed '/^## Claude Duet/,$d' "$top/global/PREFERENCES.example.md" | sed 's/^Choice:.*/Choice: On (the user, 2026-01-01)/' >"$prefs"
 silent "another setting On, no Duet section: silent"
 
-mark "On (Sam, 2026-01-01)" "https://claude.ai/artifact/abc123"
+mark "On (the user, 2026-01-01)" "https://claude.ai/artifact/abc123"
+out=$(byhand)
+case $out in
+  *tidy*) no "On, run by hand: no tidy" "$out" ;;
+  *work-with-duet*) ok "On, run by hand: no tidy" ;;
+  *) no "On, run by hand: no tidy" "$out" ;;
+esac
 out=$(hook)
 case $out in
   *"Claude Duet is on"*work-with-duet*"https://claude.ai/artifact/abc123."*"daily tidy is yours"*) ok "On, first session today: skill, Doc and tidy" ;;
@@ -58,10 +68,10 @@ case $out in
 esac
 echo 2026-01-01 >"$tmp/home/.cache/davids-tools/duet-tidy"
 case $(hook) in *"tidy is yours"*) ok "On, the next day: tidy again" ;; *) no "On, the next day: tidy again" ;; esac
-mark "On (Sam, 2026-01-01)" ""
+mark "On (the user, 2026-01-01)" ""
 case $(hook) in *"no link in context/preferences.md yet"*) ok "On without a link: says so" ;; *) no "On without a link: says so" ;; esac
 mv "$tmp/origin.git" "$tmp/gone"
-mark "On (Sam, 2026-01-01)" "https://claude.ai/artifact/abc123"
+mark "On (the user, 2026-01-01)" "https://claude.ai/artifact/abc123"
 case $(hook) in *"couldn't reach origin"*work-with-duet*) ok "On and offline: both lines" ;; *) no "On and offline: both lines" ;; esac
 
 # A plain YAML value can't hold ": " or " #": the app would drop the description.

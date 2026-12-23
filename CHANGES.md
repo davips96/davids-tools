@@ -17,10 +17,16 @@ changes seen" with an ID instead: each entry above that ID is new, and a bare
 date from before the IDs (such as `2026-12-13`) counts as that date's `.1`.
 Note the version they were on before any step runs, since a step may rewrite
 the line: the line's version, or the version of the entry its ID names, or
-none when the index is missing. Do the new entries' steps, oldest first, then
-tell the user what changed in their terms: the version they were on, the one
-they are on now, and what the bump means for them. Then set the line to
-`Toolkit version seen: <top version>` and commit it in `context/`.
+none when the index is missing.
+
+**Doing them.** Read `global/CLAUDE.md` again first, since it replaces the copy
+this session loaded before the pull. Ask the questions of every new entry
+together, once. Do the entries' steps, oldest first; an update changes no
+tracked file here. Set the line to `Toolkit version seen: <top version>`, commit
+it in `context/`, and make the backup. Then tell the user what changed in their
+terms: the version they were on, the one they are on now, and what the bump
+means for them, with several entries merged into one short message. With "Claude
+Duet" On, that message also goes to the channel that started the session.
 
 **How big each release is,** by its biggest change:
 
@@ -43,7 +49,7 @@ had no versions before 1.0.0, the first release with this file.
 
 ## 1.8.0 · 2026-12-22.3: works from Claude Duet too
 
-**Tell the user:**
+**Tell the user** (when the answer to the question is no, only the last two):
 
 - One question for you, only if your notes hold no word on it yet: do you want
   to follow your projects through Claude Duet? It is off unless you say yes, and
@@ -70,14 +76,14 @@ had no versions before 1.0.0, the first release with this file.
 1. When `context/preferences.md` has no "Claude Duet" section, add it from the
    end of `global/PREFERENCES.example.md`, and bring the opening paragraphs up to
    date from there, keeping every marked choice.
-2. When its choice is unmarked, mark it by the user's word, in `context/` or in
-   the request that started this session. Without one, ask the question above;
-   when they are away, leave it unmarked, which means Off, and put the question
-   under what waits on them in the toolkit's file in `context/projects/`. Commit
-   in `context/`.
-3. When the choice is On and its `Doc:` line has no link, follow "Turn it on" in
-   `skills/work-with-duet/setting-up.md`: it makes the Doc, moves the notes and
-   hands Duet its texts.
+2. When its choice is unmarked, look for the user's word, in `context/` or in the
+   request that started this session. Without one, ask the question above; when
+   they are away, leave it unmarked, which means Off, and put the question under
+   what waits on them in the toolkit's file in `context/projects/`. On a no, mark
+   it Off and commit in `context/`. On a yes, leave it unmarked for step 3, so no
+   other session follows the setting before the Doc is there.
+3. On a yes, follow "Turn it on" in `skills/work-with-duet/setting-up.md`: it
+   makes the Doc, moves the notes, marks the choice On and hands Duet its texts.
 4. Look for the leftovers named under "Clean up" in that file, whatever the
    choice, and give the user the list. Delete only what they OK.
 
@@ -219,9 +225,9 @@ had no versions before 1.0.0, the first release with this file.
    Backups folder; when they are away, put the question under what waits
    on them in the toolkit's file in `context/projects/`, worded so the
    session that hears the answer records it under "Backups" in
-   `global/MACHINE.md` and makes the first backup. Otherwise record the
-   folder there; the first backup is the last step of this session's
-   finish ("Finishing a session", step 7), after the commits below.
+   `global/MACHINE.md` and makes the first backup. Record their answer
+   there, and make the first backup with this session's backup step
+   ("Finishing a session"), after the commits below.
 2. When `context/private-words.txt` is missing, write it from the
    profile, the machine notes and the project names in
    `context/projects/`: one word or phrase per line, as
@@ -353,13 +359,13 @@ had no versions before 1.0.0, the first release with this file.
 
 1. When `context/preferences.md` doesn't exist, copy
    `global/PREFERENCES.example.md` there and drop its comment.
-2. When the user is here, ask them about each setting, one question per
-   setting, as the global file's "Talking with the user" says, using the
+2. When the user is here, ask them about every setting in the file, including
+   the ones later entries added, one question per setting, as the global file's "Talking with the user" says, using the
    file's explanations: what each choice does and whether it uses more or
-   less usage. Mark each answer on its "Choice:" line, and the global
-   file's default on a setting they skip. When they are away, mark the
-   defaults and put the five questions under what waits on them in
-   `context/projects/davids-tools.md`, for their return.
+   less usage. Mark each answer on its "Choice:" line, and the default the
+   file's opening names on a setting they skip. When they are away, mark the
+   defaults, leave "Claude Duet" unmarked, and put the questions under what
+   waits on them in `context/projects/davids-tools.md`, for their return.
 3. Add the file to the index and commit both in `context/`.
 
 ## 1.0.0 · 2026-12-13.1: no more main agent; notes move to `context/`
@@ -393,8 +399,8 @@ had no versions before 1.0.0, the first release with this file.
    (`now.md`, `standing.md`) at the top of `context/`. Commit the moves
    on their own, so `git log --follow` keeps each file's history.
 3. Write `context/README.md` from `global/CONTEXT.example.md`, adjusted
-   to the files you find, with "Toolkit changes seen" set to this entry's
-   ID (a later entry changes it to a version).
+   to the files you find, with its "Toolkit version seen" line replaced by
+   `Toolkit changes seen: 2026-12-13.1` (a later entry changes it to a version).
 4. Update paths inside the notes that name `projects/<file>`, and drop
    lines that only instructed the main agent. Leave the user's quoted
    words and the standing word as they are.

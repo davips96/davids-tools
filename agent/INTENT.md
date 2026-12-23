@@ -96,9 +96,9 @@ came out. So no session has to remember what another one said, and none
 manages the others. When they want the big picture, any session answers
 "what waits on me?" from those notes, or Duet does from the Doc. A session is
 finished when its task is done, what the next session or Duet needs is saved in
-its one home, and a user who asked for it in Duet has heard about it there. They talk to a project's session
-directly to start a project and for design conversations that change what
-gets built.
+its one home, and a user who asked for it in Duet has heard about it there.
+They talk to a project's session directly to start a project and for design
+conversations that change what gets built.
 
 ## Principles
 

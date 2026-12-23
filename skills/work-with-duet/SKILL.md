@@ -43,7 +43,9 @@ Each fact has one home. Before saving one, ask who needs it:
 ## At the start
 
 1. Read the project's tab and the "Everything" tab, from the link in the start
-   line (Claude Docs `read`: the Doc lists its tabs, then each tab's body).
+   line (Claude Docs `read`: the Doc lists its tabs, then each tab's body). When
+   the project has no tab, add one with the headings in `setting-up.md`, "The
+   Doc's tabs".
 2. Note the session id of the Duet channel that started this session, from the
    opening prompt. A later message from Duet carries its current id: use the
    newest one. With no id, the user started the session in Code: they hear the
@@ -74,6 +76,8 @@ moves it there and deletes the file.
   refused because the line changed, read it again and keep both.
 - Write each item to be answered from the Doc alone, on a phone: what it is,
   the options and what each means, the numbers, the date. Number the questions.
+- A reminder that is due goes in the done message, and leaves the Doc once the
+  user or Duet answers it, since a message can go unseen.
 - Keep a tab short enough to read in a minute. What only a builder needs goes
   to `agent/`, and a settled item leaves "Waits on the user".
 
