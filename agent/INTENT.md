@@ -23,10 +23,12 @@ code. Two kinds of attempt showed where this breaks:
 - **The user**, who directs: they set the parameters, have the final
   call, and steer from what they see.
 - **Claude Code sessions** on their machine, which read the global file
-  and load the skills. Claude Duet, connected to the Mac, is the user's
-  front door from their phone: it works the sessions but not the files,
-  so it starts a Claude Code session for anything that needs them,
-  setting the toolkit up included.
+  and load the skills.
+- **Claude Duet,** for a user who works through it: it starts sessions from the
+  user's channels and tells them the results there. It works the sessions but
+  not the files on the Mac, so it learns where things stand from a Doc that
+  sessions keep. The toolkit serves someone who works only in Claude Code and
+  someone who works only through Duet equally well.
 - **Anyone the user shares it with.** The shared side names no person and
   no project, so another person clones it, runs `setup-toolkit`, and gets
   their own private side.
@@ -48,6 +50,7 @@ code. Two kinds of attempt showed where this breaks:
   or onboards a project, with the base for each project's review skill;
   `manage-subagents` for running a large task as pieces built in parallel;
   `finish-session` for ending a session and merging beside others;
+  `work-with-duet` for a user who works through Claude Duet;
   `tech-debt-pass` for a review of existing code when the user asks.
 - **A machine lock** (`bin/machine-lock`): one queue across every
   session on the machine, so heavy, timing-sensitive work runs alone
@@ -60,6 +63,10 @@ code. Two kinds of attempt showed where this breaks:
   project so parallel sessions rarely touch the same file, an index
   saying what lives where, and the user's standing OKs. Its layout is
   advice that sessions reshape around the user's needs.
+- **A Claude Duet setting, off by default.** With it on, the notes about
+  projects live in a private Claude Doc with a tab per project instead of
+  `context/`; a session saves there and then tells the Duet channel that started
+  it; and Duet works by texts the toolkit hands to it (`duet/handover.md`).
 - **Usage preferences** (template `global/PREFERENCES.example.md`, the
   user's copy in `context/preferences.md`, project overrides in each
   project's file): how much work runs in parallel, how each subagent's
@@ -73,8 +80,7 @@ code. Two kinds of attempt showed where this breaks:
 
 ## How it should feel to the user
 
-They open a session in a project, in Claude Code or through Claude Duet
-(which starts a Claude Code session), say "spin up the X project" or
+They open a session in a project, or ask for one in a Claude Duet channel, say "spin up the X project" or
 "carry on with Y", and get a partner: both suggest, Claude pushes back on
 contradictions, and they have the final call. Then that session runs the
 project as the manager of its subagents: it sizes each task, does the
@@ -88,9 +94,11 @@ Every session works in its own project and keeps that project's notes in
 session: their words, what waits on them, and what was checked and how it
 came out. So no session has to remember what another one said, and none
 manages the others. When they want the big picture, any session answers
-"what waits on me?" from those notes. They talk to a project's session
-directly to start a project and for design conversations that change what
-gets built.
+"what waits on me?" from those notes, or Duet does from the Doc. A session is
+finished when its task is done, what the next session or Duet needs is saved in
+its one home, and a user who asked for it in Duet has heard about it there.
+They talk to a project's session directly to start a project and for design
+conversations that change what gets built.
 
 ## Principles
 
@@ -108,8 +116,11 @@ gets built.
   rule or instruction file that would have prevented it, and a new skill is
   added when a pattern has proven itself across projects.
 - **Shared and private stay apart.** What is about the user, their machine
-  or their projects lives in git-ignored files; the tracked files hold
-  only lessons, so the repo can be shared as it is.
+  or their projects lives in git-ignored files or their private Doc; the
+  tracked files hold only lessons, so the repo can be shared as it is.
+- **One home per fact.** What builds a project lives in its repo, what the user
+  and Duet need lives in the notes, and what is true of the user or the machine
+  lives on the Mac.
 
 ## Out of scope
 
@@ -124,8 +135,7 @@ gets built.
 ## Done looks like
 
 The user opens a session wherever they need something, in Claude Code or
-through Claude Duet, starts, onboards and builds projects in conversation
-with that project's session, and asks any session what waits on them, and
-the global file, `what-waits-on-me` and `start-project` are enough for
-that without them explaining the workflow. A newcomer gets there from a clone and one run of
+from a Claude Duet channel, starts, onboards and builds projects in conversation
+with that project's session, and asks any session, or Duet, what waits on them,
+without explaining the workflow. A newcomer gets there from a clone and one run of
 `setup-toolkit`, run in Claude Code or started from Duet.

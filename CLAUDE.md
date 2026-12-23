@@ -5,8 +5,8 @@ global file (`global/CLAUDE.md`, linked as `~/.claude/CLAUDE.md`), the
 skills (`skills/`, linked as `~/.claude/skills`, plus
 `.claude/skills/setup-toolkit/` and `.claude/skills/review/` for this
 repo alone), the SessionStart
-hook (`hooks/`), the tools (`bin/machine-lock`, `bin/check-public`) and
-`CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
+hook (`hooks/`), the tools (`bin/machine-lock`, `bin/check-public`), the
+texts for Claude Duet (`duet/handover.md`) and `CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
 says what it is for and `agent/PLAN.md` where it stands.
 
 ## Public, with a private side
@@ -33,6 +33,12 @@ says what it is for and `agent/PLAN.md` where it stands.
 - **The lessons queue** in `context/projects/davids-tools.md` holds the
   lessons other projects found; fold them in here. Tidying `context/` across
   projects is this repo's work too.
+- **With the "Claude Duet" setting Off, nothing about Duet reaches a
+  session** beyond one line in the global file: the rest is in
+  `work-with-duet`, which loads when the hook says the setting is On.
+- **A change to the texts in `duet/handover.md`** gets a step in its
+  `CHANGES.md` entry: "When Claude Duet is On, hand Duet its texts again
+  (`skills/work-with-duet/setting-up.md`)." Only Duet can apply them.
 - **Work in a worktree on its own branch,** so the main checkout stays
   on a clean `main` and the SessionStart sync keeps fast-forwarding it,
   and so another session's start never moves files under work.
@@ -59,6 +65,9 @@ says what it is for and `agent/PLAN.md` where it stands.
 ## Checking it
 
 - `bin/check-public` (above).
+- For a change to the Duet side, `bin/check-duet`, and a session run with the
+  setting On in a scratch copy: it saves to a test Doc and its done message
+  arrives.
 - `sh -n` on each changed shell script, and a run of the commands it
   changed (for `bin/machine-lock`, `help`, `status` and a short `run`).
 - The review skill, `.claude/skills/review/`, on every change: a

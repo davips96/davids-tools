@@ -122,25 +122,26 @@ always run on Opus. A departure the user states holds for that task.
   in the background under `~/Projects/davids-tools/bin/machine-lock run -l
   "<what>" -- <command>`, so two never measure or build at once.
   `machine-lock help` has the rest.
-- Facts about the machine are in `global/MACHINE.md`, macOS quirks in
-  `global/MACOS.md`.
+- Machine facts are in `global/MACHINE.md`, macOS quirks in `global/MACOS.md`.
 
 ### Context
 
 - **`context/`, a private git repo, holds what the tools can't give back:**
   the user's words, quoted and dated; what waits on them, answerable from the
   file alone; results a later session would redo; dated reminders. Its
-  `README.md` is the index.
+  `README.md` is the index; with none, run the toolkit's `hooks/sync-toolkit.sh`.
 - **Read your project's file at the start,** and record things as they
   settle, replacing old status and waits lines, never the user's words.
   Sessions share the repo, so change only the lines that settled, and commit
   only your files right after.
 - **The standing word** (`standing.md`, and a project file's standing words)
-  changes only on the user's word, in the session that writes it. A reminder
-  leaves when it is delivered. Check a PR's state with `gh` before calling it
-  open.
+  changes only on the user's word, in the session that writes it. A delivered
+  reminder leaves. Check a PR's state with `gh` before calling it open.
 - **A "Toolkit sync:" line at the start that names new `CHANGES.md` entries**
   means: do their steps and tell the user, as that file's header says.
+- **A "Toolkit: Claude Duet is on" line at the start** means: load
+  `work-with-duet` before the first step. The notes are then in a Claude Doc,
+  and that skill wins over this file on where they go and who hears a result.
 - The built-in memory index only points to files.
 
 ## How projects run
@@ -194,7 +195,6 @@ and check it.
 - Write "when X, do Y" with the reason in a clause; present tense, one idea
   per entry. Replace a stale fact; history is in git.
 - A fact has one home, the narrowest that covers it: the project's files, a
-  skill, this file when every session needs it, the profile when it is about
-  the user. This file and the toolkit's skills change only from a session in
-  its repo; elsewhere, queue the lesson in
-  `context/projects/davids-tools.md`.
+  skill, this file when every session needs it, the profile when about the
+  user. This file and the toolkit's skills change only from a session in its
+  repo; elsewhere, queue the lesson in `context/projects/davids-tools.md`.

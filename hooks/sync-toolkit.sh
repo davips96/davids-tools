@@ -5,7 +5,13 @@
 # session can also run it by hand. It only fast-forwards a clean main. When
 # it leaves the checkout alone it says why in one line, which reaches the
 # session's context. It also says when the version the user last heard about,
-# in context/README.md, is older than main's, or that file is missing.
+# in context/README.md, is older than main's, or that file is missing, and,
+# when the "Claude Duet" setting in context/preferences.md is On, tells the
+# session to load the skill for it, with the notes Doc's link; the first
+# session of each day also hears that the daily tidy is its to do. Claude Code
+# passes a hook its event on stdin, so a run by hand never claims the tidy.
+# With the argument "duet" it gives the Claude Duet line and syncs nothing, for
+# a session whose context was cleared or compacted (install.sh duet).
 # Otherwise it says nothing. It always exits 0, so it never holds a session up.
 
 TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
@@ -29,10 +35,28 @@ news() {
   [ "$(printf '%s\n%s\n' "${seen:-0}" "$now" | sort -V | tail -n 1)" = "$now" ] || return 0
   echo "Toolkit sync: CHANGES.md in $TOOLKIT has new entries, up to $now; the user last heard about ${seen:-an older version}. Do their steps and tell the user, as that file's header says."
 }
-done_() { news; exit 0; }
+# The "Claude Duet" setting: says nothing unless its choice is marked On.
+duet() {
+  setting=$(awk '/^## /{on=/^## Claude Duet/} on' context/preferences.md 2>/dev/null)
+  case $(printf '%s\n' "$setting" | grep '^Choice:' | head -n 1) in "Choice: On"*) ;; *) return 0 ;; esac
+  # A run by hand can have a stdin that never closes, so wait a second at most.
+  event=""
+  [ -n "$1" ] || [ -t 0 ] || IFS= read -r -t 1 event 2>/dev/null
+  doc=$(printf '%s\n' "$setting" | sed -n 's/^Doc: *\(https[^ ]*\).*/\1/p' | head -n 1)
+  tidy="" stamp="$HOME/.cache/davids-tools/duet-tidy" today=$(date +%F)
+  if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
+    case $event in *'"SessionStart"'*)
+      mkdir -p "${stamp%/*}" 2>/dev/null && echo "$today" 2>/dev/null >"$stamp" &&
+        tidy=" This is today's first session, so its daily tidy is yours." ;;
+    esac
+  fi
+  echo "Toolkit: Claude Duet is on. Load the work-with-duet skill before the first step. Notes Doc: ${doc:-no link in context/preferences.md yet}.$tidy"
+}
+done_() { news; duet; exit 0; }
 say() { echo "Toolkit sync: $*"; done_; }
 
 cd "$TOOLKIT" 2>/dev/null || { echo "Toolkit sync: no checkout at $TOOLKIT, nothing synced."; exit 0; }
+[ "$1" != duet ] || { duet no-tidy; exit 0; }
 branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
   say "$TOOLKIT has no branch checked out (detached HEAD), not updated."
 [ "$branch" = main ] ||
@@ -41,7 +65,7 @@ branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
 # Never wait on a prompt: a session can't answer one from a hook.
 export GIT_TERMINAL_PROMPT=0
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5"
-git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 fetch --quiet origin main 2>/dev/null ||
+git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 fetch --quiet origin main 2>/dev/null </dev/null ||
   say "couldn't reach origin (offline?), so $TOOLKIT stays on the local version."
 
 old=$(git rev-parse HEAD)

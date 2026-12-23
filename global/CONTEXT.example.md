@@ -25,9 +25,12 @@ Toolkit version seen: [version of the newest entry in CHANGES.md]
 - **`now.md`, across projects and short-lived:** where the user is in
   this sitting, with the time, and dated reminders that belong to no one
   project.
-- **`preferences.md`, the user's usage preferences:** their defaults for
+- **`preferences.md`, the user's preferences:** their defaults for
   parallel work, models for subagents and review density, with what
-  each choice costs.
+  each choice costs, and whether they work through Claude Duet. With that
+  setting On, the notes about projects are in the Doc it links instead of
+  `projects/<name>.md`, `now.md` and `standing.md`, and the projects' own
+  overrides are at the end of this file.
 - **`standing.md`, the user's standing word:** each OK or instruction
   about how to work, across projects, quoted and dated. It changes only
   when the user gives, changes or revokes one, in their words.

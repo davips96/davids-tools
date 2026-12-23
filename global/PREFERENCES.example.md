@@ -7,7 +7,7 @@ A project can override any setting in a "Preferences" section of its
 file in `context/projects/`; a setting it doesn't name follows this file.
 An unmarked setting, or a missing file, means: Sequential, Same as the
 session, Standard, 1 round and a second when needed, phase-end review On,
-and Only from that project's session.
+Only from that project's session, and Claude Duet Off.
 
 <!--
 This is the template. setup-toolkit, or the CHANGES.md entry that brings
@@ -17,7 +17,7 @@ explanations: a session reads them when it asks again or when the user
 asks what a setting does.
 -->
 
-These settings govern the work that spends tokens on judgment: reading
+The first five settings govern the work that spends tokens on judgment: reading
 code, reviewing it, testing by hand, taking and looking at screenshots.
 Deterministic checks (unit tests, lint, scripted runs, reference
 comparisons) always run, whatever is chosen here.
@@ -139,3 +139,23 @@ so the choice is which session makes the change.
   less well.
 
 Choice: [Only from that project's session | The session that hears the OK]
+
+## Claude Duet
+
+Whether the user follows their projects through Claude Duet. Duet can't read
+files on the Mac, so what one session learned reaches it, and the user, only
+when sessions put it where Duet can see it.
+
+- **Off:** sessions keep their notes in `context/`, and the user hears about
+  finished work in the session. For someone who works in Claude Code, also
+  when they sometimes start a session from Duet.
+- **On:** the notes about projects live in a private Claude Doc, one tab per
+  project, that Duet reads too. A session Duet started saves there, then tells
+  the Duet channel it came from that it is done or needs an answer. The first
+  session of each day archives the finished ones from earlier days, which the
+  user can reopen; choosing On is their OK for that. Asking where things stand
+  is then a question for Duet. It needs the Claude Docs connector on, in Claude
+  Code and in Duet, and two texts that Duet applies once the user accepts them.
+
+Choice: [Off | On]
+Doc: [the notes Doc's link, when On]

@@ -13,6 +13,11 @@ a session in the toolkit repo; this skill only corrects a fact a more
 direct note settles and removes the reminders it delivers (see "Keep
 the notes current").
 
+**When the SessionStart hook says Claude Duet is on,** the user usually asks
+Duet this. Asked here, answer in the same shape from the notes Doc instead of
+`context/` (the `work-with-duet` skill): each tab stands for a project's file,
+and the "Everything" tab for the cross-project notes.
+
 ## Check the checkout
 
 Before reading, run `~/Projects/davids-tools/hooks/sync-toolkit.sh`, which
@@ -65,7 +70,7 @@ In the closing message, in the user's terms, in this order:
    the most work or beats the nearest deadline, with how long it takes
    when the notes say ("Tap Trust on the game build: 10 seconds, then
    it plays until Sat 8:57 PM").
-2. **The checkout line**, only when the sync said something.
+2. **The checkout line**, only when the sync printed a "Toolkit sync:" line.
 3. **What needs them today,** usually two or three items: a deadline in
    the next few days, a session idle until they answer, a reminder due.
    Each is a line or two that stands on its own: what it is, the choice

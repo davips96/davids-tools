@@ -9,9 +9,8 @@ file, a few skills, and a shape for each project's planning files.
 It grew out of real projects, and the lessons those projects taught are
 written into the files. It assumes a **Mac** running Claude Code's
 **desktop app**, and the machine notes are about macOS. **Claude Duet**,
-connected to the Mac, can be your front door from your phone: it starts a
-Claude Code session for anything that needs the files (see "Using Claude
-Duet").
+connected to the Mac, can be how you work instead: you ask for work in its
+channels and hear back there (see "Using Claude Duet").
 
 **If you are an agent reading this for a newcomer:** read this file, then
 run the setup skill in `.claude/skills/setup-toolkit/SKILL.md` with them.
@@ -42,7 +41,8 @@ Don't make the symlinks or write their profile before that conversation.
   stand?": the `what-waits-on-me` skill reads `context/` and answers
   in about 20 seconds, quickest win first; it only changes a note to
   correct a fact a more direct note settles, or to remove a reminder it
-  delivered.
+  delivered. When you work through Claude Duet, the notes about projects are in a
+  private Doc instead, and you ask Duet.
 - **You choose how much usage goes to subagents and reviews:** whether
   work runs in sequence (the least usage) or in parallel and how wide,
   whether each subagent's model is matched to its piece (Sonnet for
@@ -66,7 +66,8 @@ is a release with a semantic version (major: you need to act; minor:
 something works differently; patch: fixes and wording), and
 `CHANGES.md` says what each one means for you. The same hook compares it
 with the version you last heard about, and the first session it tells about
-a new one tells you what changed.
+a new one tells you what changed. A copy from before 1.1.0 has no hook yet: ask
+any session to "pull davids-tools, then do what its `CHANGES.md` says".
 
 **The global file holds 200 lines at most,** the size Anthropic advises, since
 every session loads it and follows a short file better than a long one. What
@@ -88,12 +89,17 @@ global/MACHINE.example.md the template for your machine notes
 global/CONTEXT.example.md the template for the index of your context/ repo
 global/PREFERENCES.example.md
                           the template for your usage preferences, with what each
-                          choice costs
+                          choice costs, and whether you work through Claude Duet
+duet/handover.md          the texts Claude Duet works by, which a session hands to it
 CHANGES.md                each version and what changed, for a session to tell you
+bin/check-duet            checks what the hook tells a session about Claude Duet, with the
+                          setting off and on
 hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout to
                           origin/main, so a merged change is what the next session runs,
-                          and says when CHANGES.md has news for you
-hooks/install.sh          adds that hook to ~/.claude/settings.json
+                          and says when CHANGES.md has news for you, or that you work
+                          through Claude Duet
+hooks/install.sh          adds that hook to ~/.claude/settings.json; with "duet", one that
+                          repeats the Duet line after a session's context is cleared
 bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
                           benchmarks, captures), so each runs with the machine to itself;
                           `machine-lock help` says how sessions use it
@@ -149,8 +155,8 @@ session know where to look:
 
 Plus the project's own `CLAUDE.md` (how to build, run and check it) and its
 review skill in `.claude/skills/review/`. `start-project` writes all of
-these from a conversation with you; this repo's own `agent/` shows the
-shape.
+these from a conversation with you; this repo's own `agent/` shows an
+intent and a plan.
 
 ## Skills
 
@@ -161,13 +167,14 @@ shape.
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
+| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, and turning the setting on or off |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install
 
 The paths in the files assume the clone lives at `~/Projects/davids-tools`.
 Clone it there, open Claude Code in that folder, and run `/setup-toolkit`.
-With Claude Duet, see "Using Claude Duet" below first.
+To do it from Claude Duet, see "Using Claude Duet" below.
 It walks you through everything below, starting with what you already have
 in `~/.claude`.
 
@@ -243,75 +250,48 @@ in `context/` current, so the next one picks up from them.
 
 ## Using Claude Duet
 
-Claude Duet, connected to your Mac, is a front door you can reach from
-your phone. It needs no setup from this repo, and it doesn't do the work
-itself: its main chat can't read or write files inside git
-checkouts on the Mac (so not this repo, `context/` or your profile),
-can't run git or commands, and doesn't load the global file. With account
-memory off, it also starts each conversation knowing nothing from the
-last.
+The toolkit works from Claude Code alone, and that is the default. When you
+follow your projects through Claude Duet instead, turn on its setting: ask any
+session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 
-What it can do is work the sessions: see your Claude Code sessions and
-read their transcripts, offer to start a session in a folder you choose
-(you press Start), message or stop sessions, archive them once you say
-so, run cloud helpers that read GitHub, and keep tasks, reminders and
-routines. So:
+- **You work in channels,** usually one per project. Ask for something there,
+  and Duet starts a Claude Code session in the project's folder with your
+  request. When the work is done and saved, or needs an answer from you, the
+  session tells that channel. You answer there, and an OK you give there counts.
+- **What sessions know, Duet knows.** Duet can't read files on your Mac, so the
+  notes about your projects (where each stands, what waits on you, your
+  decisions, reminders) live in a private Claude Doc, one tab per project, that
+  sessions and Duet both read. What it takes to build a project stays in its
+  `agent/` files, and your profile, machine notes and preferences stay on the Mac.
+- **Ask Duet where things stand,** in a channel or in your morning brief: it
+  reads the Doc.
+- **Nothing gets lost when a message does.** Sessions save to the Doc before
+  they report, and Duet checks on open sessions every 3 hours during the day.
+- **Finished sessions tidy themselves away:** the first session each day
+  archives the finished ones from earlier days. You can reopen any of them.
 
-- **Ask Duet directly** what a session is doing or how its last turn
-  ended; it reads that from the transcript.
-- **For anything that needs files or git,** ask Duet to start a Claude
-  Code session in the right folder with your request: the project's
-  folder for work on it, or `~/Projects/davids-tools` for a status
-  report, for example:
+**Your Mac has to be awake, with Claude Desktop open,** for sessions that run on
+it. When it isn't, Duet says so once and asks whether it should hold a queue of
+sessions for you to run once Claude Desktop is open. Cloud sessions don't need
+the Mac.
 
-  ```
-  Start a Claude Code session in ~/Projects/davids-tools with this request: what waits on me?
-  ```
+Duet learns its part from two texts in `duet/handover.md`: instructions for each
+project's channel, and notes for its Everything channel. The session that turns
+the setting on hands them to Duet, which shows you a card to accept for each
+channel. An update that changes the texts hands them over again.
 
-  That session loads the global file and the `what-waits-on-me` skill,
-  reads `context/`, and ends with a closing message that Duet can read
-  back to you.
-- **To set up the toolkit from Duet,** ask it to start a Claude Code
-  session in the clone that runs `/setup-toolkit`, and answer the
-  interview there.
+**To set up the toolkit from Duet,** send it this, from any project it can start
+a session in:
 
-### How Duet should brief a session
-
-Duet writes each session's opening prompt, but it can't read this repo
-or load the global file, so it doesn't know what a session already
-does. Left to itself, a quarter to a third of a typical brief restates
-that routine, and a restatement can drift from the files. Paste this
-into Duet's own instructions:
-
-```text
-When you write the opening prompt for a Claude Code session, or relay a
-message to one:
-
-- Open with the intent: what I want and why, in a line or two.
-- Quote my own words for anything about feel, look or behaviour, and mark
-  your own summary as yours ("Duet's summary: ..."), so the session can
-  tell them apart.
-- Give parameters, not method: the scope, what must stay unchanged,
-  measurable targets, and what done looks like.
-- Say where I am and until when (at the Mac, on my phone, asleep), and
-  whether windows may open on the Mac's screen.
-- Name any other session working in the same project or on the Mac, and
-  what it owns.
-- Point to files instead of restating them (a report, a plan phase, a
-  commit); include in full only what exists just in our chat.
-- Leave out the routine the session already loads: the machine lock,
-  backups, checks, plan updates, merging, the shape of its closing
-  report, toolkit versioning. Mention only a departure I asked for
-  ("skip the phase-end review this time", "don't merge").
-- Choose models, effort or review depth only when I said so.
-- On a public repo, "open a PR" is my OK to push; merging stays mine.
-- Start the session in the folder the work belongs to: the project's
-  folder, or ~/Projects/davids-tools for a status report, toolkit work or
-  chores across the Mac.
-- To relay something mid-session, quote me, say what changed (a PR
-  merged, my numbered answers), and ask it to fit it in at a clean point,
-  without repeating the brief.
 ```
+Start a Claude Code session in any of my projects with this request: clone <this-repo> to ~/Projects/davids-tools and set it up with me, following .claude/skills/setup-toolkit/SKILL.md in it. I work through Claude Duet. End the prompt with this channel's current session id, and ask the session to send its questions there with SendMessage.
+```
+
+**With the setting off,** Duet can still start a session for you, in a project's
+folder or in `~/Projects/davids-tools` to ask "what waits on me?". You read the
+result in the session, or ask Duet to read it to you. To have Duet write good
+opening prompts, paste the "Starting a Claude Code session" part of
+`duet/handover.md` into its instructions, without its last two points.
 
 ## License
 
