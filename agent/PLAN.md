@@ -347,6 +347,9 @@ questions; Duet interviews them, reads the intent back and offers a channel.
 - [x] The notes for Everything gain "A new project". The channel instructions fit
   in the 2,000 characters a Duet channel holds, which `bin/check-duet` checks.
 - [x] What a short yes given in Duet covers, on both sides.
+- [x] Tried with one agent as Duet and an invented user, and one as the session,
+  on a scratch folder and a test Doc: from the first idea to a settled intent, a
+  plan and the channel offer, with the channel's session replaced halfway.
 - [ ] Exercised on real work (written, not yet tried): Duet interviews the user,
   saves the answers, creates the channel; a session started in the toolkit's
   folder works in a project whose folder isn't added for Remote Control yet.

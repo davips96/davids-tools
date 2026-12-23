@@ -9,9 +9,9 @@ its texts after an update. "The Doc" is the user's private notes Doc.
    `SendMessage`. When the connector is missing, ask the user to turn it on,
    and leave the setting Off until then.
 2. **Check the toolkit's folder.** Duet starts new projects, and work in a folder it
-   can't open yet, in `~/Projects/davids-tools`. When Duet can't start a session
-   there, ask the user to add it in Claude Desktop, under Settings, Claude Code,
-   Remote Control.
+   can't open yet, in `~/Projects/davids-tools`. Unless Duet started this
+   session there, ask the user to check that it is listed in Claude Desktop, under
+   Settings, Claude Code, Remote Control, and to add it when it isn't.
 3. **Make the Doc,** private, named "Project notes", with the tabs below, and put
    its link on the `Doc:` line under "Claude Duet" in `context/preferences.md` at
    once. When that line already holds a link, an earlier session began: use that

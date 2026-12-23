@@ -1,10 +1,10 @@
 # Starting a project through Duet
 
 For the session Duet starts in `~/Projects/davids-tools` when the user asks for
-a new project, or to carry on one whose intent isn't settled. Load
-`start-project` and follow it; this file wins where they differ, because the
-user is in a Duet channel, often on their phone: Duet interviews them and sends
-you their words. "The tab" is the project's tab in the notes Doc.
+a new project, or to carry on a new one. Load `start-project` and follow it; this
+file wins where they differ, because the user is in a Duet channel, often on
+their phone: Duet interviews them and sends you their words. "The tab" is the
+project's tab in the notes Doc.
 
 An interview can last days, and Duet can replace the session behind the channel
 at any time. So whatever the user has to answer is in the tab before it is sent,
@@ -46,7 +46,7 @@ status in place of the old one, and go on from the step it had reached.
   since each round waits until the user looks at their phone. Hold back only what
   depends on another answer. Put first what the rest depends on, and ask only
   what changes what you would build; what you can decide yourself goes in a short
-  list, "Assumed unless you object".
+  list, "Assumed unless you object", in the message and the tab.
 - **Always ask** whether the repo will be public or private, the name when it is
   yours, and whether the project should differ from the user's usual reviews and
   parallel work.
@@ -58,16 +58,17 @@ status in place of the old one, and go on from the step it had reached.
 ## 3. Take the answers in
 
 - **Read the tab as well as the message:** Duet writes each answer under its
-  question there. The user's quoted words are the answers. When all you have is
-  Duet's summary, ask Duet for the words.
-- Work them into the draft intent and commit. In the tab, move the quoted answers
-  to "Decisions and OKs", each with its question in a few words, and take the
-  questions out of "Waits on the user".
+  question there, and objections under your assumptions. The user's quoted words
+  are the answers. When all you have is Duet's summary, ask Duet for the words.
+- Work them into the draft intent and commit. Take the questions out of "Waits on
+  the user", and keep each quoted answer with its question in a few words: in the
+  proposal once you know the repo is private, and until then, or when it will be
+  public, under "Decisions and OKs" in the tab.
 - Add each new round's questions to the proposal, and send one only for what the
   plan test in `start-project` still needs.
 - **When the user said "that's enough" with questions open,** decide those
-  yourself, and mark them in the intent as your choice, so the read-back brings
-  them up.
+  yourself, and any small gap the answers leave. Mark each in the intent as your
+  choice, so the read-back brings it up.
 
 ## 4. Read the intent back
 
@@ -76,33 +77,33 @@ status in place of the old one, and go on from the step it had reached.
    and say what is wrong or missing."
 2. Send it whole to the channel, "Needs your answer: is this the intent of
    <project>?", and ask Duet to read all of it to the user, not a summary.
-3. It is settled when the user's own words say so. When they correct something,
-   fix the file and the tab, and send what the changed parts say now. The rest is
-   settled when they accepted it or said nothing against it.
+3. It is settled when the user's own words say so. When they correct something and
+   accept the rest, fix the file; it is settled, and the next message says what
+   the changed parts say now. When they don't say whether the rest is right, or
+   what they want isn't clear, fix what you can in the file and the tab and ask.
 4. Then remove the draft mark and commit. In the tab, delete the read-back and
-   leave one dated line saying the intent is settled and where it is. When the
-   repo is private, move the quotes to the proposal, except the user's words on
-   decisions that later work must respect; when it is public, they stay in the
-   tab.
+   leave one dated line under "Decisions and OKs" saying the intent is settled and
+   where it is, with the user's words on decisions that later work must respect.
 
 ## 5. Offer the channel
 
 1. Do "After the read-back" in `start-project`, all but its last point, and save
    the status to the tab.
-2. Under "Waits on the user" in the tab, put the two things below, with the
-   filled-in channel text, so they survive a lost message and a "not now". Each
-   leaves when it is done or turned down.
+2. Under "Waits on the user" in the tab, put the two things below, so they survive
+   a lost message and a "not now". The filled-in channel text goes at the end of
+   the tab under its own heading, "Channel instructions". Each leaves when it is
+   done or turned down.
    - **A channel named as the project,** if the user wants one. Its instructions
      are the "Channel instructions" text from `duet/handover.md`, which Duet
      offers on a card: fill in the version, project, folder and link, and leave
-     the channel's name and the session id to Duet.
+     the channel's name and the session id in angle brackets for Duet.
    - **A step at the Mac, whenever they are next at it:** add the project's folder
      in Claude Desktop, under Settings, Claude Code, Remote Control, so Duet can
      start sessions in it. Until then Duet starts them in
      `~/Projects/davids-tools`, and they work in the project's folder from there.
 3. Send "Needs your answer: a channel for <project>?" with what now exists, where
-   the plan starts, both things above, and a request for the new channel's
-   session id.
+   the plan starts, both things above, the channel text, and a request for the new
+   channel's session id.
 4. Carry on into the plan's first task without waiting for the answer, unless the
    user asked to stop at the intent. "At the start" in `SKILL.md` says how to work
    in a folder this session wasn't opened in. Once the project has a channel,

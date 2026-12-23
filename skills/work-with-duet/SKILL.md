@@ -17,7 +17,7 @@ project's conversation is held. Two files in this skill's folder hold what one
 situation needs:
 
 - `new-project.md`, when the opening prompt asks to start a new project, or to
-  carry on one whose tab says its intent is being written;
+  carry on a new one;
 - `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
 
 ## Where each fact lives
