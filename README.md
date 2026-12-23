@@ -258,6 +258,12 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
   and Duet starts a Claude Code session in the project's folder with your
   request. When the work is done and saved, or needs an answer from you, the
   session tells that channel. You answer there, and an OK you give there counts.
+- **Start a project by talking to Duet.** Say "start a new project" and what you
+  have in mind, in your Everything channel. A session makes its repo and works
+  out what is missing, Duet interviews you with its questions and reads the
+  written intent back to you, and you are offered a channel for it. For Duet to
+  start sessions in the new folder itself, add that folder once on your Mac, in
+  Claude Desktop under Settings, Claude Code, Remote Control.
 - **What sessions know, Duet knows.** Duet can't read files on your Mac, so the
   notes about your projects (where each stands, what waits on you, your
   decisions, reminders) live in a private Claude Doc, one tab per project, that

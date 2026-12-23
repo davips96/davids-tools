@@ -100,11 +100,12 @@ Only Duet can apply them. The texts are in
    Code,** put it in the closing report in one code block, to paste into Duet.
    When the message is refused, do that too.
 3. Under "Waits on the user" in the "Everything" tab, add: "Accept Duet's cards
-   for the davids-tools <version> channel instructions." It leaves once they or
-   Duet say it is done.
+   for the davids-tools <version> channel instructions." It replaces the line of an
+   earlier version, and leaves once they or Duet say it is done.
 
 An update hands them over again only when its `CHANGES.md` entry says the texts
-changed.
+changed. A channel for a new project gets its text from the session that started
+the project (`new-project.md`).
 
 ## Turn it off
 

@@ -50,7 +50,8 @@ code. Two kinds of attempt showed where this breaks:
   or onboards a project, with the base for each project's review skill;
   `manage-subagents` for running a large task as pieces built in parallel;
   `finish-session` for ending a session and merging beside others;
-  `work-with-duet` for a user who works through Claude Duet;
+  `work-with-duet` for a user who works through Claude Duet, with how a project
+  is started from there;
   `tech-debt-pass` for a review of existing code when the user asks.
 - **A machine lock** (`bin/machine-lock`): one queue across every
   session on the machine, so heavy, timing-sensitive work runs alone
@@ -97,8 +98,9 @@ manages the others. When they want the big picture, any session answers
 "what waits on me?" from those notes, or Duet does from the Doc. A session is
 finished when its task is done, what the next session or Duet needs is saved in
 its one home, and a user who asked for it in Duet has heard about it there.
-They talk to a project's session directly to start a project and for design
-conversations that change what gets built.
+They talk to a project's session to start a project and for design conversations
+that change what gets built: directly, or through Duet, which interviews them and
+passes on their own words.
 
 ## Principles
 

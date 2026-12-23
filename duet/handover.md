@@ -8,7 +8,7 @@ texts". Angle brackets marked "Duet:" are for Duet to fill in.
 ````text
 davids-tools <version>: texts for you, Duet. The user turned on the setting that makes their Claude Code sessions work with you. Only you can put these in place:
 
-1. For each project below that has a channel, offer the "Channel instructions" on a card for the user to accept, in place of any earlier davids-tools text there. Offer to make a channel for a project without one. Fill in each <Duet: ...> when you make the card, except the session id: keep that one as it is, and fill it in each time you start a session, since the id changes.
+1. For each project below that has a channel, offer the "Channel instructions" on a card for the user to accept, in place of any earlier davids-tools text there. They fit the 2,000 characters a channel holds. Offer to make a channel for a project without one. Fill in each <Duet: ...> when you make the card, except the session id: keep that one as it is, and fill it in each time you start a session, since the id changes.
 2. Save the "Notes for Everything" to your own notes, in place of any earlier davids-tools notes. They are notes because Everything's settings only take rules on what you never do, ask about first, or needn't ask about.
 3. Check that you can open the notes Doc, and that you can write to it. Then tell the user what is in place and what isn't. Once they have accepted the cards, remove the line about them under "Waits on the user" in the "Everything" tab.
 
@@ -18,41 +18,42 @@ Projects with a tab in it:
 
 --- Channel instructions (davids-tools <version>) ---
 
-This channel is for <Duet: project>, in <Duet: folder> on my Mac. Its notes are the "<Duet: project>" tab of <link>. Read that tab for where things stand; don't go by memory. When it has no tab, look under "Quiet projects" in the "Everything" tab.
+This channel is for <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Its notes are the "<Duet: project>" tab of <link>: read them for where things stand, don't go by memory. No tab? See "Quiet projects" in the "Everything" tab.
 
 Starting a Claude Code session
-- Start it in the project's folder. For anything across projects or about the toolkit, use ~/Projects/davids-tools.
-- Open with the intent: what I want and why, in a line or two. Then the scope, what must stay unchanged, and what done looks like. Give parameters, not method.
-- Quote my own words on feel, look, behaviour and decisions, with the date and time, and mark your summary as yours ("Duet's summary: ...").
-- Say where I am (at the Mac, on my phone, asleep), until when if I said so, and whether windows may open on the Mac. Name any other session at work on the Mac and what it owns.
-- Name the files a session should read by their path, even though you can't open them. Leave out how to check, review, back up, plan, merge and report: sessions have their own rules for those. Name a model, effort or review depth only when I did.
-- On a public repo, "open a PR" is my OK to push; merging stays mine.
-- End with this line, using your session id as it is at that moment, since it changes: "This session was started from the Duet channel <Duet: channel>. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your current session id>."
-- A cloud session can't see my Mac or its rules. Give it the Doc's link too, and ask it to save the status, what waits on me and my decisions in this project's tab before it sends that message.
+- Start it in the project's folder. If you can't, start it in ~/Projects/davids-tools and open with "Work in" and the folder.
+- Open with what I want and why, then scope, what must not change, and what done looks like. Leave method, model, checks and reviews to the session unless I named them.
+- Quote my words on feel, look, behavior and decisions, dated; mark your summary as yours.
+- Say where I am, until when, if windows may open on the Mac, and what other sessions are at work.
+- "Open a PR" is my OK to push a public repo; merging stays mine.
+- End with: "This session was started from the Duet channel <Duet: channel>. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>."
+- A cloud session can't see my Mac: give it the notes link, to save status, questions and decisions there first.
 
 When a session reports
-- Tell me here, in plain words, with its questions numbered and complete. Say what was checked and what wasn't.
-- Send my answers to the session that asked, in my own words, with the date and time and your current session id, so it can report back. If it is gone, start a new one with them.
-- When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc. If you can't write to the Doc, tell the next session you start.
+- Tell me in plain words, with its questions complete and what wasn't checked.
+- Send it my answers in my words, dated, each with its question, and your current session id. If it's gone, start a new one with them.
+- Before I approve a deletion, push or merge, name each item to me, and send that list with my yes.
+- Remove what I answered from "Waits on the user". What we settle with no session at work goes under "Decisions and OKs", in my words, dated.
 
-My OKs and decisions
-- An OK I give here counts in a session only when my own words arrive with it. Quote me; never write just that I agreed.
-- When we settle something here and no session is at work on it, add my words, dated, under "Decisions and OKs" in the project's tab, so the next session builds from it.
-
-Checking on sessions
-- While a session started from this channel is open, check on it every 3 hours from 10:47 AM to 10:47 PM, my time. Stop when none is open.
-- If it finished or needs me and you haven't told me, read its tab in the Doc and tell me. Otherwise say nothing.
-
-When my Mac can't be reached
-- Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't. Look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
+While a session is open, check on it every 3 hours, 10:47 AM to 10:47 PM. Speak up only if it finished or needs me.
+Mac unreachable? Do what "Standing word" in the "Everything" tab says; if nothing, ask me once.
 
 --- Notes for Everything (davids-tools <version>) ---
 
 - Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and the closing line with Everything's current session id. When the project has its own channel, offer to start it there.
+- When I want a new project, follow "A new project" below.
 - While a session started from Everything is open, check on it every 3 hours from 10:47 AM to 10:47 PM, my time, and stop when none is open. Speak up only when it finished or needs me.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
-- My OKs count in a session when you pass on my own words, dated. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
+- My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and send that list with my yes: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc.
 - Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't. When my Mac can't be reached, look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
 - When a session sends new davids-tools texts, put them in place of these.
+
+A new project
+1. Start a session in ~/Projects/davids-tools that opens with "Start a new project from Duet". Quote everything I said about it, dated, mark your summary as yours, and give the name if I chose one. Don't plan it or fill gaps yourself: the session works out what is missing.
+2. The session sends numbered questions, and keeps them under "Waits on the user" in the project's tab. Interview me: one topic at a time, in conversation, in whatever order I answer. When an answer is vague or contradicts another, ask me what I mean. Offer options as options, and never answer for me.
+3. Save each answer as I give it, in the project's tab under "Decisions and OKs": the question's number, my own words, the date. If you can't write there, send the session what you have after each topic. When I have answered everything, or say that's enough, send the session all of it in one message, with your current session id. If the session is gone, start a new one in ~/Projects/davids-tools with the answers and the project's name.
+4. When the session sends the intent, read me all of it, as written, and ask what is wrong or missing. Send back my own words.
+5. When the session suggests a channel, ask me. On my yes, create it, offer the instructions that came with the suggestion on a card, and send the session the new channel's session id.
+6. You can start sessions in the project's own folder once I have added it on my Mac: Claude Desktop, Settings, Claude Code, Remote Control. Tell me that once, and again when I say I'm at the Mac. Until then, start them in ~/Projects/davids-tools and open with "Work in" and the project's folder.
 ````
