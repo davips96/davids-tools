@@ -35,7 +35,10 @@ Phase 12 (1.8.0) makes the toolkit work for someone who follows their projects
 through Claude Duet, behind a setting that is off by default. It is built and
 tried in scratch copies; Duet's own part is untried.
 
-Next: the user's first tries, listed in Phases 5, 9, 10, 11 and 12. Otherwise
+Phase 13 (1.9.0) starts a new project from a conversation with Duet, and fits
+Duet's channel instructions into what a channel holds.
+
+Next: the user's first tries, listed in Phases 5, 9, 10, 11, 12 and 13. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -330,6 +333,26 @@ What the app does, as tested on 2026-12-22:
   refuse to be archived. Hence the tidy on the next day.
 - While the user works over Remote Control, a session can't start another one in
   a different folder.
+
+## Phase 13: a new project from Duet (1.9.0)
+
+The user tells Duet about an idea; a session makes the repo and sends its
+questions; Duet interviews them, reads the intent back and offers a channel.
+
+- [x] `skills/work-with-duet/new-project.md`: what `start-project` does
+  differently when the conversation is held through Duet. `start-project` itself
+  is unchanged, so someone who works only in Claude Code sees no difference.
+  Note: the questions, answers and read-back are in the project's tab as well as
+  in messages, since Duet can replace the session behind a channel mid-interview.
+- [x] The notes for Everything gain "A new project". The channel instructions fit
+  in the 2,000 characters a Duet channel holds, which `bin/check-duet` checks.
+- [x] What a short yes given in Duet covers, on both sides.
+- [x] Tried with one agent as Duet and an invented user, and one as the session,
+  on a scratch folder and a test Doc: from the first idea to a settled intent, a
+  plan and the channel offer, with the channel's session replaced halfway.
+- [ ] Exercised on real work (written, not yet tried): Duet interviews the user,
+  saves the answers, creates the channel; a session started in the toolkit's
+  folder works in a project whose folder isn't added for Remote Control yet.
 
 ## Later
 

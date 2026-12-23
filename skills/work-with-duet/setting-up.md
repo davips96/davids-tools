@@ -8,19 +8,23 @@ its texts after an update. "The Doc" is the user's private notes Doc.
 1. **Check the tools.** The session needs the Claude Docs connector and
    `SendMessage`. When the connector is missing, ask the user to turn it on,
    and leave the setting Off until then.
-2. **Make the Doc,** private, named "Project notes", with the tabs below, and put
+2. **Check the toolkit's folder.** Duet starts new projects, and work in a folder it
+   can't open yet, in `~/Projects/davids-tools`. Unless Duet started this
+   session there, ask the user to check that it is listed in Claude Desktop, under
+   Settings, Claude Code, Remote Control, and to add it when it isn't.
+3. **Make the Doc,** private, named "Project notes", with the tabs below, and put
    its link on the `Doc:` line under "Claude Duet" in `context/preferences.md` at
    once. When that line already holds a link, an earlier session began: use that
    Doc. The setting stays off until its choice is marked. A new user has no notes yet: make the "Everything" tab and one tab for each project
    they are working on now.
-3. **Move the notes** when `context/` already holds some ("Move the notes").
-4. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
+4. **Move the notes** when `context/` already holds some ("Move the notes").
+5. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
    mark `Choice: On (<the user's name>, <date>)`, and commit it in `context/`. Run
    `~/Projects/davids-tools/hooks/install.sh duet`, which has a session told again
    after its context is cleared, then
    `~/Projects/davids-tools/hooks/sync-toolkit.sh`, and see it say that Claude
    Duet is on, with the link.
-5. **Hand over the texts** ("Hand Duet its texts").
+6. **Hand over the texts** ("Hand Duet its texts").
 
 ### The Doc's tabs
 
@@ -40,7 +44,7 @@ Keep the headings, so sessions and Duet find things; leave one empty with
 ## Move the notes
 
 1. Note the commit you move from (`git -C ~/Projects/davids-tools/context
-   rev-parse HEAD`), since other sessions keep writing there until step 4 of
+   rev-parse HEAD`), since other sessions keep writing there until step 5 of
    "Turn it on". Before marking the setting On, bring over what changed since:
    `git -C ~/Projects/davids-tools/context diff <commit> -- projects now.md
    standing.md`.
@@ -100,11 +104,13 @@ Only Duet can apply them. The texts are in
    Code,** put it in the closing report in one code block, to paste into Duet.
    When the message is refused, do that too.
 3. Under "Waits on the user" in the "Everything" tab, add: "Accept Duet's cards
-   for the davids-tools <version> channel instructions." It leaves once they or
-   Duet say it is done.
+   for the davids-tools <version> channel instructions." It replaces the line of an
+   earlier version. Once they or Duet say it is done, it leaves, and the status in
+   the toolkit's tab says which version's texts are in place.
 
 An update hands them over again only when its `CHANGES.md` entry says the texts
-changed.
+changed. A channel for a new project gets its text from the session that started
+the project (`new-project.md`).
 
 ## Turn it off
 

@@ -167,7 +167,7 @@ intent and a plan.
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
-| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, and turning the setting on or off |
+| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, starting a new project from Duet, and turning the setting on or off |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install
@@ -258,6 +258,12 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
   and Duet starts a Claude Code session in the project's folder with your
   request. When the work is done and saved, or needs an answer from you, the
   session tells that channel. You answer there, and an OK you give there counts.
+- **Start a project by talking to Duet.** Say "start a new project" and what you
+  have in mind, in your Everything channel. A session makes its repo and works
+  out what is missing, Duet interviews you with its questions and reads the
+  written intent back to you, and you are offered a channel for it. For Duet to
+  start sessions in the new folder itself, add that folder once on your Mac, in
+  Claude Desktop under Settings, Claude Code, Remote Control.
 - **What sessions know, Duet knows.** Duet can't read files on your Mac, so the
   notes about your projects (where each stands, what waits on you, your
   decisions, reminders) live in a private Claude Doc, one tab per project, that

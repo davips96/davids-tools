@@ -1,6 +1,6 @@
 ---
 name: work-with-duet
-description: How a session works when the user follows their projects through Claude Duet - where each fact is saved, the done message to the Duet channel that started it, and the daily tidy of finished sessions. Use when the SessionStart hook says Claude Duet is on, or when turning the "Claude Duet" setting on or off.
+description: How a session works when the user follows their projects through Claude Duet - where each fact is saved, the done message to the Duet channel that started it, what an OK given in Duet covers, starting a new project through Duet, and the daily tidy of finished sessions. Use when the SessionStart hook says Claude Duet is on, or when turning the "Claude Duet" setting on or off.
 ---
 
 # Working with Duet
@@ -11,10 +11,14 @@ notes Doc says, and may never open the session itself. So a session is done
 when its task is done, what the next session or Duet needs is saved, and the
 channel has been told.
 
-This skill replaces the global file and the other skills on three things only:
-where notes go, who hears the result, and when a reminder leaves. To turn the
-setting on or off, or to hand Duet its texts, follow `setting-up.md` in this
-skill's folder.
+This skill replaces the global file and the other skills on four things only:
+where notes go, who hears the result, when a reminder leaves, and how a new
+project's conversation is held. Two files in this skill's folder hold what one
+situation needs:
+
+- `new-project.md`, when the opening prompt asks to start a new project, or to
+  carry on a new one;
+- `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
 
 ## Where each fact lives
 
@@ -53,7 +57,11 @@ Each fact has one home. Before saving one, ask who needs it:
    opening prompt. A later message from Duet carries its current id: use the
    newest one. With no id, the user started the session in Code: they hear the
    result here, and it is saved to the Doc all the same.
-3. Fold decisions the tab holds that the plan doesn't have yet into
+3. When you work in a project whose folder this session wasn't opened in, use
+   absolute paths, and read its `CLAUDE.md` and `agent/PLAN.md` first. Give a
+   reviewer the path of the project's own review skill, since the one listed here
+   belongs to the folder this session started in.
+4. Fold decisions the tab holds that the plan doesn't have yet into
    `agent/PLAN.md`.
 
 **When a decision isn't ready to build from,** because it leaves out something
@@ -63,12 +71,30 @@ what doesn't depend on it. The user can answer in Code or in Duet, and either
 counts.
 
 **A design talk held in Duet counts** as the conversation `start-project` asks
-for. Take the user's quoted words as their answers, ask only about the gaps, and
-send the read-back of the intent to the channel as "Needs your answer".
+for, and you are responsible for the intent it leads to. Take the user's quoted
+words as their answers, then direct Duet's interview: say what is missing, what to
+ask and what each answer decides, round by round, until the plan test in
+`start-project` passes. Then send the read-back to the channel as "Needs your
+answer".
 
 **When the Doc can't be reached,** carry on, and write what it should get in
 `context/for-the-doc.md`, committed; the next session that reaches the
 Doc moves it there.
+
+## An OK given in Duet
+
+- **Name each item when you ask for one:** each file to delete, branch to push or
+  PR to merge, so a short yes covers something definite.
+- **A short yes ("yes to all three") covers what the user was shown.** Act on it
+  when the message carries the question with its items, or when it answers a
+  question you sent yourself in this session.
+- **When the question is missing,** don't work out from notes what the yes meant.
+  Ask Duet to send the question the user was answering, item by item, with their
+  yes, and carry on with the rest. Ask the user again only when Duet has no such
+  question.
+- **When a permission check refuses something the user OK'd in Duet,** leave it
+  undone and ask for it in the done message, saying they need to OK it in this
+  session.
 
 ## Saving to the Doc
 
@@ -103,9 +129,6 @@ channel with `SendMessage`, `to` the channel's session id.
   session behind that channel. The result is in the Doc, where Duet's own check
   finds it, so send it nowhere else and say in the closing report that the
   message was refused.
-- **When a permission check refuses something the user OK'd in Duet,** leave it
-  undone and ask for it in the done message, saying they need to OK it in this
-  session.
 
 ## The daily tidy
 

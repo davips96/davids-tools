@@ -47,6 +47,35 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.9.0 · 2026-12-23.1: start a new project from Claude Duet
+
+**Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
+
+- You can start a project by talking to Duet: say "start a new project" and what
+  you have in mind, in your Everything channel. A session makes the repo and
+  directs the interview: it tells Duet what to ask until the intent is complete
+  enough to build from. Duet interviews you, reads the written intent back to you,
+  and offers you a channel for the project.
+- You can answer over days. The questions and your answers are kept in the
+  project's tab in the notes Doc.
+- One step needs your Mac, whenever you are next at it: adding the new folder in
+  Claude Desktop, under Settings, Claude Code, Remote Control. Until then its
+  sessions start in the toolkit's folder and work from there.
+- The instructions for your Duet channels were too long for a channel to hold.
+  They are shorter now and fit, so Duet offers you a new card for each channel.
+- Before you approve a deletion, a push or a merge in Duet, it names each item to
+  you and passes that list on with your yes, so a short yes is enough. Only a
+  permission check can still ask you in Claude Code.
+- Duet's checks on open sessions start at 7:47 AM instead of 10:47, so what
+  finished overnight is in its own channel in the morning.
+
+**Steps,** each skipped when already done:
+
+1. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"). Skip it when
+   the "Everything" tab already has the line about the 1.9.0 cards, or the
+   toolkit's tab says they are in place.
+
 ## 1.8.0 · 2026-12-22.3: works from Claude Duet too
 
 **Tell the user** (when the answer to the question is no, only the last two):

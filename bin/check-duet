@@ -8,7 +8,8 @@
 # silent, as it was before the setting existed. With it On, it must name the
 # skill and the Doc, and give the daily tidy to the day's first session only.
 # Also checks that each skill has a description the app can parse, and that the
-# files the Duet side points to exist.
+# files the Duet side points to exist, and that the channel instructions fit in
+# what a Duet channel holds.
 #
 # Exit status: 0 when everything passes, 1 otherwise.
 
@@ -88,7 +89,19 @@ for f in "$top"/skills/*/SKILL.md "$top"/.claude/skills/*/SKILL.md; do
   case $d in "" | *": "* | *" #"*) no "description parses: ${f#"$top"/}" "$d" ;; esac
 done
 ok "skill descriptions checked"
-for f in skills/work-with-duet/SKILL.md skills/work-with-duet/setting-up.md duet/handover.md; do
+for f in skills/work-with-duet/SKILL.md skills/work-with-duet/setting-up.md skills/work-with-duet/new-project.md duet/handover.md; do
   [ -f "$top/$f" ] && ok "exists: $f" || no "exists: $f"
 done
+
+# A Duet channel's instructions hold 2,000 characters. Fill the text in with a
+# 32-character project name, and count bytes, which are never fewer.
+name=a-project-with-quite-a-long-name
+size=$(sed -n '/^--- Channel instructions/,/^--- Notes for Everything/p' "$top/duet/handover.md" | sed '1d;$d' |
+  sed "s|<version>|10.10.10|g; s|<link>|https://claude.ai/artifact/ABCDEFGHIJKLMNOPQRSTUV|g
+    s|<Duet: project>|$name|g; s|<Duet: channel>|$name|g; s|<Duet: folder>|~/Projects/$name|g" | wc -c | tr -d ' ')
+if [ "$size" -gt 500 ] && [ "$size" -le 2000 ]; then
+  ok "channel instructions fit in 2,000 characters: $size filled in"
+else
+  no "channel instructions fit in 2,000 characters" "$size filled in"
+fi
 exit $fail
