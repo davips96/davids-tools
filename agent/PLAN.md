@@ -382,9 +382,8 @@ usage preferences, for every user of the toolkit.
 
 ## Phase 15: one go-ahead is enough (1.10.1)
 
-Two of the 18 messages Duet passed to running sessions from Dec 22 to 24 ended in a
-request for a second yes. In both, the user's short reply arrived without the post it
-answered.
+Some messages Duet passed to running sessions ended in a request for a second yes.
+Each time, the user's short reply arrived without the post it answered.
 
 - [x] `work-with-duet`: an attached go-ahead plus dated quotes starts work that can be
   undone; a deletion, a push or a merge still needs its own OK.
@@ -393,8 +392,8 @@ answered.
 - [x] `duet/handover.md`: on a go, Duet attaches the post the user answered, a line
   naming what it sends, and the go; a card when a session still waits.
 - [x] A single question is a plain sentence; two or more are numbered.
-- [x] Tried with four agents on a throwaway project, with the app's real wrapper around
-  the message: on the 1.10.0 rules the session asked for a second yes; on these it
+- [x] Tried with five agents on a throwaway project, one of them saving to a real test Doc, with the
+  app's real wrapper around the message: on the 1.10.0 rules the session asked for a second yes; on these it
   started, with and without Duet's line; and with a deletion among the notes it did the
   rest and asked about that by name.
 - [ ] Exercised on real work (written, not yet tried): Duet posts the line, attaches

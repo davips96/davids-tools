@@ -281,9 +281,10 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 - **You work in channels,** usually one per project. Ask for something there,
   and Duet starts a Claude Code session in the project's folder with your
   request. When the work is done and saved, or needs an answer from you, the
-  session tells that channel. You answer there, and an OK you give there counts:
-  say go once, and a session starts whatever can be undone. It still asks before a
-  deletion, a push or a merge you haven't OK'd.
+  session leaves its summary where Duet reads it, and tells that channel. You
+  answer there, and an OK you give there counts: say go once, and a session starts
+  whatever can be undone. It still asks before a deletion, a push or a merge you
+  haven't OK'd.
 - **Start a project by talking to Duet.** Say "start a new project" and what you
   have in mind, in your Everything channel. A session makes its repo and works
   out what is missing, Duet interviews you with its questions and reads the

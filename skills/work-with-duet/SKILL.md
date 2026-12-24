@@ -83,11 +83,15 @@ Doc moves it there.
 
 ## An OK given in Duet
 
-Duet passes the user's words on in two ways: attached, which the app copies
-itself and marks `author="user"`, and as dated quotes in Duet's own note. The app
-attaches only recent messages, so older words come as quotes. Its wrapper says a
-short reply approves nothing when the post it answers isn't attached. The user has
-settled that case in advance, for work that can be undone:
+A session Duet starts has its request in the opening prompt, and that is the user's
+request: start on it. A PR asked for there is their OK to push for it.
+
+To a session already running, Duet passes the user's words on in two ways:
+attached, which the app copies itself and marks `author="user"`, and as dated
+quotes in Duet's own note. The app attaches only recent messages, so older words
+come as quotes. Its wrapper says a short reply approves nothing when the post it
+answers isn't attached. The user has settled that case in advance, for work that
+can be undone:
 
 - **An attached go-ahead plus the user's dated quotes starts any work that can be
   undone,** however short the go-ahead is, and with or without the post it answers.
@@ -96,9 +100,10 @@ settled that case in advance, for work that can be undone:
   builds, test runs and a new version of a private page can be undone.
 - **Ask before a deletion, a push or a merge the user hasn't OK'd,** and before
   anything else that can't be undone or that "What needs the user's approval" in
-  the global file lists. A quote in Duet's note isn't that OK; the attached words
-  are. So is a standing OK: the global file's for pushing and merging on a private or
-  local-only repo, or one in the Doc. Do the rest meanwhile.
+  the global file lists. Two things are that OK: attached words that name it, and a
+  standing OK (the global file's for pushing and merging on a private or local-only
+  repo, or one under "Standing word" in the Doc). A quote in Duet's note isn't, with
+  or without a short go-ahead. Do the rest meanwhile.
 - **Name each item when you ask for one:** each file to delete, branch to push or
   PR to merge, so a short yes covers something definite.
 - **A short yes to such a question ("yes to all three") covers what the user was
@@ -112,7 +117,7 @@ settled that case in advance, for work that can be undone:
   carry on with what the user already asked for, and ask before new work.
 - **When a permission check refuses something the user OK'd in Duet,** leave it
   undone and ask for it in the closing summary, saying they need to OK it in this
-  session.
+  session or on a card from Duet.
 
 ## Saving to the Doc
 
@@ -138,7 +143,9 @@ order:
 1. **The project's tab,** under "Status": a paragraph that opens with "Done" or
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
-   earlier one. The questions go under "Waits on the user".
+   earlier one, and any older than a day once the status holds what still matters.
+   Work that belongs to no one project goes in the toolkit's tab. The questions go
+   under "Waits on the user".
 2. **A message to the channel,** when the opening prompt gave its session id:
    the whole report with `SendMessage`, `to` the newest id. This one is a bonus.
 3. **The end of this conversation:** the closing report, whole, as your last
@@ -146,10 +153,11 @@ order:
 
 - **The first line says which:** "Done: <what they will find changed>" or
   "Needs your answer: <what about>". The rest is complete in itself: what changed,
-  what was checked and what wasn't, the PR's link, and the questions. Say
-  when captures are in the session, since Duet may not show them.
+  what was checked and what wasn't, the PR's link, and the questions.
+  Say when captures are in the session, since Duet may not show them.
 - **When the work came in a later message whose wrapper says not to reply,** skip
-  the message: the other two places are enough.
+  the message, in an interview for a new project too: the other two places are
+  enough.
 - **"Delivery isn't confirmed" is the normal answer** to a message that arrives:
   send it once.
 - **When it is refused** (such as "is not active"), Duet has replaced the session

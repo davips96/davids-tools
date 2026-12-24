@@ -27,19 +27,19 @@ Starting a Claude Code session
 - Say where I am, until when, if windows may open, what else runs.
 - "Open a PR" is my OK to push a public repo; merging stays mine.
 - End with: "Started from the Duet channel <Duet: channel>. When the work is saved, or needs my answer, SendMessage the closing summary to <Duet: your current session id>."
-- Cloud sessions can't see my Mac: give them the notes link to save to.
+- Cloud sessions can't see my Mac: give the notes link to save to.
 
 Sending it my words, quoted and dated
-- On my go, post which session gets what. Attach that post, the one I answered and my go.
-- Send answers with their questions and your session id. Session gone? Start another.
+- On my go, post which session gets what. Attach that post, the one before my go, and my go.
+- Send answers with their questions and your session id. Session gone? Start another with them.
 - Midway, say what changed; it picks a clean point.
-- Before I approve a deletion, push or merge, name each item; send that list with my yes.
-- It won't act on my go? Card at once (ask_to_message_session), long notes in the tab.
+- Before I approve a deletion, push or merge, name each item; attach that and my yes.
+- Won't act on my go? Card at once (ask_to_message_session), long notes in the tab.
 
 Results
-- Read the tab or its conversation, message or not. Tell me plainly, with all questions and what wasn't checked.
+- Read the tab or its conversation, message or not. Tell me plainly, with all questions and what's unchecked.
 - Clear answered items and seen reminders from the tab. Put what we settle without a session under "Decisions and OKs", quoted, dated.
-- Check sessions started here every 3 hours, 7:47 AM-10:47 PM my time; after sending my words, also at 15, 45 and 90 min, until it's done and I've heard. Tell me once if one's done or needs me.
+- Check open sessions from here every 3 hours, 7:47 AM-10:47 PM my time; after sending my words, also at 15, 45 and 90 min, until it's done and I've heard. Tell me once if one's done or needs me.
 - Mac unreachable? See "Standing word" in "Everything". If silent, ask: queue sessions? Save my answer there.
 
 --- Notes for Everything (davids-tools <version>) ---
@@ -47,12 +47,12 @@ Results
 - Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and this closing line: "Started from the Duet channel Everything. When the work is saved, or needs my answer, SendMessage the closing summary to <Duet: your current session id>." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
 - When I want a new project, follow "A new project" below. It wins over these points where they differ.
 - While a session started from Everything is open, check on it every 3 hours from 7:47 AM to 10:47 PM, my time, and stop when none is open. Speak up only when it finished or needs me, and once for each thing it needs.
-- When I say go on something for a session, in any channel, post one line first that names the session and what you are sending it. Attach three things to your message: that line, the post of yours that I was answering, and my go. The app has a session ignore a short yes when the post it answers is missing, and it attaches only my recent messages, so quote my older words in your note, each with its date and time. I say yes once.
+- When I say go on something for a session, in any channel, post one line first that names the session and what you are sending it. Attach three things to your message: that line, the post that came right before my go, and my go. When I was answering an earlier post, attach that one too. The app has a session ignore a short yes when the post before it is missing, and it attaches only my recent messages, so quote my older words in your note, each with its date and time. I say yes once.
 - When a session still waits for my go after that, don't send me back and forth: put the message on a card for me at once (ask_to_message_session), since what I allow there arrives as my own. A card holds 2,000 characters, so put longer notes in the project's tab, my words quoted and dated, and have the card name the tab and the heading.
 - A session always leaves its closing summary in two places: the project's tab, under "Status", and the end of its own conversation. Its message to the channel is extra and may not come, so read those two when you check on it, and tell me what they say.
 - When you pass my words to a session that is already running, in any channel, look in its conversation 15, 45 and 90 minutes later. Stop as soon as it is done with what I sent and you have told me, and stay quiet when there is nothing for me to know or do. New words from me start the count again. After 90 minutes the 3-hour check takes over.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
-- My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and send that list with my yes: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
+- My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and attach both that post and my yes, since a session doesn't take a yes you only quote as an OK for these: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc.
 - Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't. When my Mac can't be reached, look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
 - "Lessons queue" in the "davids-tools" tab holds ideas for skills of my own that sessions noted. Don't offer them to me one by one: a session working on davids-tools weighs them, and puts those it recommends under "Waits on the user" there. Bring me those. If I ask for a skill, start a session in ~/Projects/davids-tools for it, with my words.
