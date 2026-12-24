@@ -20,9 +20,9 @@ the line: the line's version, or the version of the entry its ID names, or
 none when the index is missing.
 
 **When the checkout can't update** (the sync line says "uncommitted changes" or
-"diverged"), its own copy of this file is old: run `git fetch origin` and go by
-`git show origin/main:CHANGES.md`. Free the checkout before any entry's steps.
-Look at `git status`, `git diff` and `git log -p origin/main..main`:
+"diverged"), its own copy of this file is old: in `~/Projects/davids-tools`, run
+`git fetch origin` and go by `git show origin/main:CHANGES.md`. Free the checkout
+before any entry's steps, with every command below run in that folder. Look at `git status`, `git diff` and `git log -p origin/main..main`:
 
 - An edit to `.gitignore` that only names the user's own skills: undo it with
   `git checkout -- .gitignore`. Since 1.10.0 git ignores every skill that isn't
@@ -32,7 +32,8 @@ Look at `git status`, `git diff` and `git log -p origin/main..main`:
   `git reset --hard origin/main`, then for each skill folder in that branch that
   `origin/main` doesn't have, `git restore --source=before-update --worktree --
   skills/<name>`. The skills are back, now ignored, and the 1.10.0 steps give them
-  their home. Keep the branch until the user OKs deleting it.
+  their home. For one whose name the toolkit now has, ask what to call theirs, and
+  bring it back under that name. Keep the branch until the user OKs deleting it.
 - Anything else: leave it, and tell the user what holds the update back.
 
 Then run `~/Projects/davids-tools/hooks/sync-toolkit.sh`.
@@ -91,7 +92,7 @@ had no versions before 1.0.0, the first release with this file.
    `~/Projects/davids-tools/bin/personal-skills`: run
    `~/Projects/davids-tools/bin/personal-skills add <name>`, which moves it to
    `context/skills/`, commits it there and links it back. Go on until the first
-   command says nothing.
+   command says nothing, or names only what waits on the user, and ask them that.
 2. In `context/README.md`, add the `skills/` line from
    `global/CONTEXT.example.md` to the index.
 3. When Claude Duet is On, hand Duet its texts again

@@ -72,7 +72,7 @@ export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5"
 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 fetch --quiet origin main 2>/dev/null </dev/null ||
   say "couldn't reach origin (offline?), so $TOOLKIT stays on the local version."
 
-free="To free it, see \"When the checkout can't update\" in: git show origin/main:CHANGES.md"
+free="To free it, see \"When the checkout can't update\" in: git -C $TOOLKIT show origin/main:CHANGES.md"
 old=$(git rev-parse HEAD)
 new=$(git rev-parse origin/main)
 [ "$old" = "$new" ] && done_

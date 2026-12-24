@@ -79,8 +79,10 @@ git -C "$t/context" rm -rq skills/juggling-tricks && git -C "$t/context" commit 
 skill "$t/context/skills/unsaved one"
 case $(hook) in *"'unsaved one' has no history or backup"*) ok "a skill never committed: says so" ;; *) no "a skill never committed: says so" "$(hook)" ;; esac
 rm "$t/context/private-words.txt"; git -C "$t/context" commit -q -a -m "no words file"
-ps add "unsaved one" >/dev/null; loads "a name with a space, no words file" "unsaved one"; clean "a name with a space, no words file"
-is "no words file: made, with the name" "$(tail -n 1 "$t/context/private-words.txt")" "unsaved one"
+case $(ps add "unsaved one") in *"private-words.txt is missing"*) ok "no words file: says so" ;; *) no "no words file: says so" ;; esac
+[ -e "$t/context/private-words.txt" ] && no "no words file: not made" || ok "no words file: not made"
+echo Ann >"$t/context/private-words.txt"; ps add "unsaved one" >/dev/null; loads "a name with a space" "unsaved one"; clean "a name with a space"
+is "words file written, added again: has the name" "$(tail -n 1 "$t/context/private-words.txt")" "unsaved one"
 skill "$t/skills/stray"
 case $(hook) in *"'stray' has no history or backup"*"add 'stray'"*) ok "a skill written straight into skills/: says so" ;; *) no "a skill written straight into skills/: says so" "$(hook)" ;; esac
 ps add stray >/dev/null; loads "stray, added" stray; clean "stray, added"
@@ -113,14 +115,14 @@ moved "update, neither ignored nor committed" mine-untracked
 updated() { is "$1: updated" "$(git -C "$t" rev-parse HEAD)" "$(git -C "$t" rev-parse origin/main)"; }
 checkout edited before
 skill "$t/skills/mine-edited"; echo 'skills/mine-edited/' >>"$t/.gitignore"
-case $(hook) in *"uncommitted changes"*"git show origin/main:CHANGES.md"*) ok "held back by an edit: says how to free it" ;; *) no "held back by an edit: says how to free it" "$(hook)" ;; esac
+case $(hook) in *"uncommitted changes"*"show origin/main:CHANGES.md"*) ok "held back by an edit: says how to free it" ;; *) no "held back by an edit: says how to free it" "$(hook)" ;; esac
 git -C "$t" checkout -q -- .gitignore; hook >/dev/null
 updated "freed from an edit"; moved "freed from an edit" mine-edited
 checkout committed before
 skill "$t/skills/mine-committed"; echo 'skills/mine-named/' >>"$t/.gitignore"
 git -C "$t" add . && git -C "$t" commit -q -m mine
 skill "$t/skills/mine-named"; echo x >"$t/skills/mine-committed/untracked"
-case $(hook) in *diverged*"git show origin/main:CHANGES.md"*) ok "held back by a commit: says how to free it" ;; *) no "held back by a commit: says how to free it" "$(hook)" ;; esac
+case $(hook) in *diverged*"show origin/main:CHANGES.md"*) ok "held back by a commit: says how to free it" ;; *) no "held back by a commit: says how to free it" "$(hook)" ;; esac
 git -C "$t" branch before-update && git -C "$t" reset -q --hard origin/main &&
   git -C "$t" restore --source=before-update --worktree -- skills/mine-committed
 updated "freed from a commit"

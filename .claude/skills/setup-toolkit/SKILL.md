@@ -202,9 +202,6 @@ arrived. Write `context/now.md` and `context/standing.md` as the index
 describes them, each a heading and a line saying what it holds, and
 commit the three in `context/`.
 
-When `context/skills/` holds skills from step 5, take each one in, which commits
-and links it: `~/Projects/davids-tools/bin/personal-skills add <name>`.
-
 Then ask what must never reach the public repo: their name and handles,
 their project names, anything else. Write each on its own line in
 `context/private-words.txt` and commit it;
@@ -212,6 +209,9 @@ their project names, anything else. Write each on its own line in
 before anything is pushed. Run it once to see it pass. A hit in a file the
 toolkit came with is an everyday word, not a leak: make that line more exact,
 such as a full name or a handle.
+
+When `context/skills/` holds skills from step 5, take each one in, which commits
+and links it, and adds its name to those words: `~/Projects/davids-tools/bin/personal-skills add <name>`.
 
 Then the sync, a SessionStart hook in `~/.claude/settings.json` that
 fast-forwards the checkout to `origin/main` whenever a session starts,

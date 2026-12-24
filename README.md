@@ -76,8 +76,8 @@ with the version you last heard about, and the first session it tells about
 a new one tells you what changed. A copy from before 1.1.0 has no hook yet: ask
 any session to "pull davids-tools, then do what its `CHANGES.md` says". When a
 copy stopped updating, for example because you added skills of your own to it, ask
-any session: "free my davids-tools checkout as `git show origin/main:CHANGES.md`
-says after a `git fetch`, keeping my skills".
+any session: "In ~/Projects/davids-tools, run `git fetch`, then free the checkout
+as `git show origin/main:CHANGES.md` says, keeping my skills".
 
 **The global file holds 200 lines at most,** the size Anthropic advises, since
 every session loads it and follows a short file better than a long one. What
@@ -232,8 +232,10 @@ cp ~/Projects/davids-tools/global/CONTEXT.example.md ~/Projects/davids-tools/con
 
 Then fill in the two private files, drop the index's comment and set its
 version to the newest entry's in `CHANGES.md`, and commit the index in
-`context/`. `now.md` and `standing.md` come as sessions need them. Copy each old
-skill's folder into `context/skills/`, and take it in:
+`context/`. `now.md` and `standing.md` come as sessions need them. Write
+`context/private-words.txt` too: your name and handles, your projects' names and
+anything else that must stay out of this public repo, one per line. Then copy each
+old skill's folder into `context/skills/`, and take it in:
 
 ```bash
 ~/Projects/davids-tools/bin/personal-skills add <name>
