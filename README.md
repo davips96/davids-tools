@@ -53,6 +53,13 @@ Don't make the symlinks or write their profile before that conversation.
   and scripted runs always run. One more setting says whether an OK you give in one
   session lets it change another project's own instructions. Your
   defaults are in `context/preferences.md`, and a project can differ.
+- **Your own skills go with you.** What a project teaches can become a skill
+  that every later project loads: ask any session to "make this a skill of
+  mine". It lives in `context/skills/`, private and backed up with your notes.
+  Sessions also queue ideas for skills without interrupting you; one that works on
+  this toolkit weighs them across your projects and recommends the good ones, and
+  you decide. Starting a project picks the ones that fit it. A skill stays private
+  until you choose to share it.
 - **You talk to a project's session directly** to start a project (the
   `start-project` skill) and for design conversations that change what
   gets built; the same session then builds it.
@@ -67,7 +74,10 @@ something works differently; patch: fixes and wording), and
 `CHANGES.md` says what each one means for you. The same hook compares it
 with the version you last heard about, and the first session it tells about
 a new one tells you what changed. A copy from before 1.1.0 has no hook yet: ask
-any session to "pull davids-tools, then do what its `CHANGES.md` says".
+any session to "pull davids-tools, then do what its `CHANGES.md` says". When a
+copy stopped updating, for example because you added skills of your own to it, ask
+any session: "In ~/Projects/davids-tools, run `git fetch`, then free the checkout
+as `git show origin/main:CHANGES.md` says, keeping my skills".
 
 **The global file holds 200 lines at most,** the size Anthropic advises, since
 every session loads it and follows a short file better than a long one. What
@@ -106,7 +116,12 @@ bin/machine-lock          one machine-wide queue for heavy work (builds, test su
 bin/check-public          checks what a push would publish (committed files, unpushed
                           commits, the branch name) for the private words in
                           context/private-words.txt, and the global file's length
-skills/                   ~/.claude/skills links here, so each is /<name> everywhere
+bin/personal-skills       links your own skills from context/skills/ into skills/, and takes
+                          a new one in; the SessionStart hook runs it
+bin/check-skills          checks in scratch copies that your own skills load, stay private
+                          and survive an update
+skills/                   ~/.claude/skills links here, so each is /<name> everywhere. Git
+                          tracks the toolkit's own and ignores the rest
 .claude/skills/setup-toolkit/   the setup skill, available in this repo only
 CLAUDE.md, .claude/skills/review/
                           this repo's own project file and review skill, for sessions
@@ -129,7 +144,8 @@ context/            the sessions' notes about your projects, their own private g
                     project, now.md for where you are and dated reminders,
                     preferences.md for your usage preferences,
                     standing.md for your standing OKs, which change only when
-                    you say so, reviews/ for reviews of the setup itself, and
+                    you say so, skills/ for your own skills, reviews/ for
+                    reviews of the setup itself, and
                     private-words.txt, the names bin/check-public keeps out of
                     this repo
 ```
@@ -168,6 +184,7 @@ intent and a plan.
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
 | `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, starting a new project from Duet, and turning the setting on or off |
+| `personal-skills` | this repo | How a skill of your own is suggested, made, changed, removed or shared |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
 ## Install
@@ -181,9 +198,9 @@ in `~/.claude`.
 By hand, the install is below. First, if `~/.claude/CLAUDE.md` or
 `~/.claude/skills` already exists as a real file or folder, move it aside
 (for example to `~/.claude/CLAUDE.md.before-toolkit`) and fold what you
-want to keep into your profile and into `skills/`: the links replace them,
-and `ln -s` onto an existing folder puts the link inside it instead.
-`skills/` is tracked, so add a skill you keep private to `.gitignore`.
+want to keep into your profile: the links replace them,
+and `ln -s` onto an existing folder puts the link inside it instead. Your old
+skills go in `context/skills/`, once the steps below have made `context/`.
 
 ```bash
 git clone <this-repo> ~/Projects/davids-tools
@@ -215,7 +232,14 @@ cp ~/Projects/davids-tools/global/CONTEXT.example.md ~/Projects/davids-tools/con
 
 Then fill in the two private files, drop the index's comment and set its
 version to the newest entry's in `CHANGES.md`, and commit the index in
-`context/`. `now.md` and `standing.md` come as sessions need them.
+`context/`. `now.md` and `standing.md` come as sessions need them. Write
+`context/private-words.txt` too: your name and handles, your projects' names and
+anything else that must stay out of this public repo, one per line. Then copy each
+old skill's folder into `context/skills/`, and take it in:
+
+```bash
+~/Projects/davids-tools/bin/personal-skills add <name>
+```
 
 ```bash
 cp ~/Projects/davids-tools/global/PREFERENCES.example.md ~/Projects/davids-tools/context/preferences.md
@@ -272,7 +296,9 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 - **Ask Duet where things stand,** in a channel or in your morning brief: it
   reads the Doc.
 - **Nothing gets lost when a message does.** Sessions save to the Doc before
-  they report, and Duet checks on open sessions every 3 hours during the day.
+  they report, and Duet checks on open sessions every 3 hours during the day. When
+  it passes your words to a session that is already running, it looks 15, 45 and 90
+  minutes later as well, until that is done and you have heard.
 - **Finished sessions tidy themselves away:** the first session each day
   archives the finished ones from earlier days. You can reopen any of them.
 

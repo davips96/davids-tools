@@ -10,11 +10,14 @@
 # session to load the skill for it, with the notes Doc's link; the first
 # session of each day also hears that the daily tidy is its to do. Claude Code
 # passes a hook its event on stdin, so a run by hand never claims the tidy.
+# It links the user's own skills (bin/personal-skills), which speaks up only
+# when one of them needs something.
 # With the argument "duet" it gives the Claude Duet line and syncs nothing, for
 # a session whose context was cleared or compacted (install.sh duet).
 # Otherwise it says nothing. It always exits 0, so it never holds a session up.
 
 TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
+here=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
 
 # The top CHANGES.md heading's version, or the short commit before versions.
 version() {
@@ -52,7 +55,8 @@ duet() {
   fi
   echo "Toolkit: Claude Duet is on. Load the work-with-duet skill before the first step. Notes Doc: ${doc:-no link in context/preferences.md yet}.$tidy"
 }
-done_() { news; duet; exit 0; }
+own_skills() { DAVIDS_TOOLS="$TOOLKIT" "$here/../bin/personal-skills" 2>/dev/null </dev/null; }
+done_() { news; own_skills; duet; exit 0; }
 say() { echo "Toolkit sync: $*"; done_; }
 
 cd "$TOOLKIT" 2>/dev/null || { echo "Toolkit sync: no checkout at $TOOLKIT, nothing synced."; exit 0; }
@@ -68,17 +72,18 @@ export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5"
 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 fetch --quiet origin main 2>/dev/null </dev/null ||
   say "couldn't reach origin (offline?), so $TOOLKIT stays on the local version."
 
+free="To free it, see \"When the checkout can't update\" in: git -C $TOOLKIT show origin/main:CHANGES.md"
 old=$(git rev-parse HEAD)
 new=$(git rev-parse origin/main)
 [ "$old" = "$new" ] && done_
 # Ahead of origin with nothing new there: nothing to bring in.
 git merge-base --is-ancestor "$new" "$old" && done_
 git merge-base --is-ancestor "$old" "$new" ||
-  say "$TOOLKIT main has commits that origin/main lacks and the two have diverged, so it was not updated."
+  say "$TOOLKIT main has commits that origin/main lacks and the two have diverged, so it was not updated. $free"
 
 behind=$(git rev-list --count "$old..$new")
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  say "$TOOLKIT has uncommitted changes, so it stays $behind commit(s) behind origin/main."
+  say "$TOOLKIT has uncommitted changes, so it stays $behind commit(s) behind origin/main. $free"
 fi
 # A merge replaces git-ignored files without asking, and the private ones
 # (the profile, machine notes, context/) have no history to restore from.

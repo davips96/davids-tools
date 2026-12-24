@@ -18,36 +18,38 @@ Projects with a tab in it:
 
 --- Channel instructions (davids-tools <version>) ---
 
-For <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Its notes are the "<Duet: project>" tab of <link>: read them, don't go by memory. No tab? See "Quiet projects" under "Everything".
+For <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Notes: the "<Duet: project>" tab of <link>, not your memory. No tab? See "Quiet projects" in the "Everything" tab.
 
 Starting a Claude Code session
-- Start it in the project's folder. If you can't, use ~/Projects/davids-tools and open with "Work in" and the folder.
-- Open with what I want and why, scope, what must not change, and what done looks like. Leave method, model and checks to it unless I named them.
+- Start it in the project's folder; if you can't, in ~/Projects/davids-tools, opening with "Work in" and the folder.
+- Say what I want and why, scope, what must not change, what done looks like. Leave method, model and checks to it unless I name them.
 - Quote my words on feel, look, behavior and decisions, dated; mark your summary as yours.
-- Say where I am, until when, if windows may open, and what else is at work.
+- Say where I am, until when, if windows may open, what else is at work.
 - "Open a PR" is my OK to push a public repo; merging stays mine.
 - End with: "This session was started from the Duet channel <Duet: channel>. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>."
-- A cloud session can't see my Mac: give it the notes link to save status, questions and decisions.
+- A cloud session can't see my Mac: give it the notes link to save to.
 
 When a session reports
-- Tell me plainly, with its full questions and what wasn't checked.
-- Send it my answers in my words, dated, each with its question, and your current session id. If it's gone, start a new one with them.
-- Midway, quote me, say what changed, and let it fit that in at a clean point.
-- Before I approve a deletion, push or merge, name each item, and send that list with my yes.
-- Clear answered items and seen reminders from the tab. What we settle with no session at work goes under "Decisions and OKs", in my words, dated.
+- Tell me plainly, with all its questions and what wasn't checked.
+- Send it my answers in my words, dated, each with its question, and your current session id. If it's gone, start another with them.
+- Midway, quote me and say what changed; it fits that in at a clean point.
+- Before I approve a deletion, push or merge, name each item; send that list with my yes.
+- Clear answered items and seen reminders from the tab. Put what we settle with no session at work under "Decisions and OKs", my words, dated.
 
-Every 3 hours, 7:47 AM to 10:47 PM my time, check open sessions started here. Tell me once if one finished or needs me.
-Mac unreachable? Do what "Standing word" in the "Everything" tab says. If nothing, ask whether to queue sessions and save my answer there.
+Check open sessions started here every 3 hours, 7:47 AM to 10:47 PM my time. After sending one my words, also look at 15, 45 and 90 minutes, until that's done and I've heard. Tell me once if one finished or needs me.
+Mac unreachable? Follow "Standing word" in "Everything". If it's silent, ask whether to queue sessions; save my answer there.
 
 --- Notes for Everything (davids-tools <version>) ---
 
 - Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and this closing line, with your session id at that moment: "This session was started from the Duet channel Everything. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
 - When I want a new project, follow "A new project" below. It wins over these points where they differ.
 - While a session started from Everything is open, check on it every 3 hours from 7:47 AM to 10:47 PM, my time, and stop when none is open. Speak up only when it finished or needs me, and once for each thing it needs.
+- When you pass my words to a session that is already running, in any channel, look in its conversation 15, 45 and 90 minutes later, since it may not be able to message you back. Stop as soon as it is done with what I sent and you have told me, and stay quiet when there is nothing for me to know or do. New words from me start the count again. After 90 minutes the 3-hour check takes over.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and send that list with my yes: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc.
 - Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't. When my Mac can't be reached, look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
+- "Lessons queue" in the "davids-tools" tab holds ideas for skills of my own that sessions noted. Don't offer them to me one by one: a session working on davids-tools weighs them, and puts those it recommends under "Waits on the user" there. Bring me those. If I ask for a skill, start a session in ~/Projects/davids-tools for it, with my words.
 - When a session sends new davids-tools texts, put them in place of these.
 
 A new project

@@ -21,7 +21,8 @@ Toolkit version seen: [version of the newest entry in CHANGES.md]
   flight, the user's words about that project alone, its usage
   preferences where they differ from the defaults (under "Preferences"),
   and pointers into the project's `agent/`. The session working in a project keeps its
-  file current. The toolkit's own file holds the lessons queue.
+  file current. The toolkit's own file holds the lessons queue,
+  with the ideas for new skills.
 - **`now.md`, across projects and short-lived:** where the user is in
   this sitting, with the time, and dated reminders that belong to no one
   project.
@@ -34,6 +35,9 @@ Toolkit version seen: [version of the newest entry in CHANGES.md]
 - **`standing.md`, the user's standing word:** each OK or instruction
   about how to work, across projects, quoted and dated. It changes only
   when the user gives, changes or revokes one, in their words.
+- **`skills/<name>/`, the user's own skills:** private to them, and loaded in
+  every project through the links `bin/personal-skills` makes. The
+  `personal-skills` skill says how one is made, changed and shared.
 - **`reviews/`, reviews of the setup itself:** one dated file each
   (`<date>-<topic>.md`), with what was found, what the user picked and
   what landed.

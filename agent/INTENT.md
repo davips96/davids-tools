@@ -50,9 +50,15 @@ code. Two kinds of attempt showed where this breaks:
   or onboards a project, with the base for each project's review skill;
   `manage-subagents` for running a large task as pieces built in parallel;
   `finish-session` for ending a session and merging beside others;
+  `personal-skills` for the user's own skills;
   `work-with-duet` for a user who works through Claude Duet, with how a project
   is started from there;
   `tech-debt-pass` for a review of existing code when the user asks.
+- **The user's own skills** (`context/skills/`, private): what their projects
+  taught, reusable in the next ones. Like the usage preferences, they are the
+  user's to shape and part of the setup. Sessions queue ideas for them, a session
+  on the toolkit weighs those across projects and recommends, and the user decides,
+  also on whether one is ever shared.
 - **A machine lock** (`bin/machine-lock`): one queue across every
   session on the machine, so heavy, timing-sensitive work runs alone
   while light work carries on.

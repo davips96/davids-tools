@@ -1,0 +1,141 @@
+#!/bin/sh
+# check-skills: checks that a user's own skills load, stay private and are
+# backed up, in scratch checkouts with their own HOME, so nothing real is
+# touched.
+#
+#   bin/check-skills
+#
+# It checks this checkout's .gitignore, bin/personal-skills and SessionStart
+# hook: a skill added, a clash of names, a stray skill, and an update from a
+# version where a user's skill was a folder in skills/.
+#
+# Exit status: 0 when everything passes, 1 otherwise.
+
+top=$(cd "$(dirname "$0")/.." && pwd) || exit 1
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/check-skills.XXXXXX") || exit 1
+trap 'rm -rf "$tmp"' EXIT
+fail=0
+ok() { echo "ok    $1"; }
+no() { echo "FAIL  $1"; [ -z "$2" ] || echo "      got: $2"; fail=1; }
+is() { [ "$2" = "$3" ] && ok "$1" || no "$1" "$2"; }
+
+HOME="$tmp/home" GIT_CONFIG_NOSYSTEM=1
+export HOME GIT_CONFIG_NOSYSTEM
+mkdir -p "$HOME"
+git config --global user.name t && git config --global user.email t@t
+git config --global init.defaultBranch main
+
+# Every skill this checkout tracks has its line in .gitignore, or a new file in
+# it would go unseen.
+is "each toolkit skill is listed in .gitignore" "$(git -C "$top" ls-files -ci --exclude-standard)" ""
+
+skill() { mkdir -p "$1" && printf -- '---\nname: %s\ndescription: A test.\n---\n' "$(basename "$1")" >"$1/SKILL.md"; }
+
+# "before" is a version that tracked everything in skills/ and named one private
+# skill in .gitignore; "main" then brings this checkout's files.
+mkdir "$tmp/seed" && cd "$tmp/seed" && git init -q || exit 1
+skill skills/start-project
+printf 'context/\nskills/mine-ignored/\n' >.gitignore
+printf '## 1.0.0 test\n' >CHANGES.md
+git add . && git commit -q -m before && git branch before
+cp "$top/.gitignore" . && mkdir bin hooks && cp "$top/bin/personal-skills" bin/ && cp "$top/hooks/sync-toolkit.sh" hooks/
+git add . && git commit -q -m now
+git clone -q --bare . "$tmp/origin.git" 2>/dev/null
+
+# checkout <name> <branch>: a user's checkout, with a context/ repo, as $t.
+checkout() {
+  t="$tmp/$1"
+  git clone -q "$tmp/origin.git" "$t" 2>/dev/null && git -C "$t" reset -q --hard "origin/$2"
+  mkdir -p "$t/context" && git -C "$t/context" init -q
+  echo "Toolkit version seen: 1.0.0" >"$t/context/README.md"
+  printf 'Ann' >"$t/context/private-words.txt"
+  git -C "$t/context" add . && git -C "$t/context" commit -q -m start
+  DAVIDS_TOOLS="$t"; export DAVIDS_TOOLS
+}
+ps() { "$top/bin/personal-skills" "$@" 2>&1; }
+hook() { "$top/hooks/sync-toolkit.sh" </dev/null 2>&1; }
+clean() { is "$1: git status is clean in both repos" "$(git -C "$t" status --porcelain; git -C "$t/context" status --porcelain)" ""; }
+loads() { [ -L "$t/skills/$2" ] && [ -f "$t/skills/$2/SKILL.md" ] && ok "$1: $2 is linked and readable" || no "$1: $2 is linked and readable"; }
+
+checkout new main
+is "no skills of the user's: silent" "$(ps; hook)" ""
+skill "$t/context/skills/juggling-tricks"
+out=$(ps add juggling-tricks) || no "add: exit status"
+loads "added" juggling-tricks
+clean "added"
+is "added: the hook is silent" "$(hook)" ""
+is "added: its name is a private word, on its own line" "$(tail -n 2 "$t/context/private-words.txt" | tr '\n' ' ')" "Ann juggling-tricks "
+ps add juggling-tricks >/dev/null && ok "add again: fine" || no "add again: fine"
+is "add again: one commit, one word" "$(git -C "$t/context" rev-list --count HEAD) $(grep -c juggling "$t/context/private-words.txt")" "2 1"
+git -C "$t/context" bundle create -q "$tmp/backup" --all 2>/dev/null && git clone -q "$tmp/backup" "$tmp/restored" 2>/dev/null
+[ -f "$tmp/restored/skills/juggling-tricks/SKILL.md" ] && ok "the backup holds it" || no "the backup holds it"
+rm "$t/skills/juggling-tricks"; hook >/dev/null
+loads "link lost, hook run" juggling-tricks
+ln -s ../elsewhere "$t/skills/theirs"
+git -C "$t/context" rm -rq skills/juggling-tricks && git -C "$t/context" commit -q -m gone; hook >/dev/null
+[ -L "$t/skills/juggling-tricks" ] && no "removed: its link goes" || ok "removed: its link goes"
+[ -L "$t/skills/theirs" ] && ok "a link the user made stays" || no "a link the user made stays"
+
+skill "$t/context/skills/unsaved one"
+case $(hook) in *"'unsaved one' has no history or backup"*) ok "a skill never committed: says so" ;; *) no "a skill never committed: says so" "$(hook)" ;; esac
+rm "$t/context/private-words.txt"; git -C "$t/context" commit -q -a -m "no words file"
+case $(ps add "unsaved one") in *"private-words.txt is missing"*) ok "no words file: says so" ;; *) no "no words file: says so" ;; esac
+[ -e "$t/context/private-words.txt" ] && no "no words file: not made" || ok "no words file: not made"
+echo Ann >"$t/context/private-words.txt"; ps add "unsaved one" >/dev/null; loads "a name with a space" "unsaved one"; clean "a name with a space"
+is "words file written, added again: has the name" "$(tail -n 1 "$t/context/private-words.txt")" "unsaved one"
+skill "$t/skills/stray"
+case $(hook) in *"'stray' has no history or backup"*"add 'stray'"*) ok "a skill written straight into skills/: says so" ;; *) no "a skill written straight into skills/: says so" "$(hook)" ;; esac
+ps add stray >/dev/null; loads "stray, added" stray; clean "stray, added"
+skill "$t/context/skills/start-project"
+case $(ps) in *"no history"*) no "a name the toolkit has: one line only" "$(ps)" ;; esac
+case $(ps) in *"'start-project' doesn't load"*) ok "a name the toolkit has: says so" ;; *) no "a name the toolkit has: says so" "$(ps)" ;; esac
+ps add start-project >/dev/null && no "a name the toolkit has: refused" || ok "a name the toolkit has: refused"
+[ -L "$t/skills/start-project" ] && no "the toolkit's own stays" || ok "the toolkit's own stays"
+rm -r "$t/context/skills/start-project"
+skill "$t/skills/cloned"; git -C "$t/skills/cloned" init -q
+ps add cloned >/dev/null && no "a skill with its own repo: refused" || ok "a skill with its own repo: refused"
+[ -f "$t/skills/cloned/SKILL.md" ] && ok "a skill with its own repo: left in place" || no "a skill with its own repo: left in place"
+ps add ../x >/dev/null; is "a path as a name: wrong usage" "$?" 2
+ps add nowhere >/dev/null && no "no such skill: refused" || ok "no such skill: refused"
+
+# Updates from before, with the user's skill as a folder in skills/.
+moved() { ps add "$2" >/dev/null || no "$1: add"; loads "$1" "$2"; clean "$1"; }
+checkout ignored before
+skill "$t/skills/mine-ignored"; echo kept >"$t/skills/mine-ignored/more.md"
+hook >/dev/null
+is "update, skill named in the old .gitignore: updated, skill kept" "$(git -C "$t" rev-parse HEAD) $(cat "$t/skills/mine-ignored/more.md")" "$(git -C "$t" rev-parse origin/main) kept"
+moved "update, named in the old .gitignore" mine-ignored
+is "update: every file came along" "$(cat "$t/context/skills/mine-ignored/more.md")" kept
+checkout untracked before
+skill "$t/skills/mine-untracked"; hook >/dev/null
+is "update, skill neither ignored nor committed: updated" "$(git -C "$t" rev-parse HEAD)" "$(git -C "$t" rev-parse origin/main)"
+moved "update, neither ignored nor committed" mine-untracked
+
+# Updates that the user's own skills hold back, freed as the top of CHANGES.md says.
+updated() { is "$1: updated" "$(git -C "$t" rev-parse HEAD)" "$(git -C "$t" rev-parse origin/main)"; }
+checkout edited before
+skill "$t/skills/mine-edited"; echo 'skills/mine-edited/' >>"$t/.gitignore"
+case $(hook) in *"uncommitted changes"*"show origin/main:CHANGES.md"*) ok "held back by an edit: says how to free it" ;; *) no "held back by an edit: says how to free it" "$(hook)" ;; esac
+git -C "$t" checkout -q -- .gitignore; hook >/dev/null
+updated "freed from an edit"; moved "freed from an edit" mine-edited
+checkout committed before
+skill "$t/skills/mine-committed"; echo 'skills/mine-named/' >>"$t/.gitignore"
+git -C "$t" add . && git -C "$t" commit -q -m mine
+skill "$t/skills/mine-named"; echo x >"$t/skills/mine-committed/untracked"
+case $(hook) in *diverged*"show origin/main:CHANGES.md"*) ok "held back by a commit: says how to free it" ;; *) no "held back by a commit: says how to free it" "$(hook)" ;; esac
+git -C "$t" branch before-update && git -C "$t" reset -q --hard origin/main &&
+  git -C "$t" restore --source=before-update --worktree -- skills/mine-committed
+updated "freed from a commit"
+moved "freed from a commit" mine-committed; moved "freed from a commit, named in .gitignore" mine-named
+is "freed from a commit: the untracked file came along" "$(cat "$t/context/skills/mine-committed/untracked")" x
+
+# The toolkit starts shipping a skill whose name a user's link has.
+checkout taken main
+skill "$t/context/skills/juggling-tricks"; ps add juggling-tricks >/dev/null
+cd "$tmp/seed" && skill skills/juggling-tricks && echo shipped >skills/juggling-tricks/SKILL.md &&
+  echo '!skills/juggling-tricks/' >>.gitignore && git add . && git commit -q -m ship && git push -q "$tmp/origin.git" HEAD:main
+out=$(hook; hook)
+is "the toolkit ships that name: updated" "$(git -C "$t" rev-parse HEAD)" "$(git -C "$t" rev-parse origin/main)"
+grep -q "A test" "$t/context/skills/juggling-tricks/SKILL.md" && ok "the toolkit ships that name: the user's copy is whole" || no "the toolkit ships that name: the user's copy is whole"
+case $out in *"'juggling-tricks' doesn't load"*) ok "the toolkit ships that name: says so" ;; *) no "the toolkit ships that name: says so" "$out" ;; esac
+exit $fail

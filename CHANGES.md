@@ -19,12 +19,32 @@ Note the version they were on before any step runs, since a step may rewrite
 the line: the line's version, or the version of the entry its ID names, or
 none when the index is missing.
 
+**When the checkout can't update** (the sync line says "uncommitted changes" or
+"diverged"), its own copy of this file is old: in `~/Projects/davids-tools`, run
+`git fetch origin` and go by `git show origin/main:CHANGES.md`. Free the checkout
+before any entry's steps, with every command below run in that folder. Look at `git status`, `git diff` and `git log -p origin/main..main`:
+
+- An edit to `.gitignore` that only names the user's own skills: undo it with
+  `git checkout -- .gitignore`. Since 1.10.0 git ignores every skill that isn't
+  the toolkit's.
+- Commits that only add skills of theirs, or name them in `.gitignore`: with
+  nothing else uncommitted, run `git branch before-update`, then
+  `git reset --hard origin/main`, then for each skill folder in that branch that
+  `origin/main` doesn't have, `git restore --source=before-update --worktree --
+  skills/<name>`. The skills are back, now ignored, and the 1.10.0 steps give them
+  their home. For one whose name the toolkit now has, ask what to call theirs, and
+  bring it back under that name. Keep the branch until the user OKs deleting it.
+- Anything else: leave it, and tell the user what holds the update back.
+
+Then run `~/Projects/davids-tools/hooks/sync-toolkit.sh`.
+
 **Doing them.** Read `global/CLAUDE.md` again first, since it replaces the copy
 this session loaded before the pull. Ask the questions of every new entry
 together, once. Do the entries' steps, oldest first; an update changes no
 tracked file here. Set the line to `Toolkit version seen: <top version>`, commit
-it in `context/`, and make the backup. Then tell the user what changed in their
-terms: the version they were on, the one they are on now, and what the bump
+it in `context/`, and make the backup. When the lessons queue holds skill ideas,
+weigh them, as the `personal-skills` skill says. Then tell the user what changed
+in their terms: the version they were on, the one they are on now, and what the bump
 means for them, with several entries merged into one short message. With "Claude
 Duet" On, that message also goes to the channel that started the session.
 
@@ -46,6 +66,39 @@ file; resolve it by re-picking the version above the one that landed,
 in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
+
+## 1.10.0 · 2026-12-24.1: your own skills, and follow-up checks by Duet
+
+**Tell the user:**
+
+- What your projects teach can become skills of your own, which every project
+  loads. Ask any session to "make this a skill of mine". They are private, and
+  kept and backed up with your notes.
+- Sessions note ideas for skills as they work, without interrupting you. A
+  session working on davids-tools, or doing an update like this one, weighs them
+  across your projects and recommends the good ones. You decide.
+- Starting a project now picks the skills of yours that fit it.
+- A skill stays private until you choose to share it. Even its name stays out of
+  the public repo.
+- When they had skills of their own: which ones moved, and that they load as
+  before.
+- With "Claude Duet" On: after Duet passes your words to a running session, it
+  looks 15, 45 and 90 minutes later, until that is done and you have heard, and the
+  3-hour check carries on from there. Duet offers you a new card for each channel.
+
+**Steps,** each skipped when already done:
+
+1. Take in each skill of theirs that a "Toolkit skills" line names when you run
+   `~/Projects/davids-tools/bin/personal-skills`: run
+   `~/Projects/davids-tools/bin/personal-skills add <name>`, which moves it to
+   `context/skills/`, commits it there and links it back. Go on until the first
+   command says nothing, or names only what waits on the user, and ask them that.
+2. In `context/README.md`, add the `skills/` line from
+   `global/CONTEXT.example.md` to the index.
+3. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"). Skip it when
+   the "Everything" tab already has the line about the 1.10.0 cards, or the
+   toolkit's tab says they are in place.
 
 ## 1.9.0 · 2026-12-23.1: start a new project from Claude Duet
 
