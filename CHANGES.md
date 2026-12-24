@@ -40,8 +40,8 @@ Then run `~/Projects/davids-tools/hooks/sync-toolkit.sh`.
 
 **Doing them.** Read `global/CLAUDE.md` again first, since it replaces the copy
 this session loaded before the pull. Ask the questions of every new entry
-together, once. Do the entries' steps, oldest first; an update changes no
-tracked file here. Set the line to `Toolkit version seen: <top version>`, commit
+together, once. Do the entries' steps, oldest first, and hand Duet its texts once, at the
+newest entry that asks for it; an update changes no tracked file here. Set the line to `Toolkit version seen: <top version>`, commit
 it in `context/`, and make the backup. When the lessons queue holds skill ideas,
 weigh them, as the `personal-skills` skill says. Then tell the user what changed
 in their terms: the version they were on, the one they are on now, and what the bump
@@ -66,6 +66,29 @@ file; resolve it by re-picking the version above the one that landed,
 in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
+
+## 1.10.1 · 2026-12-24.2: one go-ahead in Claude Duet is enough
+
+**Tell the user** (with "Claude Duet" Off, only the last point):
+
+- When you say go in a Duet channel, the session starts right away on whatever can
+  be undone, also when your notes were written hours earlier. It still asks before a
+  deletion, a push or a merge you haven't OK'd.
+- On your go, Duet posts a line that names the session and what it is sending. If a
+  session still waits, Duet gives you a card to allow, which reaches the session as
+  your own message.
+- A session always leaves its closing summary in the project's tab of the notes Doc
+  and at the end of its own conversation, where Duet looks for it. Its message to the
+  channel is extra.
+- Duet offers you a new card for each channel.
+- With the setting On or Off: a session with a single question asks it in a plain
+  sentence. Only two or more are numbered.
+
+**Steps,** each skipped when already done:
+
+1. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"). Skip it when
+   the toolkit's tab says the 1.10.1 texts are handed to Duet or in place.
 
 ## 1.10.0 · 2026-12-24.1: your own skills, and follow-up checks by Duet
 

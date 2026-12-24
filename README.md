@@ -166,7 +166,7 @@ session know where to look:
   things stand and where the next session starts.
 - `agent/reports/`: one file per bug or change you report, in your words.
 - `agent/proposals/`: one file per design talk, the session's written
-  proposal with numbered questions; its top says where your answers went.
+  proposal with its questions; its top says where your answers went.
 - specs and design files when the plan needs them.
 
 Plus the project's own `CLAUDE.md` (how to build, run and check it) and its
@@ -183,7 +183,7 @@ intent and a plan.
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
-| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, the message to the channel it came from, the daily tidy, starting a new project from Duet, and turning the setting on or off |
+| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, what a go-ahead given there covers, where the closing summary goes, the daily tidy, starting a new project from Duet, and turning the setting on or off |
 | `personal-skills` | this repo | How a skill of your own is suggested, made, changed, removed or shared |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
@@ -281,7 +281,10 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 - **You work in channels,** usually one per project. Ask for something there,
   and Duet starts a Claude Code session in the project's folder with your
   request. When the work is done and saved, or needs an answer from you, the
-  session tells that channel. You answer there, and an OK you give there counts.
+  session leaves its summary where Duet reads it, and tells that channel. You
+  answer there, and an OK you give there counts: say go once, and a session starts
+  whatever can be undone. It still asks before a deletion, a push or a merge you
+  haven't OK'd.
 - **Start a project by talking to Duet.** Say "start a new project" and what you
   have in mind, in your Everything channel. A session makes its repo and works
   out what is missing, Duet interviews you with its questions and reads the
@@ -295,8 +298,8 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
   `agent/` files, and your profile, machine notes and preferences stay on the Mac.
 - **Ask Duet where things stand,** in a channel or in your morning brief: it
   reads the Doc.
-- **Nothing gets lost when a message does.** Sessions save to the Doc before
-  they report, and Duet checks on open sessions every 3 hours during the day. When
+- **Nothing gets lost when a message does.** Sessions leave their closing summary
+  in the Doc and in their own conversation, where Duet reads it, and Duet checks on open sessions every 3 hours during the day. When
   it passes your words to a session that is already running, it looks 15, 45 and 90
   minutes later as well, until that is done and you have heard.
 - **Finished sessions tidy themselves away:** the first session each day

@@ -84,7 +84,7 @@ nothing yet:
 - text about the old ways: instructions pasted into Duet before these ones,
   notes that speak of a main agent.
 
-Give the user the list in the closing report and the done message: each item,
+Give the user the list in the closing summary: each item,
 where its content is now, and whether it can come back. On their OK, remove what
 it covers with a commit in `context/` (`git rm`), which keeps the history, and
 move files outside a repo to the Trash. Before removing the old copies, diff them
@@ -99,14 +99,14 @@ Only Duet can apply them. The texts are in
 1. Fill in the angle brackets: the version (the newest entry in `CHANGES.md`),
    the Doc's link, and the projects with a tab, each with its folder. Leave the
    ones marked for Duet.
-2. **When Duet started this session,** send the filled text to its channel as a
-   message of its own, before the done message. **When the user started it in
-   Code,** put it in the closing report in one code block, to paste into Duet.
-   When the message is refused, do that too.
+2. Put the filled text in the closing report, in one code block, where Duet can
+   read it or the user can paste it. When Duet's opening prompt gave this session
+   its channel's id, also send the text there first, as a message of its own.
 3. Under "Waits on the user" in the "Everything" tab, add: "Accept Duet's cards
    for the davids-tools <version> channel instructions." It replaces the line of an
-   earlier version. Once they or Duet say it is done, it leaves, and the status in
-   the toolkit's tab says which version's texts are in place.
+   earlier version. Once they or Duet say it is done, it leaves. The status in the
+   toolkit's tab says "The <version> texts are handed to Duet" now, and that they are
+   in place once they are.
 
 An update hands them over again only when its `CHANGES.md` entry says the texts
 changed. A channel for a new project gets its text from the session that started

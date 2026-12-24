@@ -41,7 +41,10 @@ Duet's channel instructions into what a channel holds.
 Phase 14 (1.10.0) gives users skills of their own, private and loaded in every
 project, and has Duet follow up after it passes the user's words to a session.
 
-Next: the user's first tries, listed in Phases 5, 9, 10, 11, 12, 13 and 14. Otherwise
+Phase 15 (1.10.1) makes one go-ahead given in Duet enough to start work that can be
+undone, and puts every closing summary where Duet looks for it.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 15. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -376,6 +379,31 @@ usage preferences, for every user of the toolkit.
 - [x] Duet looks 15, 45 and 90 minutes after passing on the user's words.
 - [ ] Exercised on real work (written, not yet tried): the first idea queued, weighed
   and made into a skill; a project started with one that fits; Duet's follow-ups.
+
+## Phase 15: one go-ahead is enough (1.10.1)
+
+Some messages Duet passed to running sessions ended in a request for a second yes.
+Each time, the user's short reply arrived without the post it answered.
+
+- [x] `work-with-duet`: an attached go-ahead plus dated quotes starts work that can be
+  undone; a deletion, a push or a merge still needs its own OK.
+- [x] The closing summary is always in the project's tab and at the end of the
+  conversation; the message to the channel is extra.
+- [x] `duet/handover.md`: on a go, Duet attaches the post the user answered, a line
+  naming what it sends, and the go; a card when a session still waits.
+- [x] A single question is a plain sentence; two or more are numbered.
+- [x] Tried with five agents on a throwaway project, one of them saving to a real test Doc, with the
+  app's real wrapper around the message: on the 1.10.0 rules the session asked for a second yes; on these it
+  started, with and without Duet's line; and with a deletion among the notes it did the
+  rest and asked about that by name.
+- [ ] Exercised on real work (written, not yet tried): Duet posts the line, attaches
+  all three, and falls back to a card.
+
+What the app does, as read in real messages on 2026-12-24:
+
+- It ties a reply to the one post it came right after (`prev_id`). A line posted after
+  the reply doesn't count as what the user answered, so Duet sends both.
+- It tells a session that receives such a message not to reply to the sender.
 
 ## Later
 

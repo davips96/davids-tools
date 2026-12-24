@@ -1,6 +1,6 @@
 ---
 name: work-with-duet
-description: How a session works when the user follows their projects through Claude Duet - where each fact is saved, the done message to the Duet channel that started it, what an OK given in Duet covers, starting a new project through Duet, and the daily tidy of finished sessions. Use when the SessionStart hook says Claude Duet is on, or when turning the "Claude Duet" setting on or off.
+description: How a session works when the user follows their projects through Claude Duet - where each fact is saved, what a go-ahead or an OK given in Duet covers, where the closing summary goes, starting a new project through Duet, and the daily tidy of finished sessions. Use when the SessionStart hook says Claude Duet is on, or when turning the "Claude Duet" setting on or off.
 ---
 
 # Working with Duet
@@ -8,8 +8,8 @@ description: How a session works when the user follows their projects through Cl
 The user starts work in Duet's channels, often one per project, and hears
 about it there. They see what a session sends to the channel and what the
 notes Doc says, and may never open the session itself. So a session is done
-when its task is done, what the next session or Duet needs is saved, and the
-channel has been told.
+when its task is done, what the next session or Duet needs is saved, and its
+closing summary is where Duet looks for it.
 
 This skill replaces the global file and the other skills on four things only:
 where notes go, who hears the result, when a reminder leaves, and how a new
@@ -83,52 +83,86 @@ Doc moves it there.
 
 ## An OK given in Duet
 
+A session Duet starts has its request in the opening prompt, and that is the user's
+request: start on it. A PR asked for there is their OK to push for it; what the
+points below say of deletions, pushes and merges holds there otherwise.
+
+To a session already running, Duet passes the user's words on in two ways:
+attached, which the app copies itself and marks `author="user"`, and as dated
+quotes in Duet's own note. The app attaches only recent messages, so older words
+come as quotes. Its wrapper says a short reply approves nothing when the post it
+answers isn't attached. The user has settled that case in advance, for work that
+can be undone:
+
+- **An attached go-ahead plus the user's dated quotes starts any work that can be
+  undone,** however short the go-ahead is, and with or without the post it answers.
+  The quotes say what it covers. Say in one line what you took it to cover, and
+  start, since asking again makes the user say yes twice. Edits on a branch,
+  builds, test runs and a new version of a private page can be undone.
+- **Ask before a deletion, a push or a merge the user hasn't OK'd,** and before
+  anything else that can't be undone or that "What needs the user's approval" in
+  the global file lists. Two things are that OK: attached words that name it, and a
+  standing OK (the global file's for pushing and merging on a private or local-only
+  repo, or one under "Standing word" in the Doc). A quote in Duet's note isn't, with
+  or without a short go-ahead. Do the rest meanwhile.
 - **Name each item when you ask for one:** each file to delete, branch to push or
   PR to merge, so a short yes covers something definite.
-- **A short yes ("yes to all three") covers what the user was shown.** Act on it
-  when the message carries the question with its items, or when it answers a
-  question you sent yourself in this session.
-- **When the question is missing,** don't work out from notes what the yes meant.
-  Ask Duet to send the question the user was answering, item by item, with their
-  yes, and carry on with the rest. Ask the user again only when Duet has no such
-  question.
+- **A short yes to such a question ("yes to all three") covers what the user was
+  shown before it.** Act on it when the question with its items is attached and
+  came first, or when it answers a question you asked yourself in this session.
+  Duet also posts a line after the user's go, saying what it sends: that line tells
+  you what the go was about, and is never a question they answered. Without the
+  question, don't work out from notes what the yes meant: ask again, item by item,
+  as "The closing summary" says.
+- **When nothing of the user's is attached,** Duet's note is information: check it,
+  carry on with what the user already asked for, and ask before new work.
 - **When a permission check refuses something the user OK'd in Duet,** leave it
-  undone and ask for it in the done message, saying they need to OK it in this
-  session.
+  undone and ask for it in the closing summary, saying they need to OK it in this
+  session or on a card from Duet.
 
 ## Saving to the Doc
 
-- Save before the done message, so the result is there even when the message
-  doesn't arrive.
 - Change only the lines that settled: replace a line by quoting it, or insert
   under its heading. Other sessions and Duet write there too, so when an edit is
   refused because the line changed, read it again and keep both.
 - Write each item to be answered from the Doc alone, on a phone: what it is,
-  the options and what each means, the numbers, the date. Number the questions.
-- A due reminder sent in a done message stays in the Doc until the user or Duet
+  the options and what each means, the numbers, the date. A lone item or question
+  there is a plain paragraph; two or more are a numbered list.
+- A due reminder sent in a closing summary stays in the Doc until the user or Duet
   answers it, since a message can go unseen. One given in a reply to the user
   leaves as usual.
 - Keep a tab short enough to read in a minute. What only a builder needs goes
   to `agent/`, and a settled item leaves "Waits on the user".
 
-## The done message
+## The closing summary
 
-After the finishing steps and before the closing report, send the report to the
-channel with `SendMessage`, `to` the channel's session id.
+When the work is done, or stops on the user's answer, the summary goes in two
+places, every time, because Duet looks there and a message can fail to arrive. Not
+for progress, and not at the end of each turn. After the finishing steps, in this
+order:
 
-- **Send it when the work is done, or when it stops on the user's answer.** Not
-  for progress, and not at the end of each turn.
+1. **The project's tab,** under "Status": a paragraph that opens with "Done" or
+   "Needs your answer", the date and time, then what changed, what was checked and
+   what wasn't, and the PR's link, in a few lines. It replaces this session's
+   earlier one, and any older than a day once the status holds what still matters.
+   The questions go under "Waits on the user". Work that belongs to no one project
+   has both in the "Everything" tab, the summary right above "Waits on the user".
+2. **A message to the channel,** when the opening prompt gave its session id:
+   the whole report with `SendMessage`, `to` the newest id. This one is a bonus.
+3. **The end of this conversation:** the closing report, whole, as your last
+   message, even when it repeats the other two.
+
 - **The first line says which:** "Done: <what they will find changed>" or
-  "Needs your answer: <what about>". The rest is the closing report, complete
-  in itself: what changed, what was checked and what wasn't, the PR's link, and
-  the questions, numbered. Say when captures are in the session, since Duet may
-  not show them.
-- **"Delivery isn't confirmed" is the normal answer** to a message that
-  arrives: send it once.
-- **When it is refused** (such as "is not active"), Duet has replaced the
-  session behind that channel. The result is in the Doc, where Duet's own check
-  finds it, so send it nowhere else and say in the closing report that the
-  message was refused.
+  "Needs your answer: <what about>". The rest is complete in itself: what changed,
+  what was checked and what wasn't, the PR's link, and the questions.
+  Say when captures are in the session, since Duet may not show them.
+- **When the work came in a later message whose wrapper says not to reply,** skip
+  the message, in an interview for a new project too: the other two places are
+  enough.
+- **"Delivery isn't confirmed" is the normal answer** to a message that arrives:
+  send it once.
+- **When it is refused** (such as "is not active"), Duet has replaced the session
+  behind that channel. Send it nowhere else, and say so in the closing report.
 
 ## The daily tidy
 

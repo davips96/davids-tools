@@ -10,7 +10,8 @@ the notes Doc.
 
 An interview can last days, and Duet can replace the session behind the channel
 at any time. So whatever the user has to answer is in the tab before it is sent,
-where any Duet session finds it.
+where any Duet session finds it. When the message you answer says not to reply to
+its sender, the tab and the end of your turn stand in for each "send" below.
 
 **When the opening prompt says to carry on a project,** the tab, the draft intent
 and the proposal hold where it stands. Put your session's title in the tab's
@@ -38,7 +39,7 @@ status in place of the old one, and go on from the step it had reached.
    them. Tell the user's story in your words there: their quotes stay in the tab
    until you know whether the repo will be public, since git keeps what is
    committed.
-2. Put the questions in the tab, numbered, under "Waits on the user". While the
+2. Put the questions in the tab, numbered when there are several, under "Waits on the user". While the
    interview runs, the tab may be longer than a minute's read.
 3. Send them to the channel, "Needs your answer: <how many> questions about
    <project>", with the tab's name, and a line on what exists so far. Then end
