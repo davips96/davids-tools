@@ -41,7 +41,7 @@ or one the user asks. Take each "Skill idea" line:
 - **Let it wait** when one of those is missing. Say on the line what it waits for.
 - **Drop it** when it belongs to one project, after making sure that project has it.
 
-Put all you recommend in one numbered question under what waits on the user in
+Put all you recommend in one question under what waits on the user in
 the toolkit's notes, and in your closing report: what each skill would teach, what
 it is drawn from, and where it would have helped. On a no, take the line out of the
 queue and keep the user's words with their decisions, so it isn't recommended

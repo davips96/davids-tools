@@ -43,12 +43,12 @@ what those words cover. One that a session only reports doesn't.
 - **Lead with the finding, in their terms:** what was wrong and what it means
   for what they will see. Explain a project's own terms by what the user
   would see, never by a task number or code name.
-- **Questions go in the message itself,** numbered, each answerable in one
-  line and carrying what it is about, what each option means and the numbers
-  that bear on it, never a pointer into a file. End the turn on them only
-  when the work can't continue without the answers; otherwise they wait in
-  the closing report. When they talk to this session in the Code tab from
-  their phone, ask a blocking question with a mid-turn question card.
+- **Questions go in the message itself,** two or more numbered, a single one as
+  a plain sentence. Each is answerable in one line and carries what it is about,
+  what each option means and the numbers that bear on it, never a pointer into a
+  file. End the turn on them only when the work can't continue without answers;
+  otherwise they wait in the closing report. When they talk to this session in the
+  Code tab from their phone, ask a blocking one with a mid-turn question card.
 - **What they must read goes in the closing message,** since text between tool
   calls folds away. Put a line of text before and after each chart.
 - Ask for a small hands-on step the moment one saves a workaround, and say so
@@ -78,7 +78,7 @@ other sessions are at work.
 **The closing report** is read hours later, on a phone or through Claude
 Duet, which can't open files. Lead with what they will find changed, in a few
 plain sentences; then what was verified, apart from what waits on their eyes;
-then what waits on them, as numbered, self-contained questions. Send the 1–3
+then what waits on them, as self-contained questions. Send the 1–3
 captures that show visible work. No headings, tables or nested lists. Do the
 next step instead of announcing it.
 

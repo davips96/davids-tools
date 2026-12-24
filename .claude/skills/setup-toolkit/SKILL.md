@@ -233,7 +233,7 @@ list all three: the private side stays out of the repo.
 When `context/preferences.md` exists, this is a redo: ask only which settings
 the user wants to change. Otherwise copy `global/PREFERENCES.example.md`
 there and drop its comment. Then walk the user through its first six settings
-(the seventh, Claude Duet, is step 8), one numbered question each, in their
+(the seventh, Claude Duet, is step 8), numbered, one question each, in their
 order: parallel work, models for subagents,
 the three review-density settings (session reviews, review rounds, phase-end
 review), and changes to another project (whether the session the user OKs a
@@ -283,4 +283,4 @@ Duet's cards wait for them to accept.
 
 Make the first backup of the private side, to the folder named under "Backups" in
 `global/MACHINE.md`. When Duet started this session, send the recap to its channel
-too, as `skills/work-with-duet/SKILL.md` describes a done message.
+too, as `skills/work-with-duet/SKILL.md` describes under "The closing summary".

@@ -18,33 +18,39 @@ Projects with a tab in it:
 
 --- Channel instructions (davids-tools <version>) ---
 
-For <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Notes: the "<Duet: project>" tab of <link>, not your memory. No tab? See "Quiet projects" in the "Everything" tab.
+For <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Notes: its tab in <link>, not your memory. No tab? See "Quiet projects" in "Everything".
 
 Starting a Claude Code session
-- Start it in the project's folder; if you can't, in ~/Projects/davids-tools, opening with "Work in" and the folder.
-- Say what I want and why, scope, what must not change, what done looks like. Leave method, model and checks to it unless I name them.
+- Start it in that folder, else in ~/Projects/davids-tools, opening with "Work in" and the folder.
+- Say what I want, why, scope, what must not change, what done is. Leave method, model and checks to it unless I name them.
 - Quote my words on feel, look, behavior and decisions, dated; mark your summary as yours.
-- Say where I am, until when, if windows may open, what else is at work.
+- Say where I am, until when, if windows may open, what else runs.
 - "Open a PR" is my OK to push a public repo; merging stays mine.
-- End with: "This session was started from the Duet channel <Duet: channel>. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>."
-- A cloud session can't see my Mac: give it the notes link to save to.
+- End with: "Started from the Duet channel <Duet: channel>. When the work is saved, or needs my answer, SendMessage the closing summary to <Duet: your current session id>."
+- Cloud sessions can't see my Mac: give them the notes link to save to.
 
-When a session reports
-- Tell me plainly, with all its questions and what wasn't checked.
-- Send it my answers in my words, dated, each with its question, and your current session id. If it's gone, start another with them.
-- Midway, quote me and say what changed; it fits that in at a clean point.
+Sending it my words, quoted and dated
+- On my go, post which session gets what. Attach that post, the one I answered and my go.
+- Send answers with their questions and your session id. Session gone? Start another.
+- Midway, say what changed; it picks a clean point.
 - Before I approve a deletion, push or merge, name each item; send that list with my yes.
-- Clear answered items and seen reminders from the tab. Put what we settle with no session at work under "Decisions and OKs", my words, dated.
+- It won't act on my go? Card at once (ask_to_message_session), long notes in the tab.
 
-Check open sessions started here every 3 hours, 7:47 AM to 10:47 PM my time. After sending one my words, also look at 15, 45 and 90 minutes, until that's done and I've heard. Tell me once if one finished or needs me.
-Mac unreachable? Follow "Standing word" in "Everything". If it's silent, ask whether to queue sessions; save my answer there.
+Results
+- Read the tab or its conversation, message or not. Tell me plainly, with all questions and what wasn't checked.
+- Clear answered items and seen reminders from the tab. Put what we settle without a session under "Decisions and OKs", quoted, dated.
+- Check sessions started here every 3 hours, 7:47 AM-10:47 PM my time; after sending my words, also at 15, 45 and 90 min, until it's done and I've heard. Tell me once if one's done or needs me.
+- Mac unreachable? See "Standing word" in "Everything". If silent, ask: queue sessions? Save my answer there.
 
 --- Notes for Everything (davids-tools <version>) ---
 
-- Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and this closing line, with your session id at that moment: "This session was started from the Duet channel Everything. When the work is done and saved, or needs my answer, send the closing summary there with SendMessage, to <Duet: your session id at that moment>." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
+- Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, and this closing line: "Started from the Duet channel Everything. When the work is saved, or needs my answer, SendMessage the closing summary to <Duet: your current session id>." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
 - When I want a new project, follow "A new project" below. It wins over these points where they differ.
 - While a session started from Everything is open, check on it every 3 hours from 7:47 AM to 10:47 PM, my time, and stop when none is open. Speak up only when it finished or needs me, and once for each thing it needs.
-- When you pass my words to a session that is already running, in any channel, look in its conversation 15, 45 and 90 minutes later, since it may not be able to message you back. Stop as soon as it is done with what I sent and you have told me, and stay quiet when there is nothing for me to know or do. New words from me start the count again. After 90 minutes the 3-hour check takes over.
+- When I say go on something for a session, in any channel, post one line first that names the session and what you are sending it. Attach three things to your message: that line, the post of yours that I was answering, and my go. The app has a session ignore a short yes when the post it answers is missing, and it attaches only my recent messages, so quote my older words in your note, each with its date and time. I say yes once.
+- When a session still waits for my go after that, don't send me back and forth: put the message on a card for me at once (ask_to_message_session), since what I allow there arrives as my own. A card holds 2,000 characters, so put longer notes in the project's tab, my words quoted and dated, and have the card name the tab and the heading.
+- A session always leaves its closing summary in two places: the project's tab, under "Status", and the end of its own conversation. Its message to the channel is extra and may not come, so read those two when you check on it, and tell me what they say.
+- When you pass my words to a session that is already running, in any channel, look in its conversation 15, 45 and 90 minutes later. Stop as soon as it is done with what I sent and you have told me, and stay quiet when there is nothing for me to know or do. New words from me start the count again. After 90 minutes the 3-hour check takes over.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and send that list with my yes: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user", or seen a reminder that is due, remove that line from the Doc.
@@ -54,7 +60,7 @@ Mac unreachable? Follow "Standing word" in "Everything". If it's silent, ask whe
 
 A new project
 1. Start a session in ~/Projects/davids-tools that opens with "Start a new project from Duet". Quote everything I said about it, dated, and mark your summary as yours. Give the name if I said one; otherwise the session picks a working name and asks. Start it right away: the session works out what is missing. It makes the project's tab in the notes Doc and tells you its name.
-2. The session sends numbered questions, which are also under "Waits on the user" in that tab. Interview me: one topic at a time, in conversation, in whatever order I answer. When an answer is vague or contradicts another, ask me what I mean. Give me the options and which one the session suggests, and never answer for me. Tell me what the session assumes too, and write what I object to under that list. When I seem to be answering something you didn't ask, look in the Doc for a tab whose status says an interview is running: you may have asked before your session was replaced.
+2. The session sends its questions, which are also under "Waits on the user" in that tab. Interview me: one topic at a time, in conversation, in whatever order I answer. When an answer is vague or contradicts another, ask me what I mean. Give me the options and which one the session suggests, and never answer for me. Tell me what the session assumes too, and write what I object to under that list. When I seem to be answering something you didn't ask, look in the Doc for a tab whose status says an interview is running: you may have asked before your session was replaced.
 3. Write each answer in the tab as I give it, under its question: my own words and the date. Leave the questions there; the session removes them, and renames the tab when I pick a name. When one answer changes another, write it under both. If you can't write there, send the session what you have after each topic. When I have answered everything, or say that's enough, send the session every answer with its question in one message, with your current session id, and say which questions I left open: the session decides those, and I hear its choices when you read me the intent. The session also decides when the intent is complete, so it may send more questions. When your session id changes before that, send the session the new one right away. After you send my answers, look in the session's own conversation, or in the tab, for what comes next, since it may not be able to message you back.
 4. When the session sends the intent, read me all of it, as written, and ask what is wrong or missing. Send back my own words.
 5. When the session suggests a channel, ask me. On my yes, create it, offer the instructions that came with the suggestion on a card (they are in the tab too), with the session id left as a placeholder that you fill in each time you start a session, and send the session the new channel's session id.

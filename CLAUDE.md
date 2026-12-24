@@ -72,8 +72,8 @@ says what it is for and `agent/PLAN.md` where it stands.
 - For a change to `.gitignore`, `bin/personal-skills` or the hook,
   `bin/check-skills`.
 - For a change to the Duet side, `bin/check-duet`, and a session run with the
-  setting On in a scratch copy: it saves to a test Doc and its done message
-  arrives.
+  setting On in a scratch copy: it saves to a test Doc, ends on its closing
+  summary, and its message arrives.
 - `sh -n` on each changed shell script, and a run of the commands it
   changed (for `bin/machine-lock`, `help`, `status` and a short `run`).
 - The review skill, `.claude/skills/review/`, on every change: a

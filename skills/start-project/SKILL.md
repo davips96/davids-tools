@@ -37,8 +37,8 @@ concrete proposal instead of open questions:
 - what it changes or contradicts in `agent/INTENT.md`, and why (for a
   new project, what the intent would say);
 - the options, with your recommendation and why;
-- numbered questions, each standing on its own: what it is about, what
-  each option means, the numbers that bear on it.
+- the questions, numbered when there are several, each standing on its own:
+  what it is about, what each option means, the numbers that bear on it.
 
 Commit it and put the questions in your message too, since the user may
 read where the file can't be opened. When their opening is too thin to
