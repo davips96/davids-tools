@@ -76,10 +76,16 @@ git -C "$t/context" rm -rq skills/juggling-tricks && git -C "$t/context" commit 
 [ -L "$t/skills/juggling-tricks" ] && no "removed: its link goes" || ok "removed: its link goes"
 [ -L "$t/skills/theirs" ] && ok "a link the user made stays" || no "a link the user made stays"
 
+skill "$t/context/skills/unsaved one"
+case $(hook) in *"'unsaved one' has no history or backup"*) ok "a skill never committed: says so" ;; *) no "a skill never committed: says so" "$(hook)" ;; esac
+rm "$t/context/private-words.txt"; git -C "$t/context" commit -q -a -m "no words file"
+ps add "unsaved one" >/dev/null; loads "a name with a space, no words file" "unsaved one"; clean "a name with a space, no words file"
+is "no words file: made, with the name" "$(tail -n 1 "$t/context/private-words.txt")" "unsaved one"
 skill "$t/skills/stray"
-case $(hook) in *"'stray' has no history or backup"*"add stray"*) ok "a skill written straight into skills/: says so" ;; *) no "a skill written straight into skills/: says so" "$(hook)" ;; esac
+case $(hook) in *"'stray' has no history or backup"*"add 'stray'"*) ok "a skill written straight into skills/: says so" ;; *) no "a skill written straight into skills/: says so" "$(hook)" ;; esac
 ps add stray >/dev/null; loads "stray, added" stray; clean "stray, added"
 skill "$t/context/skills/start-project"
+case $(ps) in *"no history"*) no "a name the toolkit has: one line only" "$(ps)" ;; esac
 case $(ps) in *"'start-project' doesn't load"*) ok "a name the toolkit has: says so" ;; *) no "a name the toolkit has: says so" "$(ps)" ;; esac
 ps add start-project >/dev/null && no "a name the toolkit has: refused" || ok "a name the toolkit has: refused"
 [ -L "$t/skills/start-project" ] && no "the toolkit's own stays" || ok "the toolkit's own stays"
@@ -102,6 +108,24 @@ checkout untracked before
 skill "$t/skills/mine-untracked"; hook >/dev/null
 is "update, skill neither ignored nor committed: updated" "$(git -C "$t" rev-parse HEAD)" "$(git -C "$t" rev-parse origin/main)"
 moved "update, neither ignored nor committed" mine-untracked
+
+# Updates that the user's own skills hold back, freed as the top of CHANGES.md says.
+updated() { is "$1: updated" "$(git -C "$t" rev-parse HEAD)" "$(git -C "$t" rev-parse origin/main)"; }
+checkout edited before
+skill "$t/skills/mine-edited"; echo 'skills/mine-edited/' >>"$t/.gitignore"
+case $(hook) in *"uncommitted changes"*"git show origin/main:CHANGES.md"*) ok "held back by an edit: says how to free it" ;; *) no "held back by an edit: says how to free it" "$(hook)" ;; esac
+git -C "$t" checkout -q -- .gitignore; hook >/dev/null
+updated "freed from an edit"; moved "freed from an edit" mine-edited
+checkout committed before
+skill "$t/skills/mine-committed"; echo 'skills/mine-named/' >>"$t/.gitignore"
+git -C "$t" add . && git -C "$t" commit -q -m mine
+skill "$t/skills/mine-named"; echo x >"$t/skills/mine-committed/untracked"
+case $(hook) in *diverged*"git show origin/main:CHANGES.md"*) ok "held back by a commit: says how to free it" ;; *) no "held back by a commit: says how to free it" "$(hook)" ;; esac
+git -C "$t" branch before-update && git -C "$t" reset -q --hard origin/main &&
+  git -C "$t" restore --source=before-update --worktree -- skills/mine-committed
+updated "freed from a commit"
+moved "freed from a commit" mine-committed; moved "freed from a commit, named in .gitignore" mine-named
+is "freed from a commit: the untracked file came along" "$(cat "$t/context/skills/mine-committed/untracked")" x
 
 # The toolkit starts shipping a skill whose name a user's link has.
 checkout taken main

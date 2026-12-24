@@ -74,8 +74,10 @@ something works differently; patch: fixes and wording), and
 `CHANGES.md` says what each one means for you. The same hook compares it
 with the version you last heard about, and the first session it tells about
 a new one tells you what changed. A copy from before 1.1.0 has no hook yet: ask
-any session to "pull davids-tools, then do what its `CHANGES.md` says". The same
-goes for a copy that stopped updating because you added skills of your own to it.
+any session to "pull davids-tools, then do what its `CHANGES.md` says". When a
+copy stopped updating, for example because you added skills of your own to it, ask
+any session: "free my davids-tools checkout as `git show origin/main:CHANGES.md`
+says after a `git fetch`, keeping my skills".
 
 **The global file holds 200 lines at most,** the size Anthropic advises, since
 every session loads it and follows a short file better than a long one. What

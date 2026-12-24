@@ -19,13 +19,31 @@ Note the version they were on before any step runs, since a step may rewrite
 the line: the line's version, or the version of the entry its ID names, or
 none when the index is missing.
 
+**When the checkout can't update** (the sync line says "uncommitted changes" or
+"diverged"), its own copy of this file is old: run `git fetch origin` and go by
+`git show origin/main:CHANGES.md`. Free the checkout before any entry's steps.
+Look at `git status`, `git diff` and `git log -p origin/main..main`:
+
+- An edit to `.gitignore` that only names the user's own skills: undo it with
+  `git checkout -- .gitignore`. Since 1.10.0 git ignores every skill that isn't
+  the toolkit's.
+- Commits that only add skills of theirs, or name them in `.gitignore`: with
+  nothing else uncommitted, run `git branch before-update`, then
+  `git reset --hard origin/main`, then for each skill folder in that branch that
+  `origin/main` doesn't have, `git restore --source=before-update --worktree --
+  skills/<name>`. The skills are back, now ignored, and the 1.10.0 steps give them
+  their home. Keep the branch until the user OKs deleting it.
+- Anything else: leave it, and tell the user what holds the update back.
+
+Then run `~/Projects/davids-tools/hooks/sync-toolkit.sh`.
+
 **Doing them.** Read `global/CLAUDE.md` again first, since it replaces the copy
 this session loaded before the pull. Ask the questions of every new entry
 together, once. Do the entries' steps, oldest first; an update changes no
 tracked file here. Set the line to `Toolkit version seen: <top version>`, commit
 it in `context/`, and make the backup. When the lessons queue holds skill ideas,
-weigh them, as the `personal-skills` skill says. Then tell the user what changed in their
-terms: the version they were on, the one they are on now, and what the bump
+weigh them, as the `personal-skills` skill says. Then tell the user what changed
+in their terms: the version they were on, the one they are on now, and what the bump
 means for them, with several entries merged into one short message. With "Claude
 Duet" On, that message also goes to the channel that started the session.
 
@@ -69,27 +87,14 @@ had no versions before 1.0.0, the first release with this file.
 
 **Steps,** each skipped when already done:
 
-1. When the checkout can't update because of the user's own skills, free it first,
-   keeping every skill. Look at `git status`, `git diff` and
-   `git log origin/main..main`:
-   - an edit to `.gitignore` that only names their skills: undo it with
-     `git checkout -- .gitignore`. The new one ignores every skill that isn't the
-     toolkit's;
-   - commits of theirs that only add skills: `git branch before-1.10.0`, copy
-     each skill's folder to `context/skills/`, and see that the copies match
-     (`diff -r`). Then `git reset --hard origin/main`, with nothing else
-     uncommitted. The branch keeps the commits; leave it until the user OKs
-     deleting it;
-   - anything else: leave it, and tell the user what holds the update back.
-   Then run `~/Projects/davids-tools/hooks/sync-toolkit.sh`.
-2. Take in each skill of theirs: every one a "Toolkit skills" line names when you
-   run `~/Projects/davids-tools/bin/personal-skills`, and every one that step 1
-   copied to `context/skills/`. For each, run
+1. Take in each skill of theirs that a "Toolkit skills" line names when you run
+   `~/Projects/davids-tools/bin/personal-skills`: run
    `~/Projects/davids-tools/bin/personal-skills add <name>`, which moves it to
-   `context/skills/`, commits it there and links it back.
-3. In `context/README.md`, add the `skills/` line from
+   `context/skills/`, commits it there and links it back. Go on until the first
+   command says nothing.
+2. In `context/README.md`, add the `skills/` line from
    `global/CONTEXT.example.md` to the index.
-4. When Claude Duet is On, hand Duet its texts again
+3. When Claude Duet is On, hand Duet its texts again
    (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"). Skip it when
    the "Everything" tab already has the line about the 1.10.0 cards, or the
    toolkit's tab says they are in place.

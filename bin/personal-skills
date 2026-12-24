@@ -11,13 +11,14 @@
 # With no argument, it makes the missing links and removes those whose skill is
 # gone. It says nothing unless something needs a session: a skill that lies in
 # skills/ itself, with no history or backup, or one that can't load because
-# another skill has its name. The SessionStart hook runs it.
+# another skill has its name. A skill in context/skills/ that was never committed
+# counts as one with no backup. The SessionStart hook runs it.
 #
 # "add <name>" takes a skill in, from skills/<name> or already written in
 # context/skills/<name>: it moves it there, commits it in context/, links it, and
-# adds its name to context/private-words.txt, so bin/check-public keeps the name
-# out of the public repo. A name the toolkit's own files already use is an
-# everyday word and isn't added. Safe to run again.
+# adds its name to context/private-words.txt, made when missing, so
+# bin/check-public keeps the name out of the public repo. A name the toolkit's own
+# files already use is an everyday word and isn't added. Safe to run again.
 #
 # Exit status: 0 when done, 1 when a skill couldn't be added, 2 on wrong usage.
 #
@@ -28,8 +29,10 @@ cd "$TOOLKIT" 2>/dev/null || { echo "personal-skills: no checkout at $TOOLKIT." 
 
 tracked() { [ -n "$(git ls-files -- "skills/$1" | head -n 1)" ]; }
 say() { echo "Toolkit skills: $*"; }
+unsaved() { say "the user's skill '$1' has no history or backup yet. Run $TOOLKIT/bin/personal-skills add '$1'"; }
 die() { echo "personal-skills: $*" >&2; exit 1; }
 
+# link_all <name>: "add" is about to commit that one, so don't call it unsaved.
 link_all() {
   for dir in context/skills/*/; do
     [ -f "$dir/SKILL.md" ] || continue
@@ -45,13 +48,15 @@ link_all() {
       # -n: when another session has just made the link, don't follow it.
       ln -sn "../context/skills/$name" "skills/$name" 2>/dev/null
     fi
+    [ "$(readlink "skills/$name")" != "../context/skills/$name" ] || [ "$name" = "$1" ] ||
+      [ -n "$(git -C context ls-files -- "skills/$name" | head -n 1)" ] || unsaved "$name"
   done
   for path in skills/*; do
     name=$(basename "$path")
     if [ -L "$path" ]; then
-      case $(readlink "$path") in ../context/skills/*) [ -e "$path" ] || rm -f "$path" ;; esac
+      case $(readlink "$path") in ../context/skills/*) [ -f "$path/SKILL.md" ] || rm -f "$path" ;; esac
     elif [ -f "$path/SKILL.md" ] && ! tracked "$name" && [ ! -e "context/skills/$name" ]; then
-      say "the user's skill '$name' has no history or backup yet. Run $TOOLKIT/bin/personal-skills add $name"
+      unsaved "$name"
     fi
   done
 }
@@ -75,13 +80,13 @@ add() {
   fi
   set -- "skills/$own"
   words=context/private-words.txt
-  if [ -f "$words" ] && ! grep -qixF -e "$own" "$words" &&
-    ! git grep -qiwF -e "$own" HEAD -- . ':!LICENSE'; then
+  [ -f "$words" ] || echo "# What must stay out of the public toolkit repo, one per line." >"$words"
+  if ! grep -qixF -e "$own" "$words" && ! git grep -qiwF -e "$own" HEAD -- . ':!LICENSE'; then
     [ -z "$(tail -c 1 "$words")" ] || echo >>"$words"
     echo "$own" >>"$words"
-    set -- "$@" private-words.txt
   fi
-  link_all
+  [ -z "$(git -C context status --porcelain -- private-words.txt)" ] || set -- "$@" private-words.txt
+  link_all "$own"
   git -C context add -- "$@" || die "couldn't add $home to git."
   git -C context diff --cached --quiet -- "$@" ||
     git -C context commit -q -m "Personal skill: $own" -- "$@" || die "couldn't commit $home."

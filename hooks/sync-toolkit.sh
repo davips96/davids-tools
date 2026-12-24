@@ -72,17 +72,18 @@ export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5"
 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 fetch --quiet origin main 2>/dev/null </dev/null ||
   say "couldn't reach origin (offline?), so $TOOLKIT stays on the local version."
 
+free="To free it, see \"When the checkout can't update\" in: git show origin/main:CHANGES.md"
 old=$(git rev-parse HEAD)
 new=$(git rev-parse origin/main)
 [ "$old" = "$new" ] && done_
 # Ahead of origin with nothing new there: nothing to bring in.
 git merge-base --is-ancestor "$new" "$old" && done_
 git merge-base --is-ancestor "$old" "$new" ||
-  say "$TOOLKIT main has commits that origin/main lacks and the two have diverged, so it was not updated."
+  say "$TOOLKIT main has commits that origin/main lacks and the two have diverged, so it was not updated. $free"
 
 behind=$(git rev-list --count "$old..$new")
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  say "$TOOLKIT has uncommitted changes, so it stays $behind commit(s) behind origin/main."
+  say "$TOOLKIT has uncommitted changes, so it stays $behind commit(s) behind origin/main. $free"
 fi
 # A merge replaces git-ignored files without asking, and the private ones
 # (the profile, machine notes, context/) have no history to restore from.

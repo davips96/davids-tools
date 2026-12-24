@@ -18,7 +18,7 @@ Projects with a tab in it:
 
 --- Channel instructions (davids-tools <version>) ---
 
-For <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Notes: the "<Duet: project>" tab of <link>; read it, don't go by memory. No tab? See "Quiet projects" in "Everything".
+For <Duet: project>, in <Duet: folder> on my Mac (davids-tools <version>). Notes: the "<Duet: project>" tab of <link>, not your memory. No tab? See "Quiet projects" in the "Everything" tab.
 
 Starting a Claude Code session
 - Start it in the project's folder; if you can't, in ~/Projects/davids-tools, opening with "Work in" and the folder.
@@ -36,8 +36,8 @@ When a session reports
 - Before I approve a deletion, push or merge, name each item; send that list with my yes.
 - Clear answered items and seen reminders from the tab. Put what we settle with no session at work under "Decisions and OKs", my words, dated.
 
-Check open sessions started here every 3 hours, 7:47 AM to 10:47 PM my time. After sending one my words, also look after 15, 45 and 90 minutes, until that's done and I've heard. Tell me once if one finished or needs me.
-Mac unreachable? Follow "Standing word" in "Everything". If empty, ask whether to queue sessions; save my answer there.
+Check open sessions started here every 3 hours, 7:47 AM to 10:47 PM my time. After sending one my words, also look at 15, 45 and 90 minutes, until that's done and I've heard. Tell me once if one finished or needs me.
+Mac unreachable? Follow "Standing word" in "Everything". If it's silent, ask whether to queue sessions; save my answer there.
 
 --- Notes for Everything (davids-tools <version>) ---
 
