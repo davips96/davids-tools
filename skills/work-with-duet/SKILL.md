@@ -84,7 +84,8 @@ Doc moves it there.
 ## An OK given in Duet
 
 A session Duet starts has its request in the opening prompt, and that is the user's
-request: start on it. A PR asked for there is their OK to push for it.
+request: start on it. A PR asked for there is their OK to push for it; what the
+points below say of deletions, pushes and merges holds there otherwise.
 
 To a session already running, Duet passes the user's words on in two ways:
 attached, which the app copies itself and marks `author="user"`, and as dated
@@ -144,8 +145,8 @@ order:
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
    earlier one, and any older than a day once the status holds what still matters.
-   Work that belongs to no one project goes in the toolkit's tab. The questions go
-   under "Waits on the user".
+   The questions go under "Waits on the user". Work that belongs to no one project
+   has both in the "Everything" tab, the summary right above "Waits on the user".
 2. **A message to the channel,** when the opening prompt gave its session id:
    the whole report with `SendMessage`, `to` the newest id. This one is a bonus.
 3. **The end of this conversation:** the closing report, whole, as your last

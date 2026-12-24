@@ -10,7 +10,8 @@ the notes Doc.
 
 An interview can last days, and Duet can replace the session behind the channel
 at any time. So whatever the user has to answer is in the tab before it is sent,
-where any Duet session finds it.
+where any Duet session finds it. When the message you answer says not to reply to
+its sender, the tab and the end of your turn stand in for each "send" below.
 
 **When the opening prompt says to carry on a project,** the tab, the draft intent
 and the proposal hold where it stands. Put your session's title in the tab's
