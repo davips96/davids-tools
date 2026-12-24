@@ -29,7 +29,7 @@ Each fact has one home. Before saving one, ask who needs it:
 | What it takes to build the project: intent, plan, the user's reports, how to check it, results a later session would redo | the project's `agent/` files and `CLAUDE.md` |
 | Status in a few lines, what waits on the user, their decisions and OKs, reminders | the project's tab in the Doc |
 | The standing word, where the user is, and what belongs to no one project | the Doc's "Everything" tab |
-| Profile, machine notes, usage preferences, private words, logs, reviews of the setup | the Mac: `USER.md`, `MACHINE.md` and `context/` |
+| Profile, machine notes, usage preferences, the user's own skills, private words, logs, reviews of the setup | the Mac: `USER.md`, `MACHINE.md` and `context/` |
 
 - **When the global file or a skill names an old place,** use the new one: a
   project's file in `context/projects/` is that project's tab, `now.md` and

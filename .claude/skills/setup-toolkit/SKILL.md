@@ -81,8 +81,16 @@ In a few short paragraphs, in conversation, from `README.md`:
     the session working there keeps current, and an index,
     `context/README.md`, saying what lives where. Its `standing.md`
     holds their standing OKs, which change only when they say so;
+  - their own skills are in `context/skills/`, private to them and loaded in
+    every project;
   - each project's `agent/` holds that project's intent, plan and their
     reports; the intent changes only with their agreement.
+- **Their own skills:** what one project teaches can help the next, such as a
+  way to check an animation or to write in their voice. They can ask any
+  session to "make this a skill of mine". Sessions also note ideas in the
+  toolkit's notes without interrupting them; a session working on the toolkit
+  weighs those across projects and recommends the good ones, and the user decides.
+  A skill stays private until they choose to share it.
 - **Usage preferences:** how much of their Claude Code usage sessions
   spend on subagents and reviews is theirs to set, in step 7 below.
 - **Claude Duet:** by default the toolkit works from Claude Code alone. When
@@ -161,16 +169,14 @@ Only when step 1 found a real `~/.claude/CLAUDE.md` or `~/.claude/skills`:
   machine to `global/MACHINE.md`, and rules about working that they want
   to keep to a "## Their own rules" section at the end of the profile,
   where they win over the global file. Show them the sort before writing.
-- Move each skill folder from the old `~/.claude/skills` into the repo's
-  `skills/`, unless the repo already has one of that name; ask about each
-  clash.
+- Copy each skill folder from the old `~/.claude/skills` into
+  `context/skills/` in the repo (`mkdir -p` it), where their own skills live.
+  When the toolkit has one of that name, ask what to call theirs, and rename
+  the folder and the `name` in its `SKILL.md`.
 - Moving or replacing files outside the repo needs the user's yes. Ask
   once, naming each path, then move the old ones aside rather than delete
   them: `~/.claude/CLAUDE.md.before-toolkit` and
   `~/.claude/skills.before-toolkit`.
-
-Their own skills in the repo's `skills/` are tracked by its git. When they
-are private, add them to `.gitignore` and say so.
 
 ## 6. Make the links
 
@@ -196,6 +202,9 @@ arrived. Write `context/now.md` and `context/standing.md` as the index
 describes them, each a heading and a line saying what it holds, and
 commit the three in `context/`.
 
+When `context/skills/` holds skills from step 5, take each one in, which commits
+and links it: `~/Projects/davids-tools/bin/personal-skills add <name>`.
+
 Then ask what must never reach the public repo: their name and handles,
 their project names, anything else. Write each on its own line in
 `context/private-words.txt` and commit it;
@@ -213,7 +222,8 @@ itself once, leaving the user's other settings as they are:
 ~/Projects/davids-tools/hooks/install.sh
 ```
 
-Check the links with `ls -la ~/.claude` and the hook with `jq .hooks
+Check the links with `ls -la ~/.claude`, and `ls -la ~/.claude/skills/` when
+they have skills of their own, and the hook with `jq .hooks
 ~/.claude/settings.json`. Then `git -C ~/Projects/davids-tools
 check-ignore global/USER.md global/MACHINE.md context/README.md` must
 list all three: the private side stays out of the repo.

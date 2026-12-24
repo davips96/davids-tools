@@ -39,7 +39,7 @@ send one closing message: the report first, the news after it.
      those due by date, now or past, and those waiting on an event
      (such as "next time they work on X");
    - the toolkit's lessons queue, for how many lessons wait to be folded
-     in.
+     in, and how many skill ideas to be weighed.
 3. **For a question about one project,** read that project's file alone,
    plus any reminder that names it, and answer in the same shape for that
    one project.
@@ -85,7 +85,7 @@ In the closing message, in the user's terms, in this order:
    project.
 5. **Folded lines,** one short line each, only when there are some:
    dormant projects by name; toolkit lessons waiting, with how many are
-   on trial or need nothing; reminders with no date or waiting on an
+   on trial or need nothing, and skill ideas waiting, by number; reminders with no date or waiting on an
    event, a few words each.
 6. **One closing line of stale notes:** each note found out of date or
    contradicting another, by project and a few words, marking the ones

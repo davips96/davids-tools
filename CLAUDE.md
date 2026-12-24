@@ -5,18 +5,19 @@ global file (`global/CLAUDE.md`, linked as `~/.claude/CLAUDE.md`), the
 skills (`skills/`, linked as `~/.claude/skills`, plus
 `.claude/skills/setup-toolkit/` and `.claude/skills/review/` for this
 repo alone), the SessionStart
-hook (`hooks/`), the tools (`bin/machine-lock`, `bin/check-public`), the
-texts for Claude Duet (`duet/handover.md`) and `CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
+hook (`hooks/`), the tools (`bin/machine-lock`, `bin/personal-skills` and the
+checks), the texts for Claude Duet (`duet/handover.md`) and `CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
 says what it is for and `agent/PLAN.md` where it stands.
 
 ## Public, with a private side
 
 - **The repo is public.** Tracked files never name the user, their
-  handles or their projects: say "the user" and "a project". Claude Duet,
+  handles, their projects or their own skills: say "the user" and "a project". Claude Duet,
   the product, can be named.
 - **The private side is git-ignored and lives in the main checkout
   only:** `global/USER.md` (the profile), `global/MACHINE.md` (machine
-  notes) and `context/` (the sessions' notes, its own private git repo).
+  notes) and `context/` (the sessions' notes and the user's own skills, its own
+  private git repo).
   Read it for evidence; never copy its names or quotes into tracked files.
 
 ## Changing it
@@ -31,8 +32,11 @@ says what it is for and `agent/PLAN.md` where it stands.
   situation. Describe the shape wanted, not a count, and reduce output by
   naming where each kind goes. The story of an incident goes in the commit.
 - **The lessons queue** in `context/projects/davids-tools.md` holds the
-  lessons other projects found; fold them in here. Tidying `context/` across
-  projects is this repo's work too.
+  lessons other projects found; fold them in here, and weigh its "Skill idea"
+  lines as the `personal-skills` skill says. Tidying `context/` across projects is
+  this repo's work too.
+- **A new skill of the toolkit's** needs its line in `.gitignore`, which hides
+  everything else in `skills/`, and its row in `README.md`.
 - **With the "Claude Duet" setting Off, nothing about Duet reaches a
   session** beyond one line in the global file: the rest is in
   `work-with-duet`, which loads when the hook says the setting is On.
@@ -65,6 +69,8 @@ says what it is for and `agent/PLAN.md` where it stands.
 ## Checking it
 
 - `bin/check-public` (above).
+- For a change to `.gitignore`, `bin/personal-skills` or the hook,
+  `bin/check-skills`.
 - For a change to the Duet side, `bin/check-duet`, and a session run with the
   setting On in a scratch copy: it saves to a test Doc and its done message
   arrives.

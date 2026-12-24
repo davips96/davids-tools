@@ -150,6 +150,12 @@ same commit, remove the draft mark, and commit.
   a way to run, see and capture the product. A windowed capture gives each
   frame a deadline and fails with a message, since some engines stop drawing
   while their window is covered.
+- **The user's own skills:** read the descriptions in
+  `~/Projects/davids-tools/context/skills/` and pick the ones that fit what this
+  project will do, for a new feature or rework too. Name each in the project's
+  `CLAUDE.md` with the work it is for, so every session and subagent there loads
+  it, and tell the user which you picked. On a public repo, name them in the
+  project's file in `context/` instead, since the skills are private.
 - **Record the project in `context/`** with where the plan starts: write
   its file where the context index (`~/Projects/davids-tools/context/README.md`)
   says project files live, so the status report finds it.

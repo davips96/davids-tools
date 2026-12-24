@@ -10,11 +10,14 @@
 # session to load the skill for it, with the notes Doc's link; the first
 # session of each day also hears that the daily tidy is its to do. Claude Code
 # passes a hook its event on stdin, so a run by hand never claims the tidy.
+# It links the user's own skills (bin/personal-skills), which speaks up only
+# when one of them needs something.
 # With the argument "duet" it gives the Claude Duet line and syncs nothing, for
 # a session whose context was cleared or compacted (install.sh duet).
 # Otherwise it says nothing. It always exits 0, so it never holds a session up.
 
 TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
+here=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
 
 # The top CHANGES.md heading's version, or the short commit before versions.
 version() {
@@ -52,7 +55,8 @@ duet() {
   fi
   echo "Toolkit: Claude Duet is on. Load the work-with-duet skill before the first step. Notes Doc: ${doc:-no link in context/preferences.md yet}.$tidy"
 }
-done_() { news; duet; exit 0; }
+own_skills() { DAVIDS_TOOLS="$TOOLKIT" "$here/../bin/personal-skills" 2>/dev/null </dev/null; }
+done_() { news; own_skills; duet; exit 0; }
 say() { echo "Toolkit sync: $*"; done_; }
 
 cd "$TOOLKIT" 2>/dev/null || { echo "Toolkit sync: no checkout at $TOOLKIT, nothing synced."; exit 0; }

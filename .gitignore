@@ -7,5 +7,14 @@ global/USER.md
 global/MACHINE.md
 context/
 projects/
-# The user's own skills that stay private.
-skills/frontend-design/
+# Only the toolkit's own skills are listed, so a user's own skill, its name
+# included, never shows up here. Theirs live in context/skills/, and
+# bin/personal-skills links them into skills/.
+skills/*
+!skills/finish-session/
+!skills/manage-subagents/
+!skills/personal-skills/
+!skills/start-project/
+!skills/tech-debt-pass/
+!skills/what-waits-on-me/
+!skills/work-with-duet/

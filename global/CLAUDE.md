@@ -1,8 +1,8 @@
 # Working with the user
 
 For every project; a project's own `CLAUDE.md` adds to it and wins where they
-differ. `global/`, `context/` and `bin/` below are in
-`~/Projects/davids-tools/`. The user's profile loads here and wins over this:
+differ. `global/`, `context/`, `bin/` and `hooks/` below are
+in `~/Projects/davids-tools/`. The user's profile loads here and wins over this:
 
 @~/Projects/davids-tools/global/USER.md
 
@@ -27,8 +27,7 @@ differ. `global/`, `context/` and `bin/` below are in
   skill.
 - **Pushing, opening PRs and merging to main on public repos,** and
   rewriting pushed history on any repo.
-- **Installing anything not already on the machine.** Set it aside and carry
-  on.
+- **Installing anything not already on the machine.** Set it aside, carry on.
 
 The rest is yours: pushing, PRs and merging on private or local-only repos,
 and deleting files git can bring back. Run a merge as a plain, visible
@@ -128,8 +127,8 @@ always run on Opus. A departure the user states holds for that task.
 
 - **`context/`, a private git repo, holds what the tools can't give back:**
   the user's words, quoted and dated; what waits on them, answerable from the
-  file alone; results a later session would redo; dated reminders. Its
-  `README.md` is the index; with none, run the toolkit's `hooks/sync-toolkit.sh`.
+  file alone; results a later session would redo; dated reminders; their own
+  skills. Its `README.md` is the index; with none, run `hooks/sync-toolkit.sh`.
 - **Read your project's file at the start,** and record things as they
   settle, replacing old status and waits lines, never the user's words.
   Sessions share the repo, so change only the lines that settled, and commit
@@ -161,8 +160,7 @@ and check it.
 - **Build, check, review.** Each task passes the project's checks, then a
   reviewer subagent with the project's review skill, for the rounds the
   user's settings allow. Fix what its bar calls important, or say with
-  evidence why a finding is wrong. Fix one that keeps coming back at its
-  source.
+  evidence why it is wrong. Fix one that keeps coming back at its source.
 - **A phase of code ends with `/code-review high <base>..HEAD`** when that
   setting is on; the reviewer labels its findings against the bar.
 - **On an intent conflict,** set that work aside in the plan, carry on with
@@ -198,3 +196,5 @@ and check it.
   skill, this file when every session needs it, the profile when about the
   user. This file and the toolkit's skills change only from a session in its
   repo; elsewhere, queue the lesson in `context/projects/davids-tools.md`.
+- A method that other projects could reuse goes in that queue too, as a "Skill
+  idea" (the `personal-skills` skill), without offering it to the user.

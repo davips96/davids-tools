@@ -38,7 +38,10 @@ tried in scratch copies; Duet's own part is untried.
 Phase 13 (1.9.0) starts a new project from a conversation with Duet, and fits
 Duet's channel instructions into what a channel holds.
 
-Next: the user's first tries, listed in Phases 5, 9, 10, 11, 12 and 13. Otherwise
+Phase 14 (1.10.0) gives users skills of their own, private and loaded in every
+project, and has Duet follow up after it passes the user's words to a session.
+
+Next: the user's first tries, listed in Phases 5, 9, 10, 11, 12, 13 and 14. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -353,6 +356,26 @@ questions; Duet interviews them, reads the intent back and offers a channel.
 - [ ] Exercised on real work (written, not yet tried): Duet interviews the user,
   saves the answers, creates the channel; a session started in the toolkit's
   folder works in a project whose folder isn't added for Remote Control yet.
+
+## Phase 14: the user's own skills, and Duet's follow-ups (1.10.0)
+
+What projects teach becomes skills the user reuses, personal and private like the
+usage preferences, for every user of the toolkit.
+
+- [x] Their home is `context/skills/`, with its history and backup.
+  `bin/personal-skills` links them into `skills/` and takes new ones in; the
+  SessionStart hook runs it.
+- [x] `.gitignore` lists the toolkit's own skills and hides the rest, names
+  included. `bin/check-skills` checks that, the links, the backup and an update from
+  a version where a user's skill was a folder in `skills/`.
+  Note: a session loads a skill through both links, seen in the list a real
+  session gives of its skills when it starts in another folder.
+- [x] `personal-skills`: sessions queue ideas in the lessons queue, toolkit work and
+  updates weigh them, the user decides; making, changing, removing and sharing one.
+- [x] Setup, `start-project` and the update steps cover them.
+- [x] Duet looks 15, 45 and 90 minutes after passing on the user's words.
+- [ ] Exercised on real work (written, not yet tried): the first idea queued, weighed
+  and made into a skill; a project started with one that fits; Duet's follow-ups.
 
 ## Later
 

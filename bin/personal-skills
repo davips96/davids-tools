@@ -1,0 +1,99 @@
+#!/bin/sh
+# personal-skills: makes the user's own skills load in every project.
+#
+#   ~/Projects/davids-tools/bin/personal-skills
+#   ~/Projects/davids-tools/bin/personal-skills add <name>
+#
+# The user's own skills live in context/skills/<name>/, so they are private and
+# have the history and the backup of the context repo. ~/.claude/skills points at
+# the toolkit's skills/, so each one needs a link there, which git ignores.
+#
+# With no argument, it makes the missing links and removes those whose skill is
+# gone. It says nothing unless something needs a session: a skill that lies in
+# skills/ itself, with no history or backup, or one that can't load because
+# another skill has its name. The SessionStart hook runs it.
+#
+# "add <name>" takes a skill in, from skills/<name> or already written in
+# context/skills/<name>: it moves it there, commits it in context/, links it, and
+# adds its name to context/private-words.txt, so bin/check-public keeps the name
+# out of the public repo. A name the toolkit's own files already use is an
+# everyday word and isn't added. Safe to run again.
+#
+# Exit status: 0 when done, 1 when a skill couldn't be added, 2 on wrong usage.
+#
+# DAVIDS_TOOLS=<path> works on another checkout, for tests.
+
+TOOLKIT="${DAVIDS_TOOLS:-$HOME/Projects/davids-tools}"
+cd "$TOOLKIT" 2>/dev/null || { echo "personal-skills: no checkout at $TOOLKIT." >&2; exit 1; }
+
+tracked() { [ -n "$(git ls-files -- "skills/$1" | head -n 1)" ]; }
+say() { echo "Toolkit skills: $*"; }
+die() { echo "personal-skills: $*" >&2; exit 1; }
+
+link_all() {
+  for dir in context/skills/*/; do
+    [ -f "$dir/SKILL.md" ] || continue
+    name=$(basename "$dir")
+    if [ -L "skills/$name" ]; then
+      [ "$(readlink "skills/$name")" = "../context/skills/$name" ] ||
+        say "the user's skill '$name' doesn't load, because skills/$name links somewhere else."
+    elif tracked "$name"; then
+      say "the user's skill '$name' doesn't load, because the toolkit has one of that name. Offer to rename theirs, in context/skills/."
+    elif [ -e "skills/$name" ]; then
+      say "the skill '$name' is both in skills/ and in context/skills/. Compare the two and keep one, in context/skills/."
+    else
+      # -n: when another session has just made the link, don't follow it.
+      ln -sn "../context/skills/$name" "skills/$name" 2>/dev/null
+    fi
+  done
+  for path in skills/*; do
+    name=$(basename "$path")
+    if [ -L "$path" ]; then
+      case $(readlink "$path") in ../context/skills/*) [ -e "$path" ] || rm -f "$path" ;; esac
+    elif [ -f "$path/SKILL.md" ] && ! tracked "$name" && [ ! -e "context/skills/$name" ]; then
+      say "the user's skill '$name' has no history or backup yet. Run $TOOLKIT/bin/personal-skills add $name"
+    fi
+  done
+}
+
+add() {
+  own=$1 home="context/skills/$1"
+  git -C context rev-parse --git-dir >/dev/null 2>&1 && [ -d context/.git ] ||
+    die "context/ isn't a git repo yet; setup-toolkit makes it."
+  tracked "$own" && die "the toolkit has a skill named '$own'; give the user's another name."
+  from=$home
+  if [ -d "skills/$own" ] && [ ! -L "skills/$own" ]; then
+    [ -e "$home" ] && die "'$own' is both in skills/ and in context/skills/; compare the two and keep one, in context/skills/."
+    from="skills/$own"
+  fi
+  [ -f "$from/SKILL.md" ] || die "no SKILL.md in $TOOLKIT/$from."
+  # git would record a repo inside the repo as a bare pointer, without its files.
+  [ -z "$(find "$from" -name .git | head -n 1)" ] ||
+    die "$TOOLKIT/$from holds a git repo of its own, which the backup would miss; move its .git out first."
+  if [ "$from" != "$home" ]; then
+    mkdir -p context/skills && mv "$from" "$home" || die "couldn't move $from to $home."
+  fi
+  set -- "skills/$own"
+  words=context/private-words.txt
+  if [ -f "$words" ] && ! grep -qixF -e "$own" "$words" &&
+    ! git grep -qiwF -e "$own" HEAD -- . ':!LICENSE'; then
+    [ -z "$(tail -c 1 "$words")" ] || echo >>"$words"
+    echo "$own" >>"$words"
+    set -- "$@" private-words.txt
+  fi
+  link_all
+  git -C context add -- "$@" || die "couldn't add $home to git."
+  git -C context diff --cached --quiet -- "$@" ||
+    git -C context commit -q -m "Personal skill: $own" -- "$@" || die "couldn't commit $home."
+  [ "$(readlink "skills/$own")" = "../$home" ] || die "'$own' is in $home but isn't linked."
+  echo "personal-skills: '$own' is in $home, committed, and loads in every new session."
+}
+
+case $1 in
+  "") link_all ;;
+  add)
+    case $2 in "" | .* | -* | */*) echo "usage: personal-skills add <name>" >&2; exit 2 ;; esac
+    add "$2" ;;
+  *) echo "usage: personal-skills [add <name>]" >&2; exit 2 ;;
+esac
+exit 0
