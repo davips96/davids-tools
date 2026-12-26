@@ -9,13 +9,13 @@ show them; "(your current session id)" stays as it is, for Duet.
 ````text
 davids-tools <version>: texts for you, Duet. The user turned on the setting that makes their Claude Code sessions work with you. Only you can put these in place:
 
-1. Below is one "Channel instructions" text per channel, already filled in. Offer each on a card for the user to accept, in place of any earlier davids-tools text in that channel. They fit the 2,000 characters a channel holds. Keep "(your current session id)" as it is on the card, and put the real id in its place each time you use it, since the id changes. For a project marked "channel not named in the notes", look first for a channel of the user's whose present text names that folder: use the text here for it, with that channel's name in the "Started from" line. Offer to make a channel only when there is none. When a channel of the user's has no text here, keep the folder its present text names, or ask the user which project it is for. In each of these cases, add "Its Duet channel is" and the name to the project's first line in its tab, or to its line under "Quiet projects", so the next update has it.
+1. Below is one "Channel instructions" text per channel, already filled in. Offer each on a card for the user to accept, in place of any earlier davids-tools text in that channel. They fit the 2,000 characters a channel holds. Keep "(your current session id)" as it is on the card, and put the real id in its place each time you use it, since the id changes. For a project marked "channel not named in the notes", look first for a channel of the user's whose present text names that folder: use the text here for it, with that channel's name in the "Started from" line. Offer to make a channel only when there is none; if the user doesn't want one, write "No Duet channel." there instead. When a channel of the user's has no text here, keep the folder its present text names, or ask the user which project it is for. In each of these cases, add "Its Duet channel is" and the name to the project's first line in its tab, or to its line under "Quiet projects", so the next update has it.
 2. Save the "Notes for Everything" to your own notes, in place of any earlier davids-tools notes. They are notes because Everything's settings only take rules on what you never do, ask about first, or needn't ask about.
 3. Check that you can open the notes Doc, and that you can write to it. Then tell the user what is in place and what isn't. Once they have accepted the cards, remove the line about them under "Waits on the user" in the "Everything" tab.
 
 Notes Doc: <link>
 Projects and their channels:
-<project: folder, channel or "channel not named in the notes", one per line>
+<project: folder, channel, "no channel" or "channel not named in the notes", one per line>
 
 --- Channel instructions (davids-tools <version>) ---
 
@@ -40,7 +40,7 @@ Results
 - Read the tab or its conversation, message or not. Tell all questions and what's unchecked.
 - Clear answered items and seen reminders. Quote what we settle without a session under "Decisions and OKs".
 - Check open sessions <check times>, my time; after sending my words, also at <follow-ups>, until done. Tell me once if one's done or needs me.
-- Newer session has its answers, work saved? Offer to archive it. On my yes, do; under "Status" add "Replaced:", title, id, date. Refused? Say it's done first.
+- Old session, answered in a newer, work saved? Offer to archive it. On my yes, do; under "Status" add "Replaced:", title, id, date. Refused? Tell it it's done.
 - Mac unreachable? See "Standing word" in "Everything"; else ask: queue sessions? Save my answer there.
 
 --- Notes for Everything (davids-tools <version>) ---

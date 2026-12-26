@@ -426,7 +426,7 @@ What the app does, as read in real messages on 2026-12-24:
   steps. Read in the desktop docs, not tried on a Mac.
 - [ ] Exercised on real work (written, not yet tried): Duet keeps the address lines,
   a session's message finds a restarted channel, a "Replaced:" line leads the tidy to
-  archive a session, a new user's setup asks for the check times.
+  archive a session (untested too: `get_session` finding it by the id Duet knows), a new user's setup asks for the check times.
 
 What the app does, as tested on 2026-12-25 with two throwaway sessions:
 

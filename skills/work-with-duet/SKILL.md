@@ -229,11 +229,17 @@ test:
 
 A session that a "Replaced:" line names has the user's yes already: it may be from
 today, wait for input and end on a question, and only the tests on running, saved
-work and being pinned or open hold. A branch that the newer session carries on
-counts as saved. Find it by the line's id (`get_session` takes the id Duet knows it
+work and being pinned or open hold. A branch that the newer session carries on in a
+worktree of its own counts as saved. When it works in the old session's worktree,
+leave the old one until that work is merged, since archiving can remove the
+worktree. When the user has given the old session new work since the line's time,
+leave it and remove the line.
+
+Find it by the line's id (`get_session` takes the id Duet knows it
 by), or by its title when that finds nothing. Titles repeat, so when several have
 that title, take none and say so in the report. Remove the line once the session is
-archived, or when it already was or isn't on the list.
+archived, or when a list with `include_archived` and a `limit` of 200 shows it
+archived or doesn't hold it.
 
 Archive it with `archive_session`. When the app refuses, leave it for another
 day; never stop its process to force it. Say in one line of the report which
