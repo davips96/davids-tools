@@ -257,8 +257,9 @@ Ask whether they want to follow their projects through Claude Duet, with what
 the "Claude Duet" setting in `context/preferences.md` says each choice does. It
 is Off unless they say otherwise; when Duet started this session, say that On is
 the choice made for them. Off: mark it and go on. On: follow "Turn it on" in
-`skills/work-with-duet/setting-up.md`, which makes the Doc, marks the setting and
-hands Duet its texts. The projects they are working on now get their tabs.
+`skills/work-with-duet/setting-up.md`, which has them let Duet start sessions on the
+Mac, makes the Doc, asks when Duet should check on their sessions, marks the setting
+and hands Duet its texts. The projects they are working on now get their tabs.
 
 ## 9. Check it loads
 

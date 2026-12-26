@@ -157,5 +157,13 @@ when sessions put it where Duet can see it.
   is then a question for Duet. It needs the Claude Docs connector on, in Claude
   Code and in Duet, and two texts that Duet applies once the user accepts them.
 
+With it On, Duet looks at open sessions at set times and tells the user what
+finished or needs them, and it looks sooner at a session it has just passed their
+words to. Checking more often means hearing sooner and uses more of Duet's usage.
+The defaults are the two values below. Hours are in the user's own time zone.
+After a change here, a session hands Duet its texts again.
+
 Choice: [Off | On]
 Doc: [the notes Doc's link, when On]
+Check times: every 3 hours, 7:47 AM-10:47 PM
+Follow-ups: 15, 45 and 90 min

@@ -8,8 +8,9 @@
 # silent, as it was before the setting existed. With it On, it must name the
 # skill and the Doc, and give the daily tidy to the day's first session only.
 # Also checks that each skill has a description the app can parse, and that the
-# files the Duet side points to exist, and that the channel instructions fit in
-# what a Duet channel holds.
+# files the Duet side points to exist, and that the channel instructions, filled
+# in with the default check times, fit in what a Duet channel holds and leave no
+# angle bracket, which a Duet card can't show.
 #
 # Exit status: 0 when everything passes, 1 otherwise.
 
@@ -96,9 +97,22 @@ done
 # A Duet channel's instructions hold 2,000 characters. Fill the text in with a
 # 32-character project name, and count bytes, which are never fewer.
 name=a-project-with-quite-a-long-name
-size=$(sed -n '/^--- Channel instructions/,/^--- Notes for Everything/p' "$top/duet/handover.md" | sed '1d;$d' |
+default() { sed -n "s/^$1: *//p" "$top/global/PREFERENCES.example.md" | head -n 1; }
+checks=$(default "Check times") after=$(default "Follow-ups")
+[ -n "$checks" ] && [ -n "$after" ] && ok "default check times: $checks; $after" || no "default check times" "$checks; $after"
+fill() {
   sed "s|<version>|10.10.10|g; s|<link>|https://claude.ai/artifact/ABCDEFGHIJKLMNOPQRSTUV|g
-    s|<Duet: project>|$name|g; s|<Duet: channel>|$name|g; s|<Duet: folder>|~/Projects/$name|g" | wc -c | tr -d ' ')
+    s|<project>|$name|g; s|<channel>|$name|g; s|<folder>|~/Projects/$name|g
+    s|<check times>|$checks|g; s|<follow-ups>|$after|g"
+}
+sed -n '/^--- Channel instructions/,/^--- Notes for Everything/p' "$top/duet/handover.md" | sed '1d;$d' | fill >"$tmp/channel"
+sed -n '/^--- Notes for Everything/,/^````$/p' "$top/duet/handover.md" | fill >"$tmp/everything"
+for t in channel everything; do
+  left=$(grep -o '<[^>]*>' "$tmp/$t" | head -n 1)
+  [ -s "$tmp/$t" ] && [ -z "$left" ] && ok "$t text: no angle bracket left" || no "$t text: no angle bracket left" "$left"
+  grep -q "(your current session id)" "$tmp/$t" && ok "$t text: session id placeholder" || no "$t text: session id placeholder"
+done
+size=$(wc -c <"$tmp/channel" | tr -d ' ')
 if [ "$size" -gt 500 ] && [ "$size" -le 2000 ]; then
   ok "channel instructions fit in 2,000 characters: $size filled in"
 else

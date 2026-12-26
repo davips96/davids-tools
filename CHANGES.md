@@ -67,6 +67,41 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.11.0 · 2026-12-25.1: results that find you, and texts that fit each user
+
+**Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
+
+- One question for you, only if you haven't chosen yet: when should Duet check on
+  open sessions? Unless you say otherwise it stays every 3 hours from 7:47 AM to
+  10:47 PM, and 15, 45 and 90 minutes after it passes on your words.
+- A session's message now finds a Duet channel that has restarted: each channel
+  keeps its current address in its project's tab, and sessions read it right before
+  they write.
+- When a newer session has taken over from one that still says it needs you, its
+  channel offers to archive the old one, and does it on your yes. Only one with a
+  question card still open needs you: answer the card with anything, or archive the
+  session from the app's sidebar.
+- A channel can have another name than its project. The notes say which project each
+  channel is for, and its text gets the right folder from there.
+- Setup now also names the setting in Claude Desktop that lets Duet start sessions on
+  your Mac. If Duet starts sessions there today, you have nothing to do.
+- Duet offers you a new card for each channel.
+
+**Steps,** all only when Claude Duet is On, each skipped when already done:
+
+1. In `context/preferences.md`, under "Claude Duet", add the "Check times:" and
+   "Follow-ups:" lines and the paragraph above "Choice:" about them, from
+   `global/PREFERENCES.example.md`. When the notes hold the user's word on the times,
+   write those; otherwise put the defaults, ask the question above, and change the
+   lines when they answer. Commit it in `context/`.
+2. In the Doc, see that each project's Duet channel is named, on its tab's address
+   line or in its line under "Quiet projects"
+   (`skills/work-with-duet/setting-up.md`, "The Doc's tabs"). Add the ones you know
+   from the notes; the channels write their own address lines.
+3. Hand Duet its texts again (`skills/work-with-duet/setting-up.md`, "Hand Duet its
+   texts"). Skip it when the toolkit's tab says the 1.11.0 texts are handed to Duet
+   or in place, unless the check times changed since.
+
 ## 1.10.1 · 2026-12-24.2: one go-ahead in Claude Duet is enough
 
 **Tell the user** (with "Claude Duet" Off, only the last point):
