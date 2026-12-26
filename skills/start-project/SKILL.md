@@ -87,6 +87,19 @@ The deeper talk, and whatever the answers leave open, runs like this.
 - **Keep a running record.** Write `agent/INTENT.md` as you go, marked as a
   draft at the top, and commit after each answer, so the conversation
   survives across sessions.
+- **Settle the backup early,** when the project has none. Ask where it is kept: in
+  a private repo on GitHub, in a public one, or on this Mac only, with the backup
+  folder you suggest.
+  - *Private:* that answer is the OK to make it and push. As soon as you have it,
+    and the name when that is still open, run `gh repo create <name> --private
+    --source <folder> --push`, check it with `gh repo view <owner>/<name> --json
+    visibility`, and push whenever you commit a finished step. A later rename
+    includes it (`gh repo rename`).
+  - *Public:* wait until the read-back is accepted and nothing private is in the
+    history, then ask for the OK to make it and push.
+  - When `gh` isn't signed in or a check refuses, carry on, and put that step under
+    what waits on the user. The project's `CLAUDE.md` names the backup once it is
+    written.
 - **Write a pace as step size, not a wait.** When the user asks for a pace
   such as "one playable step at a time", the intent records how big each
   step is, and the next step starts without waiting for them to try

@@ -79,12 +79,19 @@ on PATH, so every call spells out its full path:
 
 WHAT RUNS UNDER IT
   Heavy work runs under the lock: builds, test suites, benchmarks and
-  timing checks, reference or replay checks, soaks, and windowed or
-  capture runs. A project's CLAUDE.md names its heavy commands.
+  timing checks, reference or replay checks, soaks, windowed or capture
+  runs, renders (3D or video), and any run that keeps several cores busy,
+  such as a simulation split over processes. A project's CLAUDE.md names
+  its heavy commands.
   Light work runs freely: reading, searching, planning, writing, git,
   small edits, lint, and the user's own apps. So does a command that takes
-  a few seconds and measures nothing, such as a no-op incremental build or
-  one unit test.
+  a few seconds and measures nothing, such as a no-op incremental build,
+  one unit test or one small draft picture.
+  A render takes every core it finds, so a draft runs freely only when it
+  ends within about 15 seconds, one at a time, while "machine-lock status
+  -q" says the machine is free. Several drafts at once, a loop of them, a
+  final picture and an animation go under the lock, in one run, and so
+  does the first try of one whose length you don't know.
 
 RUN ONE HEAVY COMMAND
   machine-lock run -l "<what>" -- COMMAND [ARG...]

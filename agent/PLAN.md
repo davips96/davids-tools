@@ -48,7 +48,11 @@ Phase 16 (1.11.0) has a session's message find a Duet channel that restarted, cl
 sessions that a newer one replaced, and fits Duet's texts to each user: their check
 times and the names of their channels.
 
-Next: the user's first tries, listed in Phases 5 and 9 to 16. Otherwise
+Phase 17 (1.12.0) is what the first real project started from Duet taught: a quiet
+tidy, renders in the queue, an early backup, a status that keeps up, and a fresh
+session for the build.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 17. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -437,6 +441,30 @@ What the app does, as tested on 2026-12-25 with two throwaway sessions:
   it.
 - Two sessions that Duet had archived earlier that evening were still on the Mac's
   list, not archived and marked as needing input.
+
+## Phase 17: lessons of the first project started from Duet (1.12.0)
+
+- [x] The daily tidy waits for the end of the whole task and ends at the first
+  permission refusal. It had run before the questions went out; two of four archive
+  calls were refused, and one approval reached the user's phone.
+- [x] `machine-lock help` and the global file name renders and runs that keep several
+  cores busy, and say which quick drafts run freely. Renders had run outside the
+  queue beside a measured run; that they slowed it down isn't proven.
+- [x] A tool other projects could use goes in `global/MACHINE.md` when it is
+  installed or found missing there.
+- [x] `new-project.md`, step 6: the interview session, whose context was full when the
+  intent settled, builds until a fresh one that Duet starts takes over.
+- [x] The status changes when what the user can do changes, and whoever takes an item
+  in removes it.
+- [x] `start-project` asks where the project is kept, and a private repo is made as
+  soon as the answer is in.
+- [x] `duet/handover.md`: on a live call Duet gathers additions and sends them once.
+  Only the "Notes for Everything" changed.
+- [x] The texts for Duet are also saved in the toolkit's tab.
+- [x] Three agents read it cold: a reviewer, and two that acted out a session's and
+  Duet's side. Their findings reshaped the takeover.
+- [ ] Exercised on real work (written, not yet tried): all of the above in the next
+  project started from Duet, the takeover between the two sessions most of all.
 
 ## Later
 

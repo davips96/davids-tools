@@ -15,14 +15,17 @@ its sender, the tab and the end of your turn stand in for each "send" below.
 
 **When the opening prompt says to carry on a project,** the tab, the draft intent
 and the proposal hold where it stands. Put your session's title in the tab's
-status in place of the old one, and go on from the step it had reached.
+status in place of the old one, and in the build session's prompt when there is one
+(step 6), and go on from the step it had reached.
 
 ## 1. Make its two homes
 
 - **The repo:** a folder under `~/Projects/` with the name the user gave, or a
   short working name, and `git init`. When the folder already holds something,
   ask whether they mean that project. Work there with absolute paths and leave
-  this session where it is, since moving it can bring up an approval.
+  this session where it is, since moving it can bring up an approval. When a tool
+  refuses the project's files because they are outside this session's folder, as
+  publishing a page can, ask for the folder with `request_directory` and try again.
 - **The tab,** named as the folder, with the headings in `setting-up.md`, "The
   Doc's tabs". Its status says that the intent is being written and which session
   holds the interview, by its title (`get_session` with "self"), so a new Duet
@@ -30,8 +33,8 @@ status in place of the old one, and go on from the step it had reached.
   "Decisions and OKs", quoted and dated.
 - **The name's line in `context/private-words.txt`,** committed now, since the
   toolkit is public.
-- When the user picks another name later, change all three before you offer the
-  channel.
+- When the user picks another name later, change all three, and the GitHub repo when
+  there is one, before you offer the channel.
 
 ## 2. Ask
 
@@ -50,9 +53,10 @@ status in place of the old one, and go on from the step it had reached.
   depends on another answer. Put first what the rest depends on, and ask only
   what changes what you would build; what you can decide yourself goes in a short
   list, "Assumed unless you object", in the message and the tab.
-- **Always ask** whether the repo will be public or private, the name when it is
-  yours, and whether the project should differ from the user's usual reviews and
-  parallel work.
+- **Always ask** where the project is kept ("Settle the backup early" in
+  `start-project`: act on it as soon as the answer is in, during the interview), the
+  name when it is yours, and whether the project should differ from the user's usual
+  reviews and parallel work.
 - **Say what each question decides,** so Duet can follow up on a vague answer
   without coming back to you, and say which option you suggest and why.
 - **Show a design** as a private artifact page, with its link in the message and
@@ -67,6 +71,9 @@ status in place of the old one, and go on from the step it had reached.
   the user", and keep each quoted answer with its question in a few words: in the
   proposal once you know the repo is private, and until then, or when it will be
   public, under "Decisions and OKs" in the tab.
+- **More answers can follow while the user is on a call.** Take in everything that
+  has arrived before you send the next round or the read-back, and answer several
+  messages with one.
 - Add each new round's questions to the proposal, and send one only for what the
   plan test in `start-project` still needs.
 - **When the user said "that's enough" with questions open,** decide those
@@ -105,10 +112,54 @@ status in place of the old one, and go on from the step it had reached.
      written out. Until then Duet starts them in
      `~/Projects/davids-tools`, and they work in the project's folder from there.
 3. Send "Needs your answer: a channel for <project>?" with what now exists, where
-   the plan starts, both things above, the channel text, and a request that the new
-   channel write its address line at the top of the tab.
+   the plan starts, both things above, the channel text, the build session's opening
+   prompt (step 6), and a request that the new channel write its address line at the
+   top of the tab.
 4. Carry on into the plan's first task without waiting for the answer, unless the
    user asked to stop at the intent. "At the start" in `SKILL.md` says how to work
    in a folder this session wasn't opened in. Once the project has a channel,
    report there, and until then to the one that started you, each at its address
    line.
+
+## 6. Hand the build to a fresh session
+
+An interview fills most of a session's context, so a fresh one builds better from
+the files. Duet starts it as soon as it gets your message, and you build until it is
+there, so work never waits. When the user asked to stop at the intent, skip this.
+
+**The session that held the interview:**
+
+1. Put this prompt in the tab, under a heading "Build session", filled in: "Work in
+   <folder>. Take over the build of the new project <name>, from Duet. The session
+   <your title> (<your id>) is building there. Load `work-with-duet` and follow
+   "Hand the build to a fresh session" in its `new-project.md`."
+2. Commit each finished step and keep the top of `agent/PLAN.md` true, so another
+   session can take over at any commit.
+3. Before each new task, and when the build session writes to you, read the tab's
+   status. When it already names the build session, that one took over while you were
+   stuck: change nothing in the project and go to step 5.
+4. Otherwise, when the build session writes, stop your subagents and background runs,
+   and commit what works. Put unfinished work in a commit on a branch of its own and
+   switch back. Release the machine lock, and do your finishing steps now, without
+   the tidy. Then answer with the last commit, that branch, and what the user said
+   that isn't in the files yet. From then on change nothing in the project.
+5. End with the tidy, when it is yours, and your closing summary: the interview is
+   done, and which session builds. Leave that session's title in the status.
+6. When no build session comes, go on with the plan as any session does.
+
+**The build session:**
+
+1. Read, and change nothing yet. When the tab's status names another build session,
+   stop and say so. Tell the session that held the interview that you have started,
+   with `SendMessage` and `notify_when_idle`, and end your turn: its answer or the
+   notice wakes you.
+2. Take over when it has answered, when the message is refused, or when the notice
+   says it is idle or gone. On a notice that only says it expired, look at its state
+   with `get_session`: when it is `working`, ask for another notice and wait; in any
+   other state, such as `needs_input` behind a question card or an approval, take
+   over.
+3. Before you change anything else, put your title in the tab's status in place of
+   the other one and remove the "Build session" section.
+4. Go by its answer, or else by `git status`, the log and the plan. Uncommitted work
+   it left goes on a branch of its own first. Then carry on with the plan, and report
+   to the project's channel once it has one.

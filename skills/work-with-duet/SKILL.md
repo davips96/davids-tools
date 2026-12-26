@@ -16,8 +16,8 @@ where notes go, who hears the result, when a reminder leaves, and how a new
 project's conversation is held. Two files in this skill's folder hold what one
 situation needs:
 
-- `new-project.md`, when the opening prompt asks to start a new project, or to
-  carry on a new one;
+- `new-project.md`, when the opening prompt asks to start a new project, to carry
+  on a new one, or to take over its build;
 - `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
 
 ## Where each fact lives
@@ -147,6 +147,14 @@ can be undone:
 - Change only the lines that settled: replace a line by quoting it, or insert
   under its heading. Other sessions and Duet write there too, so when an edit is
   refused because the line changed, read it again and keep both.
+- **Change the status when what the user can do changes,** in the same step as the
+  commit: the intent is settled, something can be played, opened or tried for the
+  first time, a phase ends, the work stops. The user and Duet go by that line while
+  you build on.
+- **Whoever takes an item in removes it.** A session removes a question when it
+  acts on the answer, however the answer came. Duet removes what the user settles
+  with it and no session acts on, such as an accepted card and its text. When you
+  change the status, also remove what you know is settled and still stands there.
 - Write each item to be answered from the Doc alone, on a phone: what it is,
   the options and what each means, the numbers, the date. A lone item or question
   there is a plain paragraph; two or more are a numbered list.
@@ -214,10 +222,13 @@ When the user asks you to close one:
 
 ## The daily tidy
 
-When the start line says the tidy is yours, do it once your task is finished,
-before the closing report. Read "Status" in every tab of the Doc for "Replaced:"
-lines, list the sessions (`list_sessions`), and archive each one that passes every
-test:
+When the start line says the tidy is yours, do it once the whole task is finished,
+right before the closing report. A turn that ends on questions, or that waits for
+anything else from the user, is still mid-task: leave the tidy for the end. When that
+end comes on a later day, skip it, since that day's first session has its own.
+
+Read "Status" in every tab of the Doc for "Replaced:" lines, list the sessions
+(`list_sessions`), and archive each one that passes every test:
 
 - it was last active before today, in the user's time zone;
 - nothing runs in it, and its state isn't waiting for input or failed;
@@ -241,6 +252,9 @@ that title, take none and say so in the report. Remove the line once the session
 archived, or when a list with `include_archived` and a `limit` of 200 shows it
 archived or doesn't hold it.
 
-Archive it with `archive_session`. When the app refuses, leave it for another
-day; never stop its process to force it. Say in one line of the report which
-ones were archived. The user can reopen any of them.
+Archive them one at a time with `archive_session`. One that the app refuses as still
+working stays for another day; never stop its process to force it. When a permission
+check refuses one, end the tidy there and leave the rest for another day, since each
+further try can put an approval on the user's phone: don't try again or ask about it.
+Say in one line of the report which ones were archived. The user can reopen any of
+them.

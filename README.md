@@ -111,8 +111,8 @@ hooks/sync-toolkit.sh     the SessionStart hook that fast-forwards this checkout
 hooks/install.sh          adds that hook to ~/.claude/settings.json; with "duet", one that
                           repeats the Duet line after a session's context is cleared
 bin/machine-lock          one machine-wide queue for heavy work (builds, test suites,
-                          benchmarks, captures), so each runs with the machine to itself;
-                          `machine-lock help` says how sessions use it
+                          benchmarks, renders, captures), so each runs with the machine to
+                          itself; `machine-lock help` says how sessions use it
 bin/check-public          checks what a push would publish (committed files, unpushed
                           commits, the branch name) for the private words in
                           context/private-words.txt, and the global file's length
@@ -288,7 +288,9 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 - **Start a project by talking to Duet.** Say "start a new project" and what you
   have in mind, in your Everything channel. A session makes its repo and works
   out what is missing, Duet interviews you with its questions and reads the
-  written intent back to you, and you are offered a channel for it. For Duet to
+  written intent back to you, and you are offered a channel for it. Building starts
+  right away, and a fresh session takes it over from the one that held the
+  interview. For Duet to
   start sessions in the new folder itself, add that folder once on your Mac, as
   below.
 - **What sessions know, Duet knows.** Duet can't read files on your Mac, so the
