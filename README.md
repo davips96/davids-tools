@@ -313,9 +313,10 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 
 **For Duet to start sessions on your Mac,** open Claude Desktop's Settings, under
 Claude Code (Code in some versions). Set "Use Remote Control from your phone and other
-devices" to "Continue and start new sessions" or "Only start new sessions", and add
-the folder of each project to the folders there, `~/Projects/davids-tools` first.
-Some versions don't show that menu.
+devices" to "Continue and start new sessions", and add the folder of each project to
+the folders there, `~/Projects/davids-tools` first. Some versions don't show that
+menu: add the folders, and when Duet still can't start a session, ask any session
+about "Let Duet start sessions on the Mac".
 
 **Your Mac has to be awake, with Claude Desktop open,** for sessions that run on
 it. When it isn't, Duet says so once and asks whether it should hold a queue of
@@ -337,9 +338,8 @@ Start a Claude Code session in any of my projects with this request: clone <this
 **With the setting off,** Duet can still start a session for you, in a project's
 folder or in `~/Projects/davids-tools` to ask "what waits on me?". You read the
 result in the session, or ask Duet to read it to you. To have Duet write good
-opening prompts, paste the "Starting a Claude Code session" part of
-`duet/handover.md` into its instructions, without its last two points and with your
-own folder in place of "there".
+opening prompts, paste the "Starting a session" part of `duet/handover.md` into its
+instructions, without its last two points.
 
 ## License
 

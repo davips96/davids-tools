@@ -37,8 +37,9 @@ Two things in Claude Desktop, under Settings, Claude Code (Code in some versions
 Only the user can change them:
 
 1. **The menu "Use Remote Control from your phone and other devices"** is on
-   "Continue and start new sessions", or on "Only start new sessions". With any
-   other choice, Duet doesn't see the Mac. Some versions show no such menu: go on
+   "Continue and start new sessions". "Only start new sessions" also lets Duet start
+   them, but sessions the user starts at the Mac then don't connect. With the other
+   two choices, Duet can't start sessions on the Mac. Some versions show no such menu: go on
    with the folder, and when Duet still can't start a session there, ask the user to
    run `claude remote-control` in that folder in a terminal and leave it running.
 2. **The folder is in the list of folders** for Remote Control there. Adding it
@@ -52,7 +53,7 @@ Claude Desktop stays open and the Mac awake. The menu's names come from
 Keep the headings, so sessions and Duet find things; leave one empty with
 "Nothing."
 
-- **"Everything", first:** "Waits on the user" (what belongs to no one
+- **"Everything", first:** the address line of the Everything channel, "Waits on the user" (what belongs to no one
   project), "Where the user is", "Standing word", "Reminders", and "Quiet
   projects" (one line each: name, folder, state), so a dormant project needs no
   tab.
@@ -61,8 +62,9 @@ Keep the headings, so sessions and Duet find things; leave one empty with
   "The channel's address"), then "Status", "Waits on the user", "Decisions and
   OKs", "Reminders".
 - **Each project's Duet channel is named in the Doc,** since the names can differ:
-  on the tab's address line, or for a quiet project in its line, as "Its Duet
-  channel is <name>." A project without a channel says nothing.
+  on the tab's address line, or, until there is one, as "Its Duet channel is
+  <name>." in the tab's first line or in a quiet project's line. A project known to
+  have none says "No Duet channel."
 - **The toolkit's tab,** "davids-tools", has "Lessons queue" as well. It is made
   with the first lesson or the first work on the toolkit, not before.
 
@@ -125,20 +127,21 @@ Only Duet can apply them. The texts are in
    is:
    - the version (the newest entry in `CHANGES.md`) and the Doc's link;
    - the projects that have a tab or a channel, each with its folder and channel.
-     Take the channel from the Doc: the tab's address line, or the project's line
-     under "Quiet projects". Never look for a folder named as the channel. When a
-     channel's project can't be found that way, use the folder its present text
-     names, or ask the user, and write the channel's name in the project's line;
+     Take the channel from the Doc ("The Doc's tabs"), and never look for a folder
+     named as the channel. When the Doc doesn't name a project's channel, write
+     "channel not named in the notes": Duet can see the channels and finds out;
    - one copy of the channel instructions for each channel, and one for each project
-     with a tab and no channel yet, with the project's name for the channel's;
+     with a tab whose channel isn't named, with the project's name for the channel's.
+     A project that says "No Duet channel." gets none;
    - the check times and follow-ups, from "Claude Duet" in
      `context/preferences.md`, or its defaults when the lines are missing. When the
      user wants no follow-ups, leave out the words about them in both texts.
    Count each filled channel text: a channel holds 2,000 characters. When one is
    over, shorten how the check times are written.
 2. Put the filled texts in the closing report, in one code block, where Duet can
-   read it or the user can paste it. When Duet's opening prompt gave this session
-   its channel's id, also send the text there first, as a message of its own.
+   read it or the user can paste it. When a Duet channel started this session, also
+   send them there first, as a message of their own (`SKILL.md`, "The channel's
+   address").
 3. Under "Waits on the user" in the "Everything" tab, add: "Accept Duet's cards
    for the davids-tools <version> channel instructions." It replaces the line of an
    earlier version. Once they or Duet say it is done, it leaves. The status in the

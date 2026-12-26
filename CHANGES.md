@@ -94,10 +94,10 @@ had no versions before 1.0.0, the first release with this file.
    `global/PREFERENCES.example.md`. When the notes hold the user's word on the times,
    write those; otherwise put the defaults, ask the question above, and change the
    lines when they answer. Commit it in `context/`.
-2. In the Doc, see that each project's Duet channel is named, on its tab's address
-   line or in its line under "Quiet projects"
-   (`skills/work-with-duet/setting-up.md`, "The Doc's tabs"). Add the ones you know
-   from the notes; the channels write their own address lines.
+2. In the Doc, see which projects' Duet channels are named
+   (`skills/work-with-duet/setting-up.md`, "The Doc's tabs"), and add the ones you
+   know from the notes. Duet finds the others when it gets the texts, and the channels
+   write their own address lines.
 3. Hand Duet its texts again (`skills/work-with-duet/setting-up.md`, "Hand Duet its
    texts"). Skip it when the toolkit's tab says the 1.11.0 texts are handed to Duet
    or in place, unless the check times changed since.
