@@ -98,17 +98,17 @@ status in place of the old one, and go on from the step it had reached.
    done or turned down.
    - **A channel named as the project,** if the user wants one. Its instructions
      are the "Channel instructions" text from `duet/handover.md`, which Duet
-     offers on a card: fill in the version, project, folder and link, and leave
-     the channel's name and the session id in angle brackets for Duet.
-   - **A step at the Mac, whenever they are next at it:** add the project's folder
-     in Claude Desktop, under Settings, Claude Code, Remote Control, so Duet can
-     start sessions in it. Until then Duet starts them in
+     offers on a card: fill it in as `setting-up.md`, "Hand Duet its texts", says,
+     with the channel named as the project.
+   - **A step at the Mac, whenever they are next at it:** "Let Duet start sessions
+     on the Mac" in `setting-up.md`, for the project's folder, with its steps
+     written out. Until then Duet starts them in
      `~/Projects/davids-tools`, and they work in the project's folder from there.
 3. Send "Needs your answer: a channel for <project>?" with what now exists, where
-   the plan starts, both things above, the channel text, and a request for the new
-   channel's session id.
+   the plan starts, both things above, the channel text, and a request that the new
+   channel write its address line at the top of the tab.
 4. Carry on into the plan's first task without waiting for the answer, unless the
    user asked to stop at the intent. "At the start" in `SKILL.md` says how to work
    in a folder this session wasn't opened in. Once the project has a channel,
-   report there, to its newest session id, and until then to the one that started
-   you.
+   report there, and until then to the one that started you, each at its address
+   line.

@@ -8,43 +8,70 @@ its texts after an update. "The Doc" is the user's private notes Doc.
 1. **Check the tools.** The session needs the Claude Docs connector and
    `SendMessage`. When the connector is missing, ask the user to turn it on,
    and leave the setting Off until then.
-2. **Check the toolkit's folder.** Duet starts new projects, and work in a folder it
-   can't open yet, in `~/Projects/davids-tools`. Unless Duet started this
-   session there, ask the user to check that it is listed in Claude Desktop, under
-   Settings, Claude Code, Remote Control, and to add it when it isn't.
+2. **Check that Duet can start sessions on the Mac.** Duet starts new projects, and
+   work in a folder it can't open yet, in `~/Projects/davids-tools`. Unless Duet
+   started this session there, ask the user to do "Let Duet start sessions on the
+   Mac" below for that folder.
 3. **Make the Doc,** private, named "Project notes", with the tabs below, and put
    its link on the `Doc:` line under "Claude Duet" in `context/preferences.md` at
    once. When that line already holds a link, an earlier session began: use that
    Doc. The setting stays off until its choice is marked. A new user has no notes yet: make the "Everything" tab and one tab for each project
    they are working on now.
-4. **Move the notes** when `context/` already holds some ("Move the notes").
-5. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
+4. **Ask when Duet should check,** both in one question, and write the answers on
+   the "Check times:" and "Follow-ups:" lines under "Claude Duet" in
+   `context/preferences.md`: how often, and between which hours, it looks at open
+   sessions; and how long after it passes on their words it looks at the session.
+   Name the defaults there, which they get when they don't mind.
+5. **Move the notes** when `context/` already holds some ("Move the notes").
+6. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
    mark `Choice: On (<the user's name>, <date>)`, and commit it in `context/`. Run
    `~/Projects/davids-tools/hooks/install.sh duet`, which has a session told again
    after its context is cleared, then
    `~/Projects/davids-tools/hooks/sync-toolkit.sh`, and see it say that Claude
    Duet is on, with the link.
-6. **Hand over the texts** ("Hand Duet its texts").
+7. **Hand over the texts** ("Hand Duet its texts").
+
+### Let Duet start sessions on the Mac
+
+Two things in Claude Desktop, under Settings, Claude Code (Code in some versions).
+Only the user can change them:
+
+1. **The menu "Use Remote Control from your phone and other devices"** is on
+   "Continue and start new sessions". "Only start new sessions" also lets Duet start
+   them, but sessions the user starts at the Mac then don't connect. With the other
+   two choices, Duet can't start sessions on the Mac. Some versions show no such menu: go on
+   with the folder, and when Duet still can't start a session there, ask the user to
+   run `claude remote-control` in that folder in a terminal and leave it running.
+2. **The folder is in the list of folders** for Remote Control there. Adding it
+   marks it as trusted.
+
+Claude Desktop stays open and the Mac awake. The menu's names come from
+`https://code.claude.com/docs/en/desktop`: when the app shows others, go by the app.
 
 ### The Doc's tabs
 
 Keep the headings, so sessions and Duet find things; leave one empty with
 "Nothing."
 
-- **"Everything", first:** "Waits on the user" (what belongs to no one
+- **"Everything", first:** the address line of the Everything channel, "Waits on the user" (what belongs to no one
   project), "Where the user is", "Standing word", "Reminders", and "Quiet
   projects" (one line each: name, folder, state), so a dormant project needs no
   tab.
 - **One tab per active project,** named as its folder: a first line with the
-  folder and what the project is, then "Status", "Waits on the user",
-  "Decisions and OKs", "Reminders".
+  folder and what the project is, the address line of its Duet channel (`SKILL.md`,
+  "The channel's address"), then "Status", "Waits on the user", "Decisions and
+  OKs", "Reminders".
+- **Each project's Duet channel is named in the Doc,** since the names can differ:
+  on the tab's address line, or, until there is one, as "Its Duet channel is
+  <name>." in the tab's first line or in a quiet project's line. A project known to
+  have none says "No Duet channel."
 - **The toolkit's tab,** "davids-tools", has "Lessons queue" as well. It is made
   with the first lesson or the first work on the toolkit, not before.
 
 ## Move the notes
 
 1. Note the commit you move from (`git -C ~/Projects/davids-tools/context
-   rev-parse HEAD`), since other sessions keep writing there until step 5 of
+   rev-parse HEAD`), since other sessions keep writing there until step 6 of
    "Turn it on". Before marking the setting On, bring over what changed since:
    `git -C ~/Projects/davids-tools/context diff <commit> -- projects now.md
    standing.md`.
@@ -96,12 +123,25 @@ were open at the switch still wrote there.
 Only Duet can apply them. The texts are in
 `~/Projects/davids-tools/duet/handover.md`; that file is their one home.
 
-1. Fill in the angle brackets: the version (the newest entry in `CHANGES.md`),
-   the Doc's link, and the projects with a tab, each with its folder. Leave the
-   ones marked for Duet.
-2. Put the filled text in the closing report, in one code block, where Duet can
-   read it or the user can paste it. When Duet's opening prompt gave this session
-   its channel's id, also send the text there first, as a message of its own.
+1. Fill in everything in angle brackets, and leave "(your current session id)" as it
+   is:
+   - the version (the newest entry in `CHANGES.md`) and the Doc's link;
+   - the projects that have a tab or a channel, each with its folder and channel.
+     Take the channel from the Doc ("The Doc's tabs"), and never look for a folder
+     named as the channel. When the Doc doesn't name a project's channel, write
+     "channel not named in the notes": Duet can see the channels and finds out;
+   - one copy of the channel instructions for each channel, and one for each project
+     with a tab whose channel isn't named, with the project's name for the channel's.
+     A project that says "No Duet channel." gets none;
+   - the check times and follow-ups, from "Claude Duet" in
+     `context/preferences.md`, or its defaults when the lines are missing. When the
+     user wants no follow-ups, leave out the words about them in both texts.
+   Count each filled channel text: a channel holds 2,000 characters. When one is
+   over, shorten how the check times are written.
+2. Put the filled texts in the closing report, in one code block, where Duet can
+   read it or the user can paste it. When a Duet channel started this session, also
+   send them there first, as a message of their own (`SKILL.md`, "The channel's
+   address").
 3. Under "Waits on the user" in the "Everything" tab, add: "Accept Duet's cards
    for the davids-tools <version> channel instructions." It replaces the line of an
    earlier version. Once they or Duet say it is done, it leaves. The status in the
@@ -110,7 +150,8 @@ Only Duet can apply them. The texts are in
 
 An update hands them over again only when its `CHANGES.md` entry says the texts
 changed. A channel for a new project gets its text from the session that started
-the project (`new-project.md`).
+the project (`new-project.md`). When the user changes their check times, write them
+in `context/preferences.md` and hand the texts over again.
 
 ## Turn it off
 

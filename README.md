@@ -289,8 +289,8 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
   have in mind, in your Everything channel. A session makes its repo and works
   out what is missing, Duet interviews you with its questions and reads the
   written intent back to you, and you are offered a channel for it. For Duet to
-  start sessions in the new folder itself, add that folder once on your Mac, in
-  Claude Desktop under Settings, Claude Code, Remote Control.
+  start sessions in the new folder itself, add that folder once on your Mac, as
+  below.
 - **What sessions know, Duet knows.** Duet can't read files on your Mac, so the
   notes about your projects (where each stands, what waits on you, your
   decisions, reminders) live in a private Claude Doc, one tab per project, that
@@ -299,11 +299,24 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 - **Ask Duet where things stand,** in a channel or in your morning brief: it
   reads the Doc.
 - **Nothing gets lost when a message does.** Sessions leave their closing summary
-  in the Doc and in their own conversation, where Duet reads it, and Duet checks on open sessions every 3 hours during the day. When
-  it passes your words to a session that is already running, it looks 15, 45 and 90
-  minutes later as well, until that is done and you have heard.
+  in the Doc and in their own conversation, where Duet reads it. Each channel keeps
+  its current address in the Doc, so a session's message finds it after a restart.
+  Duet also checks on open sessions through the day, and sooner after it passes your
+  words to one that is running, until that is done and you have heard.
+- **You choose when Duet checks.** Setup asks; unless you say otherwise it is every
+  3 hours from 7:47 AM to 10:47 PM, and 15, 45 and 90 minutes after your words. To
+  change it later, ask any session.
 - **Finished sessions tidy themselves away:** the first session each day
-  archives the finished ones from earlier days. You can reopen any of them.
+  archives the finished ones from earlier days. When a newer session has taken over
+  from one that still says it needs you, its channel offers to archive the old one.
+  You can reopen any of them.
+
+**For Duet to start sessions on your Mac,** open Claude Desktop's Settings, under
+Claude Code (Code in some versions). Set "Use Remote Control from your phone and other
+devices" to "Continue and start new sessions", and add the folder of each project to
+the folders there, `~/Projects/davids-tools` first. Some versions don't show that
+menu: add the folders, and when Duet still can't start a session, ask any session
+about "Let Duet start sessions on the Mac".
 
 **Your Mac has to be awake, with Claude Desktop open,** for sessions that run on
 it. When it isn't, Duet says so once and asks whether it should hold a queue of
@@ -319,14 +332,14 @@ channel. An update that changes the texts hands them over again.
 a session in:
 
 ```
-Start a Claude Code session in any of my projects with this request: clone <this-repo> to ~/Projects/davids-tools and set it up with me, following .claude/skills/setup-toolkit/SKILL.md in it. I work through Claude Duet. End the prompt with this channel's current session id, and ask the session to send its questions there with SendMessage.
+Start a Claude Code session in any of my projects with this request: clone <this-repo> to ~/Projects/davids-tools and set it up with me, following .claude/skills/setup-toolkit/SKILL.md in it. I work through Claude Duet. End the prompt with this channel's name and its current session id, and ask the session to send its questions there with SendMessage.
 ```
 
 **With the setting off,** Duet can still start a session for you, in a project's
 folder or in `~/Projects/davids-tools` to ask "what waits on me?". You read the
 result in the session, or ask Duet to read it to you. To have Duet write good
-opening prompts, paste the "Starting a Claude Code session" part of
-`duet/handover.md` into its instructions, without its last two points.
+opening prompts, paste the "Starting a session" part of `duet/handover.md` into its
+instructions, without its last two points.
 
 ## License
 

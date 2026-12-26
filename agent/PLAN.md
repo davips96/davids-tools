@@ -44,7 +44,11 @@ project, and has Duet follow up after it passes the user's words to a session.
 Phase 15 (1.10.1) makes one go-ahead given in Duet enough to start work that can be
 undone, and puts every closing summary where Duet looks for it.
 
-Next: the user's first tries, listed in Phases 5 and 9 to 15. Otherwise
+Phase 16 (1.11.0) has a session's message find a Duet channel that restarted, closes
+sessions that a newer one replaced, and fits Duet's texts to each user: their check
+times and the names of their channels.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 16. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -404,6 +408,35 @@ What the app does, as read in real messages on 2026-12-24:
 - It ties a reply to the one post it came right after (`prev_id`). A line posted after
   the reply doesn't count as what the user answered, so Duet sends both.
 - It tells a session that receives such a message not to reply to the sender.
+
+## Phase 16: results find the user, and texts fit each user (1.11.0)
+
+- [x] Check times are a preference that setup asks about, with the old ones as the
+  default. "Merging stays with the user" stays the same for everyone.
+- [x] `duet/handover.md`: the session fills in every angle bracket, and the session
+  id is written "(your current session id)", since a Duet card can't show brackets.
+  `bin/check-duet` checks that none is left, and the size with the default times.
+- [x] The Doc names each project's Duet channel, and the texts are filled from there.
+  Note: a session once looked for a folder named as the channel and found none.
+- [x] Each channel keeps its current address at the top of its project's tab, and a
+  session reads it right before it messages.
+- [x] Closing a session that a newer one replaced: the channel offers, archives on the
+  user's yes, and leaves a "Replaced:" line that the daily tidy acts on.
+- [x] The Remote Control menu that lets other devices start sessions is in the setup
+  steps. Read in the desktop docs, not tried on a Mac.
+- [ ] Exercised on real work (written, not yet tried): Duet keeps the address lines,
+  a session's message finds a restarted channel, a "Replaced:" line leads the tidy to
+  archive a session (untested too: `get_session` finding it by the id Duet knows), a new user's setup asks for the check times.
+
+What the app does, as tested on 2026-12-25 with two throwaway sessions:
+
+- `archive_session` archives a session that ended its turn on a question, though the
+  app marks it as needing input.
+- It refuses one with an open question card, as "still working". A message to that one
+  waits behind the card, and `stop_session` refuses it too, so only the user can close
+  it.
+- Two sessions that Duet had archived earlier that evening were still on the Mac's
+  list, not archived and marked as needing input.
 
 ## Later
 

@@ -53,10 +53,11 @@ Each fact has one home. Before saving one, ask who needs it:
    the project has no tab, add one with the headings in `setting-up.md`, "The
    Doc's tabs". When `context/for-the-doc.md` exists, move what it holds to the
    Doc and delete it.
-2. Note the session id of the Duet channel that started this session, from the
-   opening prompt. A later message from Duet carries its current id: use the
-   newest one. With no id, the user started the session in Code: they hear the
-   result here, and it is saved to the Doc all the same.
+2. Note the Duet channel that started this session, and the session id given for
+   it, from the opening prompt. With neither, the user started the session in
+   Code: they hear the result here, and it is saved to the Doc all the same. When
+   the Doc has no address line for that channel ("The channel's address"), write
+   it with the id from the prompt.
 3. When you work in a project whose folder this session wasn't opened in, use
    absolute paths, and read its `CLAUDE.md` and `agent/PLAN.md` first. Give a
    reviewer the path of the project's own review skill, since the one listed here
@@ -80,6 +81,27 @@ answer".
 **When the Doc can't be reached,** carry on, and write what it should get in
 `context/for-the-doc.md`, committed; the next session that reaches the
 Doc moves it there.
+
+## The channel's address
+
+A channel's session id changes whenever Duet restarts it, and a message to the old
+one is refused. So each channel keeps its current id in the Doc, on a line like
+this one, right under the first line of the project's tab:
+
+**Duet channel's current address:** `session_...` (the channel's name, written by
+Duet, date and time)
+
+- **Read that line right before each message to the channel,** and send to the id on
+  it. When the line is missing, the Doc can't be reached or the message is refused,
+  use the newest id Duet gave you, in the opening prompt or a later message.
+- **Go by the channel's name,** which can differ from the project's. The line of
+  the Everything channel is in the "Everything" tab, and that of a channel whose
+  project has no tab is in the project's line under "Quiet projects".
+- **The line is Duet's to keep.** Write it yourself only when it is missing, or when
+  a session wrote it and Duet has since given you a newer id: "from a session's
+  opening prompt" in place of "written by Duet", with the date and time.
+- **One line per channel:** two channels on one project have a line each. When a
+  quiet project gets a tab, move its channel's name and address there.
 
 ## An OK given in Duet
 
@@ -144,11 +166,13 @@ order:
 1. **The project's tab,** under "Status": a paragraph that opens with "Done" or
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
-   earlier one, and any older than a day once the status holds what still matters.
+   earlier one, and any older than a day once the status holds what still matters;
+   a "Replaced:" line stays for the tidy.
    The questions go under "Waits on the user". Work that belongs to no one project
    has both in the "Everything" tab, the summary right above "Waits on the user".
-2. **A message to the channel,** when the opening prompt gave its session id:
-   the whole report with `SendMessage`, `to` the newest id. This one is a bonus.
+2. **A message to the channel,** when a Duet channel started this session: the
+   whole report with `SendMessage`, `to` the id on its address line, read right
+   before you send ("The channel's address"). This one is a bonus.
 3. **The end of this conversation:** the closing report, whole, as your last
    message, even when it repeats the other two.
 
@@ -162,13 +186,38 @@ order:
 - **"Delivery isn't confirmed" is the normal answer** to a message that arrives:
   send it once.
 - **When it is refused** (such as "is not active"), Duet has replaced the session
-  behind that channel. Send it nowhere else, and say so in the closing report.
+  behind that channel. Read the address line once more and send to the id there when
+  it is new, then to the newest id Duet gave you when that is another one. When all
+  are refused, send it nowhere else, and say so in the closing report.
+
+## A session that a newer one replaced
+
+A session that ended on a question goes on saying that it needs the user after a
+newer one has their answers. The Duet channel that started it offers to archive it.
+On the user's yes it does, and adds a line under "Status" in the project's tab:
+"Replaced:", the session's title, its id, the date and the time. Archiving from Duet can leave the
+session on the Mac's list, still asking, so the daily tidy archives it there too.
+
+When the user asks you to close one:
+
+1. Check that its work is saved (the tidy's test below) and that its questions were
+   answered elsewhere. When something is left to save or do, tell the user first.
+2. Archive it with `archive_session`, without messaging it, since waking a long
+   session costs usage. One that ended its turn on a question archives like any
+   other.
+3. The app refuses one it counts as still working:
+   - its turn is running: tell it with `SendMessage` that it is done and where its
+     questions were answered, and archive it once its turn has ended;
+   - a question card is open in it: a message waits behind the card, and you can't
+     stop the session. Ask the user to answer the card with anything, after which
+     you can archive it, or to archive it from the app's sidebar.
 
 ## The daily tidy
 
 When the start line says the tidy is yours, do it once your task is finished,
-before the closing report. List the sessions (`list_sessions`) and archive each
-one that passes every test:
+before the closing report. Read "Status" in every tab of the Doc for "Replaced:"
+lines, list the sessions (`list_sessions`), and archive each one that passes every
+test:
 
 - it was last active before today, in the user's time zone;
 - nothing runs in it, and its state isn't waiting for input or failed;
@@ -177,6 +226,20 @@ one that passes every test:
 - its work is saved: no uncommitted changes, unmerged branch or open PR, since
   archiving can remove its worktree;
 - it isn't pinned or open on screen.
+
+A session that a "Replaced:" line names has the user's yes already: it may be from
+today, wait for input and end on a question, and only the tests on running, saved
+work and being pinned or open hold. A branch that the newer session carries on in a
+worktree of its own counts as saved. When it works in the old session's worktree,
+leave the old one until that work is merged, since archiving can remove the
+worktree. When the user has given the old session new work since the line's time,
+leave it and remove the line.
+
+Find it by the line's id (`get_session` takes the id Duet knows it
+by), or by its title when that finds nothing. Titles repeat, so when several have
+that title, take none and say so in the report. Remove the line once the session is
+archived, or when a list with `include_archived` and a `limit` of 200 shows it
+archived or doesn't hold it.
 
 Archive it with `archive_session`. When the app refuses, leave it for another
 day; never stop its process to force it. Say in one line of the report which
