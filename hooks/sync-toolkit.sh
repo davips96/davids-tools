@@ -50,7 +50,7 @@ duet() {
   if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
     case $event in *'"SessionStart"'*)
       mkdir -p "${stamp%/*}" 2>/dev/null && echo "$today" 2>/dev/null >"$stamp" &&
-        tidy=" This is today's first session, so its daily tidy is yours." ;;
+        tidy=" This is today's first session, so its daily tidy is yours, once your whole task is finished." ;;
     esac
   fi
   echo "Toolkit: Claude Duet is on. Load the work-with-duet skill before the first step. Notes Doc: ${doc:-no link in context/preferences.md yet}.$tidy"

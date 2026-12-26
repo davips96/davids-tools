@@ -141,7 +141,13 @@ Only Duet can apply them. The texts are in
 2. Put the filled texts in the closing report, in one code block, where Duet can
    read it or the user can paste it. When a Duet channel started this session, also
    send them there first, as a message of their own (`SKILL.md`, "The channel's
-   address").
+   address"). Save them in the toolkit's tab too, in a code block under "Texts for
+   Duet", in place of an earlier version's, since a message can fail to arrive. Duet
+   removes that section once the texts are in place.
+   When the `CHANGES.md` entry says only the "Notes for Everything" changed, hand
+   over those alone: leave out the channel texts, the list of projects and point 1 of
+   the opening, number the rest from 1, and in step 3 write only the status, since
+   the notes need no card.
 3. Under "Waits on the user" in the "Everything" tab, add: "Accept Duet's cards
    for the davids-tools <version> channel instructions." It replaces the line of an
    earlier version. Once they or Duet say it is done, it leaves. The status in the

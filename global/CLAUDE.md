@@ -98,8 +98,7 @@ next step instead of announcing it.
 - **A change to another project's `CLAUDE.md`, review skill or settings**
   follows the "Changes to another project" preference.
 - **Sessions Duet starts** open with Duet's paraphrase: record as the user's
-  words only what Duet quotes. Feedback in the prompt goes in
-  `agent/reports/` like any other.
+  words only what Duet quotes. Feedback in it goes in `agent/reports/` as usual.
 
 ### Usage preferences
 
@@ -117,11 +116,12 @@ always run on Opus. A departure the user states holds for that task.
   there. Without either, take them as away in a session started from their
   phone or by Duet, and ask in any other. While they are at it, do everything
   else first, then list the windowed runs and stop.
-- **Heavy commands** (builds, test suites, timing checks, windowed runs) run
-  in the background under `~/Projects/davids-tools/bin/machine-lock run -l
-  "<what>" -- <command>`, so two never measure or build at once.
-  `machine-lock help` has the rest.
-- Machine facts are in `global/MACHINE.md`, macOS quirks in `global/MACOS.md`.
+- **Heavy commands** (builds, test suites, timing checks, renders, windowed
+  runs) run in the background under `~/Projects/davids-tools/bin/machine-lock
+  run -l "<what>" -- <command>`, so two never measure or build at once.
+  `machine-lock help` has the rest, and says which quick drafts run freely.
+- macOS quirks are in `global/MACOS.md`, machine facts in `global/MACHINE.md`: when
+  you install or use a tool it doesn't list and other projects could use, add it.
 
 ### Context
 

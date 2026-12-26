@@ -28,7 +28,8 @@ every bracket; drop a line that doesn't apply.
   `~/Projects/davids-tools`; `~/.claude/CLAUDE.md` and `~/.claude/skills`
   are symlinks into it.
 - **[Language runtimes and their gaps, for example: Python has no PIL.]**
-- **[Docker, Xcode and the iOS simulator, other tools installed.]**
+- **[Docker, Xcode and the iOS simulator, other tools installed: each with its
+  version, how to run it from a script, and the date.]**
 - Tools and paths that serve one project are in that project's
   `CLAUDE.md`.
 

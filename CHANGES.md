@@ -67,6 +67,38 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.12.0 · 2026-12-26.1: smoother new projects, and renders wait their turn
+
+**Tell the user** (with "Claude Duet" Off, only the first three points):
+
+- Renders and other runs that keep the whole machine busy now wait in the same queue
+  as builds and tests, so sessions slow each other down less. Quick drafts still run
+  right away.
+- A tool installed for one project is written in your machine notes, so the next
+  project knows it is there.
+- A new project asks early where it is kept, and a private repo on GitHub is made as
+  soon as you say yes to one.
+- The daily tidy of finished sessions waits until a session's whole task is done, so
+  it no longer runs in the middle of an interview, and it stops instead of asking you
+  when it isn't allowed to archive one.
+- When you start a project from Duet, building starts right after you accept the
+  intent, and a fresh session then takes over from the one that held the interview.
+- On a call, Duet gathers what you add and sends it once, when you say that's all.
+- A project's status in the notes changes as soon as there is something new to try,
+  and settled questions leave it.
+- With the 1.11.0 cards accepted, there is no new card: only Duet's own notes change.
+
+**Steps,** each skipped when already done:
+
+1. Compare the installed tools that `global/MACHINE.md` names with what is there
+   (`ls /Applications`, `brew list --cask`, `brew leaves`), and add those that a
+   project could use and the notes lack. Make the backup.
+2. When Claude Duet is On, hand Duet its "Notes for Everything" again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"). Only those
+   changed; hand over the channel instructions as well when Duet doesn't have the
+   1.11.0 ones. Skip this step when the toolkit's tab says the 1.12.0 texts are
+   handed to Duet or in place.
+
 ## 1.11.0 · 2026-12-25.1: results that find you, and texts that fit each user
 
 **Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
