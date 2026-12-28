@@ -149,11 +149,15 @@ can be undone:
 - **Look for new messages between the steps of a long task:** after each commit, each
   background run and each subagent that reports, and before the closing summary, call
   `ReadNotifications` until nothing is left. What Duet passes on is otherwise shown
-  only once your turn ends, however long that takes. A session without that tool ends
-  its turn while a background run goes, when nothing else is left to do meanwhile.
-- **Act on what it brings at that same point,** since it is shown only once: answer a
-  question, send what the user asked to see, or work a change in, then carry on with
-  the rest of the task. "An OK given in Duet" says what the words cover.
+  only once your turn ends, however long that takes. When nothing is left to do while
+  a background run goes, end your turn: a message then wakes you at once.
+- **Act on what it brings at that same point,** since it is shown only once: work a
+  change in, or give the user what they asked for, then carry on with the rest of the
+  task. "An OK given in Duet" says what the words cover.
+- **An answer the user asked for doesn't wait for the closing summary.** Send a file
+  into this conversation with `SendUserFile`, and the answer to the channel; when the
+  message says not to reply, put it in a line under "Status" in the tab, which goes
+  with the closing summary.
 
 ### When this session fills up
 
@@ -162,9 +166,9 @@ The start line then says so.
 
 - Finish the task you are on, from the files, the tab and the summary. The user's
   answers to your questions and changes to this task still come to you.
-- End every closing summary from then on with: "This session filled up, so the next
-  request starts a fresh one." Duet goes by that line. So save in the tab and `agent/`
-  whatever a fresh session needs.
+- End every closing summary from then on with: "This session filled up: a new request
+  goes to a fresh one, and answers to its questions still come here." Duet goes by
+  that line. So save in the tab and `agent/` whatever a fresh session needs.
 - A new request that reaches you all the same is yours to do: sending the user
   elsewhere costs them more.
 
@@ -206,7 +210,7 @@ daily tidy when the start line spoke of it and the whole task is done
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
    earlier one, and any older than a day once the status holds what still matters;
-   a "To archive:" line stays until that session is archived.
+   "To archive:", "Replaced:" and "Keep open:" lines stay (`archiving.md`).
    The questions go under "Waits on the user". Work that belongs to no one project
    has both in the "Everything" tab, the summary right above "Waits on the user".
 2. **A message to the channel,** when a Duet channel started this session: the

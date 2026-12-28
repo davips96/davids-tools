@@ -137,7 +137,8 @@ Only Duet can apply them. The texts are in
      `context/preferences.md`, or its defaults when the lines are missing. When the
      user wants no follow-ups, leave out the words about them in both texts.
    Count each filled channel text: a channel holds 2,000 characters. When one is
-   over, shorten how the check times are written.
+   over, shorten how the check times are written, then leave out the line on cloud
+   sessions.
 2. Put the filled texts in the closing report, in one code block, where Duet can
    read it or the user can paste it. When a Duet channel started this session, also
    send them there first, as a message of their own (`SKILL.md`, "The channel's

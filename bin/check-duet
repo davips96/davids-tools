@@ -92,9 +92,13 @@ again() {
   printf '{"session_id":"x","hook_event_name":"SessionStart","source":"%s"}' "$1" |
     HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" duet
 }
-want "after a clear: the Duet line, no tidy" "work-with-duet" "tidy" "$(again clear)"
+want "after a clear: the Duet line, and the tidy when not done" "tidy isn't done yet" "" "$(again clear)"
 want "after a clear: nothing about a summary" "work-with-duet" "summary" "$(again clear)"
-want "after a compaction: says it goes on from a summary" "goes on from a summary" "tidy" "$(again compact)"
+want "after a compaction: says it goes on from a summary" "goes on from a summary" "" "$(again compact)"
+echo 2026-01-01 >"$cache/duet-tidy.claim/day"; tidy done >/dev/null
+out=$(tidy) && ok "duet-tidy: one ended after midnight counts for the day before" || no "duet-tidy: one ended after midnight counts for the day before" "$out"
+tidy done >/dev/null
+want "after a clear, once the tidy is done: no tidy" "work-with-duet" "tidy" "$(again clear)"
 mark "On (the user, 2026-01-01)" ""
 case $(hook) in *"no link in context/preferences.md yet"*) ok "On without a link: says so" ;; *) no "On without a link: says so" ;; esac
 mv "$tmp/origin.git" "$tmp/gone"

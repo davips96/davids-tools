@@ -125,7 +125,8 @@ status in place of the old one, and in the build session's prompt when there is 
 
 An interview fills most of a session's context, so a fresh one builds better from
 the files. Duet offers its card as soon as it gets your message, the user presses
-Start on it, and you build until it is there, so work never waits. When the user asked to stop at the intent, skip this.
+Start on it, and you build until it is there, so work never waits. When the user
+asked to stop at the intent, skip this.
 
 **The session that held the interview:**
 

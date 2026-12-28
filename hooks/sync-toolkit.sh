@@ -44,15 +44,15 @@ duet() {
   case $(printf '%s\n' "$setting" | grep '^Choice:' | head -n 1) in "Choice: On"*) ;; *) return 0 ;; esac
   doc=$(printf '%s\n' "$setting" | sed -n 's/^Doc: *\(https[^ ]*\).*/\1/p' | head -n 1)
   more=""
+  [ "$(cat "$HOME/.cache/davids-tools/duet-tidy" 2>/dev/null)" = "$(date +%F)" ] ||
+    more=" Today's tidy isn't done yet: once your whole task is finished, follow \"The daily tidy\" in that skill's archiving.md."
   if [ "$1" = again ]; then
     # A run by hand can have a stdin that never closes, so wait a second at most.
     event=""
     [ -t 0 ] || IFS= read -r -t 1 event 2>/dev/null
     case $event in *'"source":"compact"'* | *'"source": "compact"'*)
-      more=" This session filled up and goes on from a summary: follow \"When this session fills up\" in that skill." ;;
+      more="$more This session filled up and goes on from a summary: follow \"When this session fills up\" in that skill." ;;
     esac
-  elif [ "$(cat "$HOME/.cache/davids-tools/duet-tidy" 2>/dev/null)" != "$(date +%F)" ]; then
-    more=" Today's tidy isn't done yet: once your whole task is finished, follow \"The daily tidy\" in that skill's archiving.md."
   fi
   echo "Toolkit: Claude Duet is on. Load the work-with-duet skill before the first step. Notes Doc: ${doc:-no link in context/preferences.md yet}.$more"
 }

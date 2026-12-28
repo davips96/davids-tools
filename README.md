@@ -118,6 +118,8 @@ bin/check-public          checks what a push would publish (committed files, unp
                           context/private-words.txt, and the global file's length
 bin/personal-skills       links your own skills from context/skills/ into skills/, and takes
                           a new one in; the SessionStart hook runs it
+bin/duet-tidy             says which session does the day's tidy of finished sessions, when
+                          you work through Claude Duet, and counts it once it is done
 bin/check-skills          checks in scratch copies that your own skills load, stay private
                           and survive an update
 skills/                   ~/.claude/skills links here, so each is /<name> everywhere. Git

@@ -75,8 +75,8 @@ had no versions before 1.0.0, the first release with this file.
   sessions leave your Mac's list and not only Duet's.
 - The daily tidy is now the backup, and a day no longer goes without one because the
   session that had it stopped on questions. When it isn't allowed to archive a
-  session, it goes on with the others and leaves you one question in the notes,
-  without an approval on your phone.
+  session, it leaves you one question in the notes instead of an approval on your
+  phone. Say you want to keep a session, and it is left alone.
 - When a session has filled up and gone on from a summary, your next request goes to a
   fresh one: Duet offers its card.
 - While a session works on something long, it looks for your messages between steps,

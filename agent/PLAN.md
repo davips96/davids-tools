@@ -479,12 +479,13 @@ What the app does, as tested on 2026-12-25 with two throwaway sessions:
   with the yes only quoted in the call's reason, it refused.
 - [x] `bin/duet-tidy`: the day's tidy goes to the first session that finishes its task,
   and counts once it is done. Before, a session that stopped on questions took it along.
-- [x] The tidy goes on after a refusal, and never ends a turn on one.
+- [x] The tidy goes on after one refusal, stops at the second, and never ends a turn on
+  one. What was refused becomes one question in the notes.
   Note: of five turns with a refusal on record, an approval came back from the user in
   the two that ended on their archive calls, and in none of the three where the session
-  made other calls afterwards. The refusal's own text says the same: the app asks about
-  the last call of a turn, if it was blocked. So stopping at the first refusal caused
-  the approval it was meant to avoid. What was refused becomes one question in the notes.
+  made other calls afterwards. The refusal's own text says the same. So stopping at the
+  first refusal caused the approval it was meant to avoid. The limit of two is from
+  Claude Code's docs on permission modes: after three blocks in a row, auto mode asks.
 - [x] A `reason` with double quotes in it, or a call without the session's label, is
   rewritten by the app, and the check then gives no verdict; the skill says how to call.
 - [x] A session told by the hook that it was compacted says so in its closing summary,
@@ -493,12 +494,15 @@ What the app does, as tested on 2026-12-25 with two throwaway sessions:
   Note: tried for real, a message sent during a turn was read 8 seconds after it came.
   Without the call, messages had waited 5, 6, 10 and 12 minutes for the turn to end.
 - [x] Notes are dated from `date`, in the global file.
+- [x] A reviewer, and two agents acting out the Mac's and Duet's side on paper.
+  They found that a partial yes archived everything, that the acting session could be
+  asked to archive itself, and that the channel text had no word for "none open".
 - [ ] Not explained: the app refused to archive one finished session as having "live
   work (an agent run, a Remote Control client, a queued message or a background
   task)". Its process had been started again the next morning and ran no turn. The line
   stays, and the user can archive it from the sidebar.
 - [ ] Exercised on real work (written, not yet tried): an archive OK'd in Duet carried
-  out on the Mac under the new texts, a tidy that goes on after a refusal, a new
+  out on the Mac under the new texts, a tidy that meets a refusal, a new
   request sent to a fresh session.
 
 ## Later
