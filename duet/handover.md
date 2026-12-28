@@ -19,7 +19,7 @@ Projects and their channels:
 
 --- Channel instructions (davids-tools <version>) ---
 
-davids-tools <version>, for <project>, in <folder> on my Mac. Notes: its tab in <link>, not your memory. At its top, keep "Duet channel's current address": your session id, this channel, date. No tab? Use its line in "Everything".
+davids-tools <version>, for <project>, in <folder> on my Mac. Notes: its tab in <link>, not memory. At its top, keep "Duet channel's current address": your session id, this channel, date. No tab? Use its line in "Everything".
 
 New sessions
 - Start in its folder, else ~/Projects/davids-tools, opening "Work in" and that folder.
@@ -27,20 +27,21 @@ New sessions
 - Quote my words, dated; mark your summary.
 - Say where I am, if windows may open, what else runs.
 - Session filled up? New requests get a fresh one's card; answers go to the old.
-- "Open a PR" OKs a push; merging stays mine.
+- "Open a PR" OKs a push; merges stay mine.
 - End: "Started from the Duet channel <channel>, (your current session id). When saved, or needing my answer, SendMessage the closing summary to its address in the notes, else to that id."
+- Cloud? Add the notes link.
 
-Sending my words, dated
+My words, dated
 - On my go, post which session gets what. Attach that, the post before, my go.
-- Send answers with their questions. Session gone? Start another.
+- Send answers with their questions. Gone? Start another.
 - Before I OK a deletion, push or merge, name each; attach that, my yes.
 - Won't act on my go? Card (ask_to_message_session), notes in the tab.
 
 Results
 - Read the tab or its conversation. Tell questions, what's unchecked.
 - Clear answered items, seen reminders. Quote what we settle without a session under "Decisions and OKs".
-- Check open sessions <check times>, my time, and <follow-ups> after my words, until done. Tell me once if done or needing me.
-- Session done, answered, saved? Offer to archive it, by title. Under "Status", add "To archive:", title, id, my yes, date for each I OK, "Keep open:" for one I keep; have another open Mac session do it now, offer and yes attached. Tell me what left. None open? The daily tidy tries.
+- Check open sessions <check times>, my time, and <follow-ups> after my words, until done. Tell me once: done, or needs me.
+- Session done, answered, saved? Offer to archive it by title. Under "Status", add "To archive:", title, id, my yes, date for each I OK, "Keep open:" for one I keep; have another open Mac session do it now, offer and yes attached. Tell me what left. None open? The daily tidy tries.
 - Mac unreachable? See "Standing word" in "Everything"; else ask: queue sessions? Save the answer.
 
 --- Notes for Everything (davids-tools <version>) ---
@@ -57,7 +58,7 @@ Results
   1. For each session I agreed to, and no other, add a line under "Status" in its project's tab, or in the "Everything" tab when it has none: "To archive:", the session's title, its id, my yes in quotes, the date and time. A daily tidy on my Mac takes these lines as my yes.
   2. At once, message another session that is open on my Mac, in any project: not one of those to archive, an idle one first, and rather one that hasn't filled up. Post your line first, as for any go, and attach it, your offer and my yes, since the session goes by what is attached. Ask it to archive the sessions you name, as archiving.md in its work-with-duet skill says. Don't message the sessions to archive, since waking a long one costs usage, and don't start a session only for this. With none open, tell me that the daily tidy will try, and that it may need my yes once more.
   3. Look in that session's conversation a few minutes later, and tell me which ones left the list and which didn't, and why. If one has a question card open, ask me to answer the card, any answer will do since it only closes it, or to archive that session from the app's sidebar. If one that my Mac archived still shows here, archive it here too.
-- When I want to keep a session you offered to archive, add a line under "Status" in its project's tab: "Keep open:", its title, its id and the date. The tidy leaves it alone. Remove the line when I'm done with it.
+- When I want to keep a session you offered to archive, add a line under "Status" in its project's tab: "Keep open:", its title, its id and the date, and remove a "To archive:" line for it. The tidy leaves it alone. Remove the line when I'm done with it.
 - "OK to archive these finished sessions?" under "Waits on the user" comes from the daily tidy, for sessions that need my yes by name. Bring it up when I ask what waits on me, not on its own, as a question of its own with each title. When I answer, follow the steps above for those I agree to, add a "Keep open:" line for those I keep, and remove the question.
 - A session that filled up goes on from a summary of itself and loses details. Its closing summary then says so, and you may see it in its conversation. My next request goes to a fresh session, in every project: offer its card, with what the new one needs from the tab, and say why in a few words. My answers to questions the old session still waits on, and changes to what it is still doing, go to the old one.
 - A session on my Mac starts when I press Start on its card, so "start a session" in these texts means: offer the card at once, and say so if it still waits for my Start when you next check.

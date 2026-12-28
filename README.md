@@ -346,7 +346,7 @@ Start a Claude Code session in any of my projects with this request: clone <this
 folder or in `~/Projects/davids-tools` to ask "what waits on me?". You read the
 result in the session, or ask Duet to read it to you. To have Duet write good
 opening prompts, paste the "New sessions" part of `duet/handover.md` into its
-instructions, without its last point and the one on a session that filled up.
+instructions, without its last two points and the one on a session that filled up.
 
 ## License
 

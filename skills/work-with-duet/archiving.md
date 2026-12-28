@@ -61,7 +61,12 @@ tidy for the end of the task.
    so only steps 2, 3 and 5 above hold for it. When the user has given it new work
    since the line's time, leave it and remove the line. Remove the line too when a
    list with `include_archived` and a `limit` of 200 shows it archived or doesn't
-   hold it.
+   hold it. Three kinds are not yours to archive:
+   - one that the tidy's open question names, since it waits for a new yes;
+   - one that a "Keep open:" line names too: the later line counts, so remove the
+     other, and archive it only when the later one says "To archive:";
+   - yourself (`get_session` with "self"): the list never shows you, so leave your
+     line for another session's tidy.
 4. **Archive each other session that passes every test:**
    - it was last active before today, in the user's time zone;
    - nothing runs in it, and its state isn't waiting for input or failed;
@@ -96,7 +101,7 @@ which calls that went through in between may not reset. So:
   the list, and it keeps a refused call from being your last.
 - **A denial that quotes an input,** such as "a hook then changed it", is no
   verdict: send that input once more, exactly, alone in its response. When that is
-  denied too, it counts as a refusal.
+  denied too, stop there, since it may count as two blocks.
 - **The app says one is still working or has live work:** leave it and its line for
   another day, and never stop its process to force it. When the user OK'd that one by
   name, tell them they can archive it from the app's sidebar.
