@@ -532,7 +532,8 @@ live work.
   Note: a session archived in Duet is ended on the server, and the app then stops its
   process within a minute (8 of 8 in the logs). Tried for real on a session idle for half
   an hour: its process ended 20 seconds later, and the Mac's archive went through, with no
-  approval asked. It doesn't help one opened in the app's window.
+  approval asked. It doesn't help one opened in the app's window. A reviewer found that
+  the archive in Duet skips the app's own checks, so the skill makes them first.
 - [x] A reviewer, and an agent that replayed the message of the first real archive. It
   archives on the one yes now. They found that a tidy could archive what a session had
   just asked about, and that a name in the yes itself counted for less than a line.
