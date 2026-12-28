@@ -16,8 +16,9 @@ where notes go, who hears the result, when a reminder leaves, and how a new
 project's conversation is held. Three files in this skill's folder hold what one
 situation needs:
 
-- `archiving.md`, when the user OKs archiving sessions, or the start line says that
-  today's tidy isn't done yet;
+- `archiving.md`, when your task is finished and a Duet channel started this session,
+  when Duet asks to archive sessions, or when the start line says that today's tidy
+  isn't done yet;
 - `new-project.md`, when the opening prompt asks to start a new project, to carry
   on a new one, or to take over its build;
 - `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
@@ -227,6 +228,14 @@ daily tidy when the start line spoke of it and the whole task is done
 - **When the work came in a later message whose wrapper says not to reply,** skip
   the message, in an interview for a new project too: the other two places are
   enough.
+- **When the user's answer was the last thing you waited for,** such as "merged", check
+  it where you can (`gh pr view`), do what it lets you do, remove the question from the
+  Doc, and end on a statement, with no question or offer after it. Until your last
+  message asks nothing, the app shows this session as needing the user.
+- **When the whole task is finished** and a Duet channel started this session, look at
+  the `Finished sessions:` line under "Claude Duet" in `context/preferences.md`, before
+  you write the summary. With "archive without asking", you archive yourself as the
+  last step ("Archive yourself" in `archiving.md`).
 - **"Delivery isn't confirmed" is the normal answer** to a message that arrives:
   send it once.
 - **When it is refused** (such as "is not active"), Duet has replaced the session

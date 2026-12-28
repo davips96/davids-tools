@@ -4,14 +4,23 @@
 #
 #   bin/duet-tidy          take today's tidy: says "yours", or why it isn't
 #   bin/duet-tidy done     count today's tidy as done
+#   bin/duet-tidy idle <pid>...
+#                          say whether a background command still runs in the
+#                          session with that process (`pid` in list_sessions)
 #
 # A day's tidy counts only once it is done. Until then every session that
 # starts hears of it (hooks/sync-toolkit.sh), and the first one to finish its
 # task takes it. A session that takes it and stops halfway holds it for an hour.
 # One that ends after midnight counts for the day it was taken.
 #
+# "idle" is there because the app lists a session as "unread" or "idle" once its turn
+# has ended, also while a command it left in the background goes on, and archiving it
+# ends that command. Claude Code starts each command as a child of the session's
+# process, through a file in .claude/shell-snapshots.
+#
 # Exit status: 0 when the tidy is yours or now counts as done, 1 when it isn't
-# yours, 2 on a wrong argument.
+# yours, 2 on a wrong argument. "idle": 0 when nothing runs in any of them, 1 when
+# something does, 2 on a wrong argument or when the processes can't be read.
 
 dir="$HOME/.cache/davids-tools" stamp="$HOME/.cache/davids-tools/duet-tidy"
 claim="$stamp.claim" today=$(date +%F)
@@ -24,7 +33,22 @@ case $1 in
     rm -rf "$claim"
     echo "Today's tidy is done."
     exit 0 ;;
-  *) echo "usage: duet-tidy [done]" >&2; exit 2 ;;
+  idle)
+    shift
+    case "$*" in "" | *[!0-9\ ]*) echo "usage: duet-tidy idle <pid>..." >&2; exit 2 ;; esac
+    all=$(ps -axo ppid=,etime=,command=) && [ -n "$all" ] || { echo "Can't read the processes." >&2; exit 2; }
+    busy=0
+    for pid in "$@"; do
+      ran=$(printf '%s\n' "$all" | awk -v p="$pid" '$1 == p && index($0, "/.claude/shell-snapshots/") { print $2; exit }')
+      if [ -n "$ran" ]; then
+        echo "$pid: a command still runs in it, for $ran so far."
+        busy=1
+      else
+        echo "$pid: no command runs in it."
+      fi
+    done
+    exit $busy ;;
+  *) echo "usage: duet-tidy [done | idle <pid>...]" >&2; exit 2 ;;
 esac
 
 if [ "$(cat "$stamp" 2>/dev/null)" = "$today" ]; then

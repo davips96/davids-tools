@@ -67,6 +67,32 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.13.2 · 2026-12-28.3: sessions that are done with you say so, and can leave by themselves
+
+**Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
+
+- An answer you give in Duet, even just "merged", goes to the session that asked right
+  away, so its "needs you" mark clears.
+- Finished sessions can leave your lists without asking you, in Duet and on the Mac:
+  once its work is merged and saved and your questions are answered, a session archives
+  itself, and its channel says in one line which ones left. Say "archive finished
+  sessions without asking" to turn it on. Until then Duet asks each time, as before.
+- A session that still has a job running in the background is no longer archived. The
+  app's own list doesn't always show such a job, so the Mac now looks for it.
+- Duet offers you a new card for each channel.
+
+**Steps,** each skipped when already done:
+
+1. When Claude Duet is On and `context/preferences.md` has no "Finished sessions:" line
+   under "Claude Duet", add `Finished sessions: ask first` under the "Follow-ups:" line,
+   and copy the explanation from `global/PREFERENCES.example.md`.
+2. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"): both the channel
+   instructions and the notes changed. When the toolkit's tab already holds the 1.13.2
+   texts, only see that its status says the version is merged, and that the line about
+   the cards is under "Waits on the user" in the "Everything" tab. Skip the step when
+   that status says they are in place.
+
 ## 1.13.1 · 2026-12-28.2: one yes is enough to archive
 
 **Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
