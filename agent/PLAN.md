@@ -56,7 +56,10 @@ Phase 18 (1.13.0) has a session on the Mac archive what the user OKs in Duet, co
 the daily tidy only once it is done, sends new requests to a fresh session when one
 has filled up, and has long sessions look for messages between steps.
 
-Next: the user's first tries, listed in Phases 5 and 9 to 18. Otherwise
+Phase 19 (1.13.1) makes one yes enough to archive: the Mac takes the names from the
+notes when the app passes on only the yes, and tries again later what the app refused.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 19. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -497,15 +500,41 @@ What the app does, as tested on 2026-12-25 with two throwaway sessions:
 - [x] A reviewer, and two agents acting out the Mac's and Duet's side on paper.
   They found that a partial yes archived everything, that the acting session could be
   asked to archive itself, and that the channel text had no word for "none open".
-- [ ] Not explained: the app refused to archive one finished session as having "live
-  work (an agent run, a Remote Control client, a queued message or a background
-  task)". Its process had been started again the next morning and ran no turn. The line
-  stays, and the user can archive it from the sidebar.
+- [x] Not explained at the time: the app refused to archive one finished session as
+  having "live work". Phase 19 has the cause.
 - [ ] Exercised on real work (written, not yet tried): an archive OK'd in Duet carried
   out on the Mac under the new texts, a tidy that meets a refusal, a new
   request sent to a fresh session.
 
+## Phase 19: one yes is enough to archive (1.13.1)
+
+The first archive on a yes from Duet needed a second one: the app attached the yes and
+left out the offer that named the sessions. It then refused one of the three as having
+live work.
+
+- [x] The "To archive:" lines in the notes give the names when the offer is missing:
+  the quote has to be the attached yes, word for word and of the same time. Duet also
+  puts the titles in the reply it suggests.
+- [x] What the app counts as live, from its logs and every archive call since Dec 22: all
+  10 "live work" refusals were sessions whose running process had been linked to
+  Remote Control. The 4 that archived with a process still running never were, and the
+  rest had none left. The app's docs don't say.
+  Note: a session started from Duet or a phone is linked, and the app's idle sweep stops
+  it four hours after it last worked: 64 times in the logs since Nov 19, the latest at
+  4 hours and 12 minutes. One opened in the app's window was still running, and still
+  refused, nearly five hours after it was opened.
+- [x] The session that holds the yes plans one more try for after the sweep
+  (`send_later`). The channel instructions stay as they are, so there are no new cards.
+  Note: a session archived in Duet is ended on the server, and the Mac's app then stops
+  its process within a minute (8 of 8). Archiving there first would let the Mac archive at
+  once. Not used, since the user wants no process stopped to get past a refusal.
+- [ ] Exercised on real work: a planned try that archives a session, and a yes that
+  arrives without its offer.
+
 ## Later
+
+- The channel instructions say only "offer and yes attached". When they next change, have
+  the offer's suggested reply name the sessions there too.
 
 - A new project started from an empty folder, to exercise the new-project
   way in.

@@ -122,7 +122,8 @@ can be undone:
   undone,** however short the go-ahead is, and with or without the post it answers.
   The quotes say what it covers. Say in one line what you took it to cover, and
   start, since asking again makes the user say yes twice. Edits on a branch,
-  builds, test runs and a new version of a private page can be undone.
+  builds, test runs and a new version of a private page can be undone. So can
+  archiving finished sessions, where `archiving.md` says which ones the yes covers.
 - **Ask before a deletion, a push or a merge the user hasn't OK'd,** and before
   anything else that can't be undone or that "What needs the user's approval" in
   the global file lists. Two things are that OK: attached words that name it, and a
