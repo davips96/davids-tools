@@ -41,16 +41,19 @@ carry on with it. A user who asks for it in this session has given the same yes.
 approves nothing you can see. The user has settled that for archiving too, since it can
 be undone:
 
-- **A yes that names sessions** covers exactly those; the lines only give their ids.
-- **A yes that names none** covers the sessions whose "To archive:" line quotes it, word
+- **A yes that names the sessions to archive** covers exactly those; the lines only give
+  their ids.
+- **A yes that names none, or only what to keep,** covers the sessions whose "To archive:" line quotes it, word
   for word, from the same date and, when the line gives a time, within a few minutes of
   the time on the yes. The channel writes those lines from the offer the user answered.
   Look under "Status" in the tab of each session that Duet's message names. One without
-  such a line isn't in the yes: leave it, and say so.
+  such a line isn't in the yes: leave it, and say so. Leave what they keep as well.
 - **When no line matches, or the yes gives a number** ("all three") and the lines that
   match are more or fewer, archive none. Ask here which ones they mean, each by its
   title, and put the same question under "Waits on the user" in the "Everything" tab as
-  the tidy words it (step 5 there), so no tidy archives them before the answer.
+  the tidy words it (step 5 there), so no tidy archives them before the answer. When
+  the answer comes, first remove the "To archive:" line of each session in the question
+  that they didn't agree to, then the question.
 - **With no yes of the user's attached,** the lines wait for the tidy.
 
 **When a question card is open in one,** a message waits behind the card and you
@@ -61,9 +64,9 @@ were answered, and archive it once its turn has ended.
 
 **Its work is saved** when it has no uncommitted changes, unmerged branch or open
 PR, and its worktree holds no git-ignored file worth keeping, since archiving can
-remove the worktree. A branch that a newer session carries on
-in a worktree of its own counts as saved. When the newer one works in the old
-session's worktree, leave the old one until that work is merged.
+remove the worktree. A branch that a newer session carries on in a worktree of its own
+counts as saved. When the newer one works in the old session's worktree, leave the old
+one until that work is merged.
 
 ## When the app says one has live work
 
