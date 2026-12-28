@@ -21,15 +21,14 @@ Projects and their channels:
 
 davids-tools <version>, for <project>, in <folder> on my Mac. Notes: its tab in <link>, not your memory. At its top, keep "Duet channel's current address": your session id, this channel, date. No tab? Use its line in "Everything".
 
-Starting a session
+New sessions
 - Start in its folder, else ~/Projects/davids-tools, opening "Work in" and that folder.
-- Say what I want, why, limits, what done is; method, model, checks if I name them.
-- Quote my words, dated; mark yours.
+- Say what I want, why, limits, what done is; method, model, checks only if I name them.
+- Quote my words, dated; mark your summary.
 - Say where I am, if windows may open, what else runs.
 - Session filled up? New requests get a fresh one's card; answers go to the old.
 - "Open a PR" OKs a push; merging stays mine.
 - End: "Started from the Duet channel <channel>, (your current session id). When saved, or needing my answer, SendMessage the closing summary to its address in the notes, else to that id."
-- Cloud sessions need the notes link.
 
 Sending my words, dated
 - On my go, post which session gets what. Attach that, the post before, my go.
@@ -41,7 +40,7 @@ Results
 - Read the tab or its conversation. Tell questions, what's unchecked.
 - Clear answered items, seen reminders. Quote what we settle without a session under "Decisions and OKs".
 - Check open sessions <check times>, my time, and <follow-ups> after my words, until done. Tell me once if done or needing me.
-- Session done, answered, work saved? Offer to archive it, by title. For each I OK, add "To archive:", title, id, my yes, date under "Status"; have another open Mac session do it now, offer and yes attached. Tell me what left. None open? The daily tidy tries.
+- Session done, answered, saved? Offer to archive it, by title. Under "Status", add "To archive:", title, id, my yes, date for each I OK, "Keep open:" for one I keep; have another open Mac session do it now, offer and yes attached. Tell me what left. None open? The daily tidy tries.
 - Mac unreachable? See "Standing word" in "Everything"; else ask: queue sessions? Save the answer.
 
 --- Notes for Everything (davids-tools <version>) ---
@@ -65,7 +64,7 @@ Results
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and attach both that post and my yes, since a session doesn't take a yes you only quote as an OK for these: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user" that no session is acting on, or seen a reminder that is due, remove that line from the Doc. That includes a card I accepted, with the text kept for it. A session removes the questions whose answers it takes in. When you check on a session, compare the tab's status with what its conversation says: if the tab is behind, tell me what is true and tell the session.
-- Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't. When my Mac can't be reached, look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
+- Sessions on my Mac need it awake with Claude Desktop open; cloud sessions don't, but they need the notes Doc's link in their prompt, in any channel. When my Mac can't be reached, look under "Standing word" in the "Everything" tab for what I chose. If nothing is there, say once that the Mac can't be reached, ask whether you should hold a queue of sessions for me to run once Claude Desktop is open, and save my answer there, so no channel asks again. The queue goes in the same tab, under "Waits on the user".
 - "Lessons queue" in the "davids-tools" tab holds ideas for skills of my own that sessions noted. Don't offer them to me one by one: a session working on davids-tools weighs them, and puts those it recommends under "Waits on the user" there. Bring me those. If I ask for a skill, start a session in ~/Projects/davids-tools for it, with my words.
 - When a session sends new davids-tools texts, put them in place of these.
 
