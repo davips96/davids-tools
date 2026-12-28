@@ -67,10 +67,10 @@ Each fact has one home. Before saving one, ask who needs it:
    belongs to the folder this session started in.
 4. Fold decisions the tab holds that the plan doesn't have yet into
    `agent/PLAN.md`.
-5. When "Status" has an "After the merge:" line whose PR `gh pr view` shows as merged,
-   do what a session does after its own merge ("Finishing a session" in the global
-   file), remove the line and correct the status, since the session that opened the PR
-   may be archived.
+5. When "Status" has an "After the merge:" line, look at its PR with `gh pr view`, since
+   the session that opened it may be archived. Merged: do the steps on the line, then
+   remove it and correct the status. Closed without a merge: remove it, and ask under
+   "Waits on the user" what becomes of the branch.
 
 **When a decision isn't ready to build from,** because it leaves out something
 the work depends on, contradicts the intent or another decision, or changes the
@@ -174,7 +174,8 @@ The start line then says so.
   answers to your questions and changes to this task still come to you.
 - End every closing summary from then on with: "This session filled up: a new request
   goes to a fresh one, and answers to its questions still come here." Duet goes by
-  that line while this session is open. So save in the tab and `agent/` whatever a fresh session needs.
+  that line while this session is open. Leave it out when you end on "Finished: archive
+  this session.". So save in the tab and `agent/` whatever a fresh session needs.
 - A new request that reaches you all the same is yours to do: sending the user
   elsewhere costs them more.
 
@@ -216,7 +217,7 @@ daily tidy when the start line spoke of it and the whole task is done
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
    earlier one, and any older than a day once the status holds what still matters;
-   "To archive:", "Replaced:" and "Keep open:" lines stay (`archiving.md`).
+   "To archive:", "Replaced:", "Keep open:" and "After the merge:" lines stay.
    The questions go under "Waits on the user". Work that belongs to no one project
    has both in the "Everything" tab, the summary right above "Waits on the user".
 2. **A message to the channel,** when a Duet channel started this session: the
@@ -232,6 +233,11 @@ daily tidy when the start line spoke of it and the whole task is done
 - **The rest is complete in itself:** what changed, what was checked and what wasn't, the
   PR's link, and the questions.
   Say when captures are in the session, since Duet may not show them.
+- **When you leave a PR for the user to merge,** put what the merge leaves to do under
+  "Status": "After the merge:", the PR's link and each step, such as deleting the branch
+  or a deploy. Another session does them, since this one may be archived by then. Move
+  the git-ignored files worth keeping out of your worktree and remove it, but keep the
+  branch.
 - **When the work came in a later message whose wrapper says not to reply,** skip
   the message, in an interview for a new project too: the other two places are
   enough.

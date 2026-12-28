@@ -46,7 +46,7 @@ case $1 in
       above="$above$up "
       line=$(printf '%s\n' "$all" | awk -v p="$up" '$1 == p { print $2, index($0, "/.claude/shell-snapshots/"); exit }')
       up=${line%% *}
-      case $own$line in 1*" 0" | 1) ;; 1*) set -- "$up"; own="" ;; esac
+      [ -z "$own" ] || case $line in "" | *" 0") ;; *) set -- "$up"; own="" ;; esac
     done
     [ -z "$own" ] || { echo "Run by no session, so there is no self." >&2; exit 2; }
     busy=0

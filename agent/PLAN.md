@@ -565,6 +565,10 @@ keep it, since another session takes the answer. A question that blocks its task
   Note: archived in Duet, a session that showed as needing the user stopped doing so there
   at once, without being woken, and its process ended within a minute. The Mac still
   showed it as needing them.
+  Note: another session can archive it on the Mac. All four tries went through with no
+  approval asked: one on a yes by name, three on the standing yes, each with the user's
+  words and date in the `reason`. Two of them were live, and their processes ended within
+  25 seconds of the archive in Duet.
   Note: a message that ended another one's question cleared its mark in Duet too, once it
   closed on a statement. The Mac's list kept the mark, so only the Mac's archive clears it
   there.
@@ -572,6 +576,9 @@ keep it, since another session takes the answer. A question that blocks its task
   session with a command still running in the background. `bin/duet-tidy idle` looks for
   the commands themselves. Seen for real on a session at work, and tested in
   `bin/check-duet`. A pinned session does show as pinned.
+- [x] A reviewer. It found that the new check could look at the asking session instead of
+  the one asked about, that nobody did a project's own steps after a merge, and that a
+  turn waiting on a question card no longer counted as one.
 - [ ] Exercised on real work: a channel that archives on the closing line, a tidy that
   archives on a standing yes, an "After the merge:" line taken by another session, a
   subagent left running in the background.

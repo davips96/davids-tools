@@ -167,8 +167,8 @@ Only Duet can apply them. The texts are in
 
 An update hands them over again only when its `CHANGES.md` entry says the texts
 changed. A channel for a new project gets its text from the session that started
-the project (`new-project.md`). When the user changes their check times or how finished sessions leave, write it
-in `context/preferences.md` and hand the texts over again.
+the project (`new-project.md`). When the user changes their check times or how finished
+sessions leave, write it in `context/preferences.md` and hand the texts over again.
 
 ## Turn it off
 
