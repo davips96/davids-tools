@@ -67,6 +67,32 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.13.0 · 2026-12-28.1: finished sessions leave your list, and long ones stay fresh
+
+**Tell the user** (with "Claude Duet" Off, only the last point):
+
+- When you OK an archive in Duet, a session on your Mac does it right then, so the
+  sessions leave your Mac's list and not only Duet's.
+- The daily tidy is now the backup, and a day no longer goes without one because the
+  session that had it stopped on questions. When it isn't allowed to archive a
+  session, it leaves you one question in the notes instead of an approval on your
+  phone. Say you want to keep a session, and it is left alone.
+- When a session has filled up and gone on from a summary, your next request goes to a
+  fresh one: Duet offers its card.
+- While a session works on something long, it looks for your messages between steps,
+  so a question or a change no longer waits until it is done.
+- Duet offers you a new card for each channel.
+- Dates and times in the notes come from the clock.
+
+**Step,** skipped when already done:
+
+1. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"): both the channel
+   instructions and the notes changed. When the toolkit's tab already holds the 1.13.0
+   texts, only see that its status says the version is merged, and that the line about
+   the cards is under "Waits on the user" in the "Everything" tab. Skip the step when
+   that status says they are in place.
+
 ## 1.12.0 · 2026-12-26.1: smoother new projects, and renders wait their turn
 
 **Tell the user** (with "Claude Duet" Off, only the first three points):

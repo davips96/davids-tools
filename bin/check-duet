@@ -6,7 +6,9 @@
 #
 # With the "Claude Duet" setting Off, unmarked or missing, the hook must stay
 # silent, as it was before the setting existed. With it On, it must name the
-# skill and the Doc, and give the daily tidy to the day's first session only.
+# skill and the Doc, speak of the daily tidy until a session has done it, and
+# tell a session that went on from a summary so. bin/duet-tidy must give the
+# tidy to one session at a time, and count it only once it is done.
 # Also checks that each skill has a description the app can parse, and that the
 # files the Duet side points to exist, and that the channel instructions, filled
 # in with the default check times, fit in what a Duet channel holds and leave no
@@ -54,30 +56,49 @@ printf '\n## Project overrides\n\nChoice: On\n' >>"$prefs"
 silent "Off, with an On in a later section: silent"
 
 mark "On (the user, 2026-01-01)" "https://claude.ai/artifact/abc123"
-out=$(byhand)
-case $out in
-  *tidy*) no "On, run by hand: no tidy" "$out" ;;
-  *work-with-duet*) ok "On, run by hand: no tidy" ;;
-  *) no "On, run by hand: no tidy" "$out" ;;
-esac
+tidy() { HOME="$tmp/home" "$top/bin/duet-tidy" "$@"; }
+cache="$tmp/home/.cache/davids-tools"
+want() { # name, text it must hold, text it must not hold, output
+  case $4 in *"$3"*) [ -z "$3" ] || { no "$1" "$4"; return; } ;; esac
+  case $4 in *"$2"*) ok "$1" ;; *) no "$1" "$4" ;; esac
+}
+want "On, run by hand: skill" "work-with-duet" "" "$(byhand)"
 out=$(hook)
 case $out in
-  *"Claude Duet is on"*work-with-duet*"https://claude.ai/artifact/abc123."*"daily tidy is yours"*) ok "On, first session today: skill, Doc and tidy" ;;
-  *) no "On, first session today: skill, Doc and tidy" "$out" ;;
+  *"Claude Duet is on"*work-with-duet*"https://claude.ai/artifact/abc123."*"tidy isn't done yet"*) ok "On, start: skill, Doc and tidy" ;;
+  *) no "On, start: skill, Doc and tidy" "$out" ;;
 esac
-out=$(hook)
-case $out in
-  *tidy*) no "On, second session today: no tidy" "$out" ;;
-  *work-with-duet*abc123*) ok "On, second session today: no tidy" ;;
-  *) no "On, second session today: no tidy" "$out" ;;
-esac
-sleep 20 | HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" >"$tmp/held" &
-sleep 5
+want "On, the next start before the tidy is done: told too" "tidy isn't done yet" "" "$(hook)"
+out=$(tidy) && want "duet-tidy: the first to ask gets it" "Yours" "Not" "$out" || no "duet-tidy: the first to ask gets it" "$out"
+out=$(tidy) && no "duet-tidy: the second doesn't, status 1" "$out" || want "duet-tidy: the second doesn't, status 1" "another session" "" "$out"
+want "On, a tidy under way: still not done" "tidy isn't done yet" "" "$(hook)"
+touch -t 202601010000 "$cache/duet-tidy.claim"
+out=$(tidy) && ok "duet-tidy: one left halfway goes to the next" || no "duet-tidy: one left halfway goes to the next" "$out"
+tidy done >/dev/null && ok "duet-tidy done: status 0" || no "duet-tidy done: status 0"
+out=$(tidy) && no "duet-tidy: not again once done" "$out" || want "duet-tidy: not again once done" "is done" "" "$out"
+want "On, after the tidy: no tidy" "work-with-duet" "tidy" "$(hook)"
+echo 2026-01-01 >"$cache/duet-tidy"
+want "On, the next day: tidy again" "tidy isn't done yet" "" "$(hook)"
+rm -rf "$cache"
+got=$(for i in 1 2 3 4 5 6 7 8; do tidy & done | grep -c "^Yours"; wait)
+[ "$got" = 1 ] && ok "duet-tidy: eight at once, one gets it" || no "duet-tidy: eight at once, one gets it" "$got"
+tidy nonsense >/dev/null 2>&1; [ $? = 2 ] && ok "duet-tidy: wrong argument, status 2" || no "duet-tidy: wrong argument, status 2"
+sleep 20 | HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" duet >"$tmp/held" &
+held=$! tries=0
+until grep -q work-with-duet "$tmp/held" || [ "$tries" -ge 50 ]; do sleep 0.1; tries=$((tries + 1)); done
+kill "$held" 2>/dev/null
 grep -q work-with-duet "$tmp/held" && ok "On, stdin held open: doesn't hang" || no "On, stdin held open: doesn't hang"
-out=$(HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" duet)
-case $out in *tidy*) no "after a clear: the Duet line, no tidy" "$out" ;; *work-with-duet*) ok "after a clear: the Duet line, no tidy" ;; *) no "after a clear: the Duet line, no tidy" "$out" ;; esac
-echo 2026-01-01 >"$tmp/home/.cache/davids-tools/duet-tidy"
-case $(hook) in *"tidy is yours"*) ok "On, the next day: tidy again" ;; *) no "On, the next day: tidy again" ;; esac
+again() {
+  printf '{"session_id":"x","hook_event_name":"SessionStart","source":"%s"}' "$1" |
+    HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" duet
+}
+want "after a clear: the Duet line, and the tidy when not done" "tidy isn't done yet" "" "$(again clear)"
+want "after a clear: nothing about a summary" "work-with-duet" "summary" "$(again clear)"
+want "after a compaction: says it goes on from a summary" "goes on from a summary" "" "$(again compact)"
+echo 2026-01-01 >"$cache/duet-tidy.claim/day"; tidy done >/dev/null
+out=$(tidy) && ok "duet-tidy: one ended after midnight counts for the day before" || no "duet-tidy: one ended after midnight counts for the day before" "$out"
+tidy done >/dev/null
+want "after a clear, once the tidy is done: no tidy" "work-with-duet" "tidy" "$(again clear)"
 mark "On (the user, 2026-01-01)" ""
 case $(hook) in *"no link in context/preferences.md yet"*) ok "On without a link: says so" ;; *) no "On without a link: says so" ;; esac
 mv "$tmp/origin.git" "$tmp/gone"
@@ -90,7 +111,7 @@ for f in "$top"/skills/*/SKILL.md "$top"/.claude/skills/*/SKILL.md; do
   case $d in "" | *": "* | *" #"*) no "description parses: ${f#"$top"/}" "$d" ;; esac
 done
 ok "skill descriptions checked"
-for f in skills/work-with-duet/SKILL.md skills/work-with-duet/setting-up.md skills/work-with-duet/new-project.md duet/handover.md; do
+for f in skills/work-with-duet/SKILL.md skills/work-with-duet/archiving.md skills/work-with-duet/setting-up.md skills/work-with-duet/new-project.md duet/handover.md; do
   [ -f "$top/$f" ] && ok "exists: $f" || no "exists: $f"
 done
 

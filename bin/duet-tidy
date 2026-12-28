@@ -1,0 +1,46 @@
+#!/bin/sh
+# duet-tidy: says whose the daily tidy of finished sessions is, for the
+# "Claude Duet" setting (skills/work-with-duet/archiving.md).
+#
+#   bin/duet-tidy          take today's tidy: says "yours", or why it isn't
+#   bin/duet-tidy done     count today's tidy as done
+#
+# A day's tidy counts only once it is done. Until then every session that
+# starts hears of it (hooks/sync-toolkit.sh), and the first one to finish its
+# task takes it. A session that takes it and stops halfway holds it for an hour.
+# One that ends after midnight counts for the day it was taken.
+#
+# Exit status: 0 when the tidy is yours or now counts as done, 1 when it isn't
+# yours, 2 on a wrong argument.
+
+dir="$HOME/.cache/davids-tools" stamp="$HOME/.cache/davids-tools/duet-tidy"
+claim="$stamp.claim" today=$(date +%F)
+
+case $1 in
+  "") ;;
+  done)
+    day=$(cat "$claim/day" 2>/dev/null)
+    mkdir -p "$dir" && echo "${day:-$today}" >"$stamp" || exit 1
+    rm -rf "$claim"
+    echo "Today's tidy is done."
+    exit 0 ;;
+  *) echo "usage: duet-tidy [done]" >&2; exit 2 ;;
+esac
+
+if [ "$(cat "$stamp" 2>/dev/null)" = "$today" ]; then
+  echo "Not yours: today's tidy is done."
+  exit 1
+fi
+mkdir -p "$dir" || exit 1
+# Moving a stale claim aside keeps two sessions from both clearing it. Should they
+# meet in the same instant all the same, the tidy is done twice, which harms nothing.
+if [ -n "$(find "$claim" -prune -mmin +60 2>/dev/null)" ]; then
+  mv "$claim" "$claim.$$" 2>/dev/null && rm -rf "$claim.$$"
+fi
+if mkdir "$claim" 2>/dev/null; then
+  echo "$today" >"$claim/day"
+  echo "Yours: do today's tidy now, then run: duet-tidy done"
+else
+  echo "Not yours: another session is doing today's tidy."
+  exit 1
+fi

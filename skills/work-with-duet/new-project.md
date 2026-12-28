@@ -124,8 +124,9 @@ status in place of the old one, and in the build session's prompt when there is 
 ## 6. Hand the build to a fresh session
 
 An interview fills most of a session's context, so a fresh one builds better from
-the files. Duet starts it as soon as it gets your message, and you build until it is
-there, so work never waits. When the user asked to stop at the intent, skip this.
+the files. Duet offers its card as soon as it gets your message, the user presses
+Start on it, and you build until it is there, so work never waits. When the user
+asked to stop at the intent, skip this.
 
 **The session that held the interview:**
 
@@ -143,8 +144,8 @@ there, so work never waits. When the user asked to stop at the intent, skip this
    switch back. Release the machine lock, and do your finishing steps now, without
    the tidy. Then answer with the last commit, that branch, and what the user said
    that isn't in the files yet. From then on change nothing in the project.
-5. End with the tidy, when it is yours, and your closing summary: the interview is
-   done, and which session builds. Leave that session's title in the status.
+5. End with the tidy, when it isn't done yet (`archiving.md`), and your closing
+   summary: the interview is done, and which session builds. Leave that session's title in the status.
 6. When no build session comes, go on with the plan as any session does.
 
 **The build session:**

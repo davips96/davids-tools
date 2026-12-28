@@ -151,9 +151,9 @@ when sessions put it where Duet can see it.
   when they sometimes start a session from Duet.
 - **On:** the notes about projects live in a private Claude Doc, one tab per
   project, that Duet reads too. A session Duet started saves there, then tells
-  the Duet channel it came from that it is done or needs an answer. The first
-  session of each day archives the finished ones from earlier days, which the
-  user can reopen; choosing On is their OK for that. Asking where things stand
+  the Duet channel it came from that it is done or needs an answer. Once a day,
+  a session archives the finished ones from earlier days, which the user can
+  reopen; choosing On is their OK for that. Asking where things stand
   is then a question for Duet. It needs the Claude Docs connector on, in Claude
   Code and in Duet, and two texts that Duet applies once the user accepts them.
 

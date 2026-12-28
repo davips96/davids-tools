@@ -129,10 +129,10 @@ always run on Opus. A departure the user states holds for that task.
   the user's words, quoted and dated; what waits on them, answerable from the
   file alone; results a later session would redo; dated reminders; their own
   skills. Its `README.md` is the index; with none, run `hooks/sync-toolkit.sh`.
-- **Read your project's file at the start,** and record things as they
-  settle, replacing old status and waits lines, never the user's words.
-  Sessions share the repo, so change only the lines that settled, and commit
-  only your files right after.
+- **Read your project's file at the start,** and record things as they settle,
+  dated by the clock (run `date`), replacing old status and waits lines, never
+  the user's words. Sessions share the repo, so change only the lines that
+  settled, and commit only your files right after.
 - **The standing word** (`standing.md`, and a project file's standing words)
   changes only on the user's word, in the session that writes it. A delivered
   reminder leaves. Check a PR's state with `gh` before calling it open.
