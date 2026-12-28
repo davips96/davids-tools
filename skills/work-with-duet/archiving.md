@@ -1,8 +1,9 @@
 # Archiving finished sessions
 
 For the session that carries out the user's yes to an archive, or takes the daily
-tidy. An archive made from Duet can leave the session on the Mac's list, so a
-session on the Mac does it. The user can reopen any of them.
+tidy. An archive made from Duet can leave the session on the Mac's list, and the app
+refuses one whose process still runs, so a session on the Mac archives it on both
+sides, in Duet first. The user can reopen any of them.
 
 ## On the user's yes
 
@@ -19,10 +20,11 @@ on the Mac to archive them right then, with its offer and the yes attached.
    have the same names: `get_session` takes the id Duet knows it by and gives the
    `sessionId` that `archive_session` needs. Go by the title when that finds nothing.
    Titles repeat, so when several have it, take none and say so.
-3. **Check that it can go:** no turn runs in it, its questions were answered or
-   dropped, and its work is saved (below). It may be from today and say that it needs
-   the user.
-4. **Archive them** as "One at a time" below says. Don't message them first, since
+3. **Check that it can go:** no turn or background work runs in it, its questions were
+   answered or dropped, and its work is saved (below). It may be from today and say that
+   it needs the user. Check before the next step, which ends its process.
+4. **Archive each one in Duet, then on the Mac,** as "Both sides" and "One at a time"
+   below say. Don't message them first, since
    waking a long session costs usage. When you are one of them, do the others, leave
    your own line for the tidy and say so, since archiving yourself ends this
    conversation before the rest is done.
@@ -43,9 +45,9 @@ be undone:
 
 - **A yes that names the sessions to archive** covers exactly those; the lines only give
   their ids.
-- **A yes that names none, or only what to keep,** covers the sessions whose "To archive:" line quotes it, word
-  for word, from the same date and, when the line gives a time, within a few minutes of
-  the time on the yes. The channel writes those lines from the offer the user answered.
+- **A yes that names none, or only what to keep,** covers the sessions whose "To
+  archive:" line quotes it, word for word, from the same date and, when the line gives a
+  time, within a few minutes of the time on the yes. The channel writes those lines from the offer the user answered.
   Look under "Status" in the tab of each session that Duet's message names. One without
   such a line isn't in the yes: leave it, and say so. Leave what they keep as well.
 - **When no line matches, or the yes gives a number** ("all three") and the lines that
@@ -68,14 +70,26 @@ remove the worktree. A branch that a newer session carries on in a worktree of i
 counts as saved. When the newer one works in the old session's worktree, leave the old
 one until that work is merged.
 
-## When the app says one has live work
+## Both sides
 
 The app refuses a session whose process is still linked to Remote Control, as one that
-Duet or the phone started is, also when its turn has ended. It stops that process
-itself once the session has been idle for four hours, and the archive then goes
-through. One that was opened in the app's window can keep its process until the app
-restarts. Never stop a process or end the session some other way to get past a refusal.
-On the user's yes, try once more:
+Duet or the phone started is, also when its turn has ended. Archiving it in Duet makes
+the app end that process, within a minute. So, for each session the user's yes covers
+that `list_sessions` shows as `live`:
+
+1. **Archive it in Duet:** `archive_session` of the `claude-code-remote` tools, with the
+   id Duet knows it by (`session_...`). Skip this without that tool or that id.
+2. **Wait until `list_sessions` no longer shows it as `live`,** for two minutes at most.
+3. **Archive it on the Mac,** also when it is still live by then: the app's answer decides.
+
+One that isn't live goes straight to the Mac's archive. End a process in no other way.
+A session that no yes covers, as in step 4 of the tidy, is archived on the Mac alone.
+
+## When the app says one has live work
+
+Archiving in Duet first doesn't end every process: one that was opened in the app's
+window can keep it until the app restarts. The app stops the others itself after four
+idle hours. On the user's yes, try once more:
 
 1. **Plan the try** after the last archive call, one for all the refused ones: a message
    to yourself with `send_later` (the `claude-code-remote` tools), four hours and 15
@@ -88,7 +102,7 @@ On the user's yes, try once more:
    restarts, and that they can archive it from the app's sidebar.
 3. **When the message comes,** read each one's lines again. Leave a session whose "To
    archive:" line is gone, that the user wants to keep (step 3 of the tidy), or that they
-   have given new work. Check that the others can go, archive them, and remove the lines
+   have given new work. Check that the others can go, archive them on both sides, and remove the lines
    of those that went. End with the result in this conversation, and send the channel no
    message.
 4. **When the app refuses one again,** plan no further try: its line stays, and each
@@ -107,9 +121,9 @@ tidy for the end of the task.
    before 1.13.0) and "Keep open:" lines, and the tidy's question in the "Everything"
    tab (step 5). List the sessions (`list_sessions`).
 3. **Archive each session a "To archive:" line names.** The line holds the user's yes,
-   so only steps 2, 3 and 5 above hold for it. When the user has given it new work
-   since the line's time, leave it and remove the line. Remove the line too when a
-   list with `include_archived` and a `limit` of 200 shows it archived or doesn't
+   so only steps 2 to 5 above hold for it, without planning another try. When the user
+   has given it new work since the line's time, leave it and remove the line. Remove the
+   line too when a list with `include_archived` and a `limit` of 200 shows it archived or doesn't
    hold it. Three kinds are not yours to archive:
    - one that the tidy's open question names, since it waits for a new yes;
    - one that a "Keep open:" line names too: the later line counts, so remove the
@@ -135,8 +149,8 @@ tidy for the end of the task.
 
 ## One at a time
 
-Call `archive_session` alone in its response, one session per call. Give it the
-`label` from the list as `session`, and a `reason` with no double quotes in it, which
+Call `archive_session` alone in its response, one session per call, on either side. Give
+the Mac's the `label` from the list as `session`, and a `reason` with no double quotes in it, which
 says that the user OK'd it, when and in which words, if they did. Without either, the app
 rewrites the call and the check gives no verdict.
 

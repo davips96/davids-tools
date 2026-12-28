@@ -73,9 +73,11 @@ had no versions before 1.0.0, the first release with this file.
 
 - One yes in Duet is now enough to archive sessions, also when the app passes on only
   the yes and not the offer it answers.
-- When the app won't let go of a session that has just finished, your Mac tries it
-  again about four hours after it last worked, without asking you. One that was opened
-  in the app's window can stay until the app restarts; each day's tidy tries it.
+- A session that has just finished leaves your list right away: your Mac archives it in
+  Duet first, which makes the app let go of it, and then on the Mac.
+- When the app still won't let go of one, your Mac tries it again about four hours after
+  it last worked, without asking you. One that was opened in the app's window can stay
+  until the app restarts; each day's tidy tries it.
 - With the 1.13.0 cards accepted, there is no new card: only Duet's own notes change.
 
 **Step,** skipped when already done:

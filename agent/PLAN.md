@@ -57,7 +57,8 @@ the daily tidy only once it is done, sends new requests to a fresh session when 
 has filled up, and has long sessions look for messages between steps.
 
 Phase 19 (1.13.1) makes one yes enough to archive: the Mac takes the names from the
-notes when the app passes on only the yes, and tries again later what the app refused.
+notes when the app passes on only the yes, archives in Duet first so the app lets go of
+the session, and tries again later what the app still refused.
 
 Next: the user's first tries, listed in Phases 5 and 9 to 19. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
@@ -525,9 +526,13 @@ live work.
   refused, nearly five hours after it was opened.
 - [x] The session that holds the yes plans one more try for after the sweep
   (`send_later`). The channel instructions stay as they are, so there are no new cards.
-  Note: a session archived in Duet is ended on the server, and the Mac's app then stops
-  its process within a minute (8 of 8). Archiving there first would let the Mac archive at
-  once. Not used, since the user wants no process stopped to get past a refusal.
+- [x] The Mac's session archives in Duet first, at the user's word, so a finished session
+  leaves the list at once and the planned try is the backup. It does both sides itself:
+  it can check the work before the process ends, and no channel text changes.
+  Note: a session archived in Duet is ended on the server, and the app then stops its
+  process within a minute (8 of 8 in the logs). Tried for real on a session idle for half
+  an hour: its process ended 20 seconds later, and the Mac's archive went through, with no
+  approval asked. It doesn't help one opened in the app's window.
 - [x] A reviewer, and an agent that replayed the message of the first real archive. It
   archives on the one yes now. They found that a tidy could archive what a session had
   just asked about, and that a name in the yes itself counted for less than a line.
