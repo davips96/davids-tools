@@ -1,6 +1,6 @@
 ---
 name: work-with-duet
-description: How a session works when the user follows their projects through Claude Duet - where each fact is saved, what a go-ahead or an OK given in Duet covers, where the closing summary goes, starting a new project through Duet, and the daily tidy of finished sessions. Use when the SessionStart hook says Claude Duet is on, or when turning the "Claude Duet" setting on or off.
+description: How a session works when the user follows their projects through Claude Duet - where each fact is saved, what a go-ahead or an OK given in Duet covers, where the closing summary goes, starting a new project through Duet, and archiving finished sessions. Use when the SessionStart hook says Claude Duet is on, when a message from Duet asks to archive sessions, or when turning the "Claude Duet" setting on or off.
 ---
 
 # Working with Duet
@@ -13,9 +13,11 @@ closing summary is where Duet looks for it.
 
 This skill replaces the global file and the other skills on four things only:
 where notes go, who hears the result, when a reminder leaves, and how a new
-project's conversation is held. Two files in this skill's folder hold what one
+project's conversation is held. Three files in this skill's folder hold what one
 situation needs:
 
+- `archiving.md`, when the user OKs archiving sessions, or the start line says that
+  today's tidy isn't done yet;
 - `new-project.md`, when the opening prompt asks to start a new project, to carry
   on a new one, or to take over its build;
 - `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
@@ -142,8 +144,36 @@ can be undone:
   undone and ask for it in the closing summary, saying they need to OK it in this
   session or on a card from Duet.
 
+## While you work
+
+- **Look for new messages between the steps of a long task:** after each commit, each
+  background run and each subagent that reports, and before the closing summary, call
+  `ReadNotifications` until nothing is left. What Duet passes on is otherwise shown
+  only once your turn ends, however long that takes. A session without that tool ends
+  its turn while a background run goes, when nothing else is left to do meanwhile.
+- **Act on what it brings at that same point,** since it is shown only once: answer a
+  question, send what the user asked to see, or work a change in, then carry on with
+  the rest of the task. "An OK given in Duet" says what the words cover.
+
+### When this session fills up
+
+A session that fills up goes on from a summary of itself, and details are lost in it.
+The start line then says so.
+
+- Finish the task you are on, from the files, the tab and the summary. The user's
+  answers to your questions and changes to this task still come to you.
+- End every closing summary from then on with: "This session filled up, so the next
+  request starts a fresh one." Duet goes by that line. So save in the tab and `agent/`
+  whatever a fresh session needs.
+- A new request that reaches you all the same is yours to do: sending the user
+  elsewhere costs them more.
+
 ## Saving to the Doc
 
+- **Give each date and time as the clock has it:** run `date` right before you write
+  one, since a time worked out from memory is off by minutes or hours, and later
+  sessions go by it. The user's words carry the time on the message that brought them,
+  turned into their time zone.
 - Change only the lines that settled: replace a line by quoting it, or insert
   under its heading. Other sessions and Duet write there too, so when an edit is
   refused because the line changed, read it again and keep both.
@@ -168,14 +198,15 @@ can be undone:
 
 When the work is done, or stops on the user's answer, the summary goes in two
 places, every time, because Duet looks there and a message can fail to arrive. Not
-for progress, and not at the end of each turn. After the finishing steps, in this
-order:
+for progress, and not at the end of each turn. After the finishing steps, and the
+daily tidy when the start line spoke of it and the whole task is done
+(`archiving.md`), in this order:
 
 1. **The project's tab,** under "Status": a paragraph that opens with "Done" or
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
    earlier one, and any older than a day once the status holds what still matters;
-   a "Replaced:" line stays for the tidy.
+   a "To archive:" line stays until that session is archived.
    The questions go under "Waits on the user". Work that belongs to no one project
    has both in the "Everything" tab, the summary right above "Waits on the user".
 2. **A message to the channel,** when a Duet channel started this session: the
@@ -197,64 +228,3 @@ order:
   behind that channel. Read the address line once more and send to the id there when
   it is new, then to the newest id Duet gave you when that is another one. When all
   are refused, send it nowhere else, and say so in the closing report.
-
-## A session that a newer one replaced
-
-A session that ended on a question goes on saying that it needs the user after a
-newer one has their answers. The Duet channel that started it offers to archive it.
-On the user's yes it does, and adds a line under "Status" in the project's tab:
-"Replaced:", the session's title, its id, the date and the time. Archiving from Duet can leave the
-session on the Mac's list, still asking, so the daily tidy archives it there too.
-
-When the user asks you to close one:
-
-1. Check that its work is saved (the tidy's test below) and that its questions were
-   answered elsewhere. When something is left to save or do, tell the user first.
-2. Archive it with `archive_session`, without messaging it, since waking a long
-   session costs usage. One that ended its turn on a question archives like any
-   other.
-3. The app refuses one it counts as still working:
-   - its turn is running: tell it with `SendMessage` that it is done and where its
-     questions were answered, and archive it once its turn has ended;
-   - a question card is open in it: a message waits behind the card, and you can't
-     stop the session. Ask the user to answer the card with anything, after which
-     you can archive it, or to archive it from the app's sidebar.
-
-## The daily tidy
-
-When the start line says the tidy is yours, do it once the whole task is finished,
-right before the closing report. A turn that ends on questions, or that waits for
-anything else from the user, is still mid-task: leave the tidy for the end. When that
-end comes on a later day, skip it, since that day's first session has its own.
-
-Read "Status" in every tab of the Doc for "Replaced:" lines, list the sessions
-(`list_sessions`), and archive each one that passes every test:
-
-- it was last active before today, in the user's time zone;
-- nothing runs in it, and its state isn't waiting for input or failed;
-- its last message reports finished work and asks nothing, and nothing in the
-  Doc waits on the user for it;
-- its work is saved: no uncommitted changes, unmerged branch or open PR, since
-  archiving can remove its worktree;
-- it isn't pinned or open on screen.
-
-A session that a "Replaced:" line names has the user's yes already: it may be from
-today, wait for input and end on a question, and only the tests on running, saved
-work and being pinned or open hold. A branch that the newer session carries on in a
-worktree of its own counts as saved. When it works in the old session's worktree,
-leave the old one until that work is merged, since archiving can remove the
-worktree. When the user has given the old session new work since the line's time,
-leave it and remove the line.
-
-Find it by the line's id (`get_session` takes the id Duet knows it
-by), or by its title when that finds nothing. Titles repeat, so when several have
-that title, take none and say so in the report. Remove the line once the session is
-archived, or when a list with `include_archived` and a `limit` of 200 shows it
-archived or doesn't hold it.
-
-Archive them one at a time with `archive_session`. One that the app refuses as still
-working stays for another day; never stop its process to force it. When a permission
-check refuses one, end the tidy there and leave the rest for another day, since each
-further try can put an approval on the user's phone: don't try again or ask about it.
-Say in one line of the report which ones were archived. The user can reopen any of
-them.

@@ -19,29 +19,30 @@ Projects and their channels:
 
 --- Channel instructions (davids-tools <version>) ---
 
-For <project>, in <folder> on my Mac (davids-tools <version>). Notes: its tab in <link>, not your memory. At its top, keep "Duet channel's current address": your session id, this channel, date. No tab? Use its "Quiet projects" line in "Everything".
+For <project>, in <folder> on my Mac (davids-tools <version>). Notes: its tab in <link>, not your memory. At its top, keep "Duet channel's current address": your session id, this channel, date. No tab? Its line in "Everything".
 
 Starting a session
-- Start in the project's folder, else in ~/Projects/davids-tools, opening "Work in" and that folder.
+- Start in the project's folder, else ~/Projects/davids-tools, opening "Work in" and that folder.
 - Say what I want, why, scope, limits, what done is; method, model, checks only if I name them.
-- Quote my words, dated; mark your summary as yours.
+- Quote my words, dated; mark your summary.
 - Say where I am, if windows may open, what else runs.
+- Old one went on from a summary? New requests get a fresh session's card; answers go to the old.
 - "Open a PR" OKs a push; merging stays mine.
 - End: "Started from the Duet channel <channel>. When saved, or needing my answer, SendMessage the closing summary to its address in the notes, read right before; if missing or refused, (your current session id)."
 - Cloud sessions need the notes link.
 
-Sending my words, quoted, dated
-- On my go, post which session gets what. Attach that, the post before my go, and my go.
+Sending my words, dated
+- On my go, post which session gets what. Attach that, the post before, my go.
 - Send answers with their questions. Session gone? Start another.
-- Before I approve a deletion, push or merge, name each item; attach that and my yes.
-- Won't act on my go? Card at once (ask_to_message_session), long notes in the tab.
+- Before I OK a deletion, push or merge, name each; attach that and my yes.
+- Won't act on my go? Card (ask_to_message_session), notes in the tab.
 
 Results
-- Read the tab or its conversation, message or not. Tell all questions and what's unchecked.
-- Clear answered items and seen reminders. Quote what we settle without a session under "Decisions and OKs".
-- Check open sessions <check times>, my time; after sending my words, also at <follow-ups>, until done. Tell me once if one's done or needs me.
-- Old session, answered in a newer, work saved? Offer to archive it. On my yes, do; under "Status" add "Replaced:", title, id, date. Refused? Tell it it's done.
-- Mac unreachable? See "Standing word" in "Everything"; else ask: queue sessions? Save my answer there.
+- Read the tab or its conversation, message or not. Tell questions, what's unchecked.
+- Clear answered items, seen reminders. Quote what we settle under "Decisions and OKs".
+- Check open sessions <check times>, my time; after my words, also at <follow-ups>, until done. Tell me once if done or needing me.
+- Session done or replaced, work saved? Offer to archive it, by title. On my yes, add "To archive:", title, id, date under "Status"; have an open Mac session do it now, offer and yes attached.
+- Mac unreachable? See "Standing word" in "Everything"; else ask: queue sessions? Save it there.
 
 --- Notes for Everything (davids-tools <version>) ---
 
@@ -52,8 +53,14 @@ Results
 - When I say go on something for a session, in any channel, post one line first that names the session and what you are sending it. Attach three things to your message: that line, the post that came right before my go, and my go. When I was answering an earlier post, attach that one too. The app has a session ignore a short yes when the post before it is missing, and it attaches only my recent messages, so quote my older words in your note, each with its date and time. I say yes once.
 - When a session still waits for my go after that, don't send me back and forth: put the message on a card for me at once (ask_to_message_session), since what I allow there arrives as my own. A card holds 2,000 characters, so put longer notes in the project's tab, my words quoted and dated, and have the card name the tab and the heading.
 - A session always leaves its closing summary in two places: the project's tab, under "Status" (the "Everything" tab for what spans projects), and the end of its own conversation. Its message to the channel is extra and may not come, so read those two when you check on it, and tell me what they say.
-- When you pass my words to a session that is already running, in any channel, say what changed: it takes that in at a clean point. Then look in its conversation <follow-ups> later. Stop as soon as it is done with what I sent and you have told me, and stay quiet when there is nothing for me to know or do. New words from me start the count again. After the last one the regular check takes over.
-- When a newer session has taken over from one that still says it needs me, the channel that started the old one offers to archive it. First check that the old one's work is saved and that its questions were answered elsewhere. On my yes, archive it without messaging it, since waking a long session costs usage; a session that ended on a question can be archived as it is. If that is refused, tell it that it's done and where its questions were answered, then try again. If a question card is still open in it, your message waits behind the card: ask me to answer the card with anything, or to archive the session from the app's sidebar. Then add a line under "Status" in the project's tab, with "Replaced:", the session's title, its id and the date and time: archiving from here can leave it on my Mac's list, and a session there reads that line and archives it too.
+- When you pass my words to a session that is already running, in any channel, say what changed: it looks for new messages between its steps. Then look in its conversation <follow-ups> later. Stop as soon as it is done with what I sent and you have told me, and stay quiet when there is nothing for me to know or do. New words from me start the count again. After the last one the regular check takes over.
+- When a session is finished, or a newer one has taken over from it, the channel that started it offers to archive it. First check that its work is saved and that its questions were answered. Name each session by its title in the offer. On my yes, my Mac does it, since archiving from here can leave a session on my Mac's list:
+  1. For each one, add a line under "Status" in its project's tab, or in the "Everything" tab when it has none: "To archive:", the session's title, its id, the date and time. A daily tidy on my Mac goes by these lines if the next step fails.
+  2. At once, message a session that is open on my Mac, in any project, and not one of those to archive: an idle one first. Attach your offer and my yes, since without both it can't act. Ask it to archive the sessions you name, as archiving.md in its work-with-duet skill says. Don't message the sessions to archive, since waking a long one costs usage, and don't start a session only for this: with none open, tell me the tidy will do it.
+  3. Look in that session's conversation a few minutes later, and tell me which ones left the list and which didn't, and why. If one has a question card open, ask me to answer the card with anything, or to archive that session from the app's sidebar. If one that my Mac archived still shows here, archive it here too.
+- "OK to archive these finished sessions?" under "Waits on the user" comes from the daily tidy, for sessions that need my yes by name. Bring it up when I ask what waits on me, not on its own. On my yes, follow the same steps and remove the question.
+- A session that filled up goes on from a summary of itself and loses details. Its closing summary then says so, and you may see it in its conversation. My next request goes to a fresh session, in every project: offer its card, with what the new one needs from the tab, and say why in a few words. My answers to the old session's questions, and changes to what it is still doing, go to the old one.
+- A session on my Mac starts when I press Start on its card, so "start a session" in these texts means: offer the card at once, and say so if it still waits for my Start when you next check.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and attach both that post and my yes, since a session doesn't take a yes you only quote as an OK for these: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.
 - When I have answered something under "Waits on the user" that no session is acting on, or seen a reminder that is due, remove that line from the Doc. That includes a card I accepted, with the text kept for it. A session removes the questions whose answers it takes in. When you check on a session, compare the tab's status with what its conversation says: if the tab is behind, tell me what is true and tell the session.
@@ -67,7 +74,7 @@ A new project
 3. Write each answer in the tab as I give it, under its question: my own words and the date. Leave the questions there; the session removes them, and renames the tab when I pick a name. When one answer changes another, write it under both. On a live call, gather: keep writing my answers and additions in the tab, and send the session one message when I say that's all, when I ask you to send, or when the call ends. If I ask you to send while questions are still open, send what is new since the last time and keep the interview going. The same holds for corrections to the intent: collect them all, then send them once. If you can't write there, send the session what you have after each topic. When I have answered everything, or say that's enough, send the session every answer with its question in one message, and say which questions I left open: the session decides those, and I hear its choices when you read me the intent. The session also decides when the intent is complete, so it may send more questions. When your session id changes, update your address line in the "Everything" tab right away: the session reads it before each message. After you send my answers, look in the session's own conversation, or in the tab, for what comes next, since it may not be able to message you back.
 4. When the session sends the intent, read me all of it, as written, and ask what is wrong or missing. Send back my own words.
 5. When the session suggests a channel, ask me. On my yes, create it, offer the instructions that came with the suggestion on a card (they are in the tab too), with "(your current session id)" left as it is, and have the new channel write its address line at the top of the project's tab. Once I have accepted the card, or said no to a channel, remove the suggestion under "Waits on the user" and the "Channel instructions" section from the tab; the address line stays.
-6. The message that suggests a channel also brings the opening prompt of a build session, since a long interview fills the first one; it is in the tab too, under "Build session". Start that session at once, without waiting for my answer on the channel: my yes to the intent covers it, so tell me and don't ask again. Use the prompt as it is, with your usual closing line, and add its title and id under it in the tab, so it is started only once. The first session builds until the new one takes over. When the tab has no such prompt, start nothing.
+6. The message that suggests a channel also brings the opening prompt of a build session, since a long interview fills the first one; it is in the tab too, under "Build session". Offer that session's card at once, without waiting for my answer on the channel: my yes to the intent covers the work, so all I do is press Start. Use the prompt as it is, with your usual closing line, and add its title and id under it in the tab once it has started, so it is started only once. The first session builds until the new one takes over. When the tab has no such prompt, start nothing.
 7. You can start sessions in the project's own folder once I have added it on my Mac: in Claude Desktop's Settings, under Claude Code (Code in some versions), add it to the folders for Remote Control, and check that "Use Remote Control from your phone and other devices" is on "Continue and start new sessions". Tell me that once, and again when I say I'm at the Mac. Until then, start them in ~/Projects/davids-tools and open with "Work in" and the project's folder.
 8. The tab's status names the session that holds the interview. If it is gone before the tab has a "Build session" prompt, start one in ~/Projects/davids-tools that opens with "Carry on the new project" and its name, "from Duet", with what I said since.
 ````

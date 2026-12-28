@@ -183,7 +183,7 @@ intent and a plan.
 | `start-project` | this repo | The conversation that starts, extends or onboards a project; ends with the intent read back, the project's `CLAUDE.md`, its review skill and its plan |
 | `manage-subagents` | this repo | How a session runs a large task: maps the pieces and what they need, runs rounds in parallel, picks a model for each, and checks what comes back |
 | `finish-session` | this repo | The details of ending a session: where the status goes, what to carry out of a worktree, the backup, and merging when several sessions share a project |
-| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, what a go-ahead given there covers, where the closing summary goes, the daily tidy, starting a new project from Duet, and turning the setting on or off |
+| `work-with-duet` | this repo | How a session works when you use Claude Duet: where each fact is saved, what a go-ahead given there covers, where the closing summary goes, archiving finished sessions, starting a new project from Duet, and turning the setting on or off |
 | `personal-skills` | this repo | How a skill of your own is suggested, made, changed, removed or shared |
 | `tech-debt-pass` | this repo | A review of one area of existing code, run only when you ask: real issues go into the plan, small ones are built right away |
 
@@ -308,10 +308,13 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
 - **You choose when Duet checks.** Setup asks; unless you say otherwise it is every
   3 hours from 7:47 AM to 10:47 PM, and 15, 45 and 90 minutes after your words. To
   change it later, ask any session.
-- **Finished sessions tidy themselves away:** the first session each day
-  archives the finished ones from earlier days. When a newer session has taken over
-  from one that still says it needs you, its channel offers to archive the old one.
-  You can reopen any of them.
+- **Finished sessions leave your list.** When one is done, or a newer one has taken
+  over from it, its channel offers to archive it, and on your yes a session on your
+  Mac does it right then. Once a day, a session that has finished its task also
+  archives what is left from earlier days. You can reopen any of them.
+- **Long sessions stay fresh.** A session that has filled up says so, and your next
+  request goes to a new one. While a session works, it looks for your messages
+  between steps.
 
 **For Duet to start sessions on your Mac,** open Claude Desktop's Settings, under
 Claude Code (Code in some versions). Set "Use Remote Control from your phone and other

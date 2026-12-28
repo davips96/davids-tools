@@ -52,7 +52,11 @@ Phase 17 (1.12.0) is what the first real project started from Duet taught: a qui
 tidy, renders in the queue, an early backup, a status that keeps up, and a fresh
 session for the build.
 
-Next: the user's first tries, listed in Phases 5 and 9 to 17. Otherwise
+Phase 18 (1.13.0) has a session on the Mac archive what the user OKs in Duet, counts
+the daily tidy only once it is done, sends new requests to a fresh session when one
+has filled up, and has long sessions look for messages between steps.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 18. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -465,6 +469,36 @@ What the app does, as tested on 2026-12-25 with two throwaway sessions:
   Duet's side. Their findings reshaped the takeover.
 - [ ] Exercised on real work (written, not yet tried): all of the above in the next
   project started from Duet, the takeover between the two sessions most of all.
+
+## Phase 18: finished sessions leave, long ones stay fresh (1.13.0)
+
+- [x] `archiving.md` in `work-with-duet`: on the user's yes in Duet, a session on the
+  Mac archives right then, with the offer and the yes attached; the daily tidy is the
+  backup. "To archive:" lines replace "Replaced:" ones, for any session the user OKs.
+  Note: with the yes and the names attached, the permission check let all six through;
+  with the yes only quoted in the call's reason, it refused.
+- [x] `bin/duet-tidy`: the day's tidy goes to the first session that finishes its task,
+  and counts once it is done. Before, a session that stopped on questions took it along.
+- [x] The tidy goes on after a refusal, and never ends a turn on one.
+  Note: in every refusal on record, an approval reached the user's phone only when the
+  refused call was the last of its turn; with other calls after it, none did. So
+  stopping at the first refusal caused the approval it was meant to avoid. What was
+  refused becomes one question in the notes.
+- [x] A `reason` with double quotes in it, or a call without the session's label, is
+  rewritten by the app, and the check then gives no verdict; the skill says how to call.
+- [x] A session told by the hook that it was compacted says so in its closing summary,
+  and Duet sends new requests to a fresh one.
+- [x] Long sessions call `ReadNotifications` between steps.
+  Note: tried for real, a message sent during a turn was read 8 seconds after it came.
+  Without the call, messages had waited 5, 6, 10 and 12 minutes for the turn to end.
+- [x] Notes are dated from `date`, in the global file.
+- [ ] Not explained: the app refused to archive one finished session as having "live
+  work (an agent run, a Remote Control client, a queued message or a background
+  task)". Its process had been started again the next morning and ran no turn. The line
+  stays, and the user can archive it from the sidebar.
+- [ ] Exercised on real work (written, not yet tried): an archive OK'd in Duet carried
+  out on the Mac under the new texts, a tidy that goes on after a refusal, a new
+  request sent to a fresh session.
 
 ## Later
 

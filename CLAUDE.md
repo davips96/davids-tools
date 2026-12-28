@@ -5,8 +5,8 @@ global file (`global/CLAUDE.md`, linked as `~/.claude/CLAUDE.md`), the
 skills (`skills/`, linked as `~/.claude/skills`, plus
 `.claude/skills/setup-toolkit/` and `.claude/skills/review/` for this
 repo alone), the SessionStart
-hook (`hooks/`), the tools (`bin/machine-lock`, `bin/personal-skills` and the
-checks), the texts for Claude Duet (`duet/handover.md`) and `CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
+hook (`hooks/`), the tools (`bin/machine-lock`, `bin/personal-skills`,
+`bin/duet-tidy` and the checks), the texts for Claude Duet (`duet/handover.md`) and `CHANGES.md`. `README.md` explains it for a newcomer; `agent/INTENT.md`
 says what it is for and `agent/PLAN.md` where it stands.
 
 ## Public, with a private side
@@ -71,7 +71,7 @@ says what it is for and `agent/PLAN.md` where it stands.
 - `bin/check-public` (above).
 - For a change to `.gitignore`, `bin/personal-skills` or the hook,
   `bin/check-skills`.
-- For a change to the Duet side, `bin/check-duet`, and a session run with the
+- For a change to the Duet side or `bin/duet-tidy`, `bin/check-duet`, and a session run with the
   setting On in a scratch copy: it saves to a test Doc, ends on its closing
   summary, and its message arrives.
 - `sh -n` on each changed shell script, and a run of the commands it
