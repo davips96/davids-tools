@@ -235,15 +235,16 @@ daily tidy when the start line spoke of it and the whole task is done
   Say when captures are in the session, since Duet may not show them.
 - **When you leave a PR for the user to merge,** put what the merge leaves to do under
   "Status": "After the merge:", the PR's link and each step, such as deleting the branch
-  or a deploy. Another session does them, since this one may be archived by then. Move
+  or a deploy. You do them when you hear of the merge, and another session does when this
+  one is archived by then. Move
   the git-ignored files worth keeping out of your worktree and remove it, but keep the
   branch.
 - **When the work came in a later message whose wrapper says not to reply,** skip
   the message, in an interview for a new project too: the other two places are
   enough.
 - **When the user's answer was the last thing you waited for,** such as "merged", check
-  it where you can (`gh pr view`), do what it lets you do, remove the question from the
-  Doc, and end on a statement, with no question or offer after it. Until your last
+  it where you can (`gh pr view`), do what it lets you do, such as the steps on your "After
+  the merge:" line, remove that line and the question from the Doc, and end on a statement, with no question or offer after it. Until your last
   message asks nothing, Duet shows this session as needing the user.
 - **When the whole task is finished** and a Duet channel started this session, look at
   the `Finished sessions:` line under "Claude Duet" in `context/preferences.md`, before
