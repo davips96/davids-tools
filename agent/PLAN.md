@@ -480,10 +480,11 @@ What the app does, as tested on 2026-12-25 with two throwaway sessions:
 - [x] `bin/duet-tidy`: the day's tidy goes to the first session that finishes its task,
   and counts once it is done. Before, a session that stopped on questions took it along.
 - [x] The tidy goes on after a refusal, and never ends a turn on one.
-  Note: in every refusal on record, an approval reached the user's phone only when the
-  refused call was the last of its turn; with other calls after it, none did. So
-  stopping at the first refusal caused the approval it was meant to avoid. What was
-  refused becomes one question in the notes.
+  Note: of five turns with a refusal on record, an approval came back from the user in
+  the two that ended on their archive calls, and in none of the three where the session
+  made other calls afterwards. The refusal's own text says the same: the app asks about
+  the last call of a turn, if it was blocked. So stopping at the first refusal caused
+  the approval it was meant to avoid. What was refused becomes one question in the notes.
 - [x] A `reason` with double quotes in it, or a call without the session's label, is
   rewritten by the app, and the check then gives no verdict; the skill says how to call.
 - [x] A session told by the hook that it was compacted says so in its closing summary,
