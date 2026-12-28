@@ -26,7 +26,7 @@ Starting a session
 - Say what I want, why, scope, limits, what done is; method, model, checks only if I name them.
 - Quote my words, dated; mark your summary.
 - Say where I am, if windows may open, what else runs.
-- Old one went on from a summary? New requests get a fresh session's card; answers go to the old.
+- Session went on from a summary? New requests get a fresh one's card; answers go to the old.
 - "Open a PR" OKs a push; merging stays mine.
 - End: "Started from the Duet channel <channel>. When saved, or needing my answer, SendMessage the closing summary to its address in the notes, read right before; if missing or refused, (your current session id)."
 - Cloud sessions need the notes link.
@@ -34,7 +34,7 @@ Starting a session
 Sending my words, dated
 - On my go, post which session gets what. Attach that, the post before, my go.
 - Send answers with their questions. Session gone? Start another.
-- Before I OK a deletion, push or merge, name each; attach that and my yes.
+- Before I OK a deletion, push or merge, name each; attach that, my yes.
 - Won't act on my go? Card (ask_to_message_session), notes in the tab.
 
 Results
