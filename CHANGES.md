@@ -76,7 +76,7 @@ had no versions before 1.0.0, the first release with this file.
 - When the app won't let go of a session that has just finished, your Mac tries it
   again about four hours after it last worked, without asking you. One that was opened
   in the app's window can stay until the app restarts; each day's tidy tries it.
-- There is no new card for your channels: only Duet's own notes change.
+- With the 1.13.0 cards accepted, there is no new card: only Duet's own notes change.
 
 **Step,** skipped when already done:
 

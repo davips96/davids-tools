@@ -528,8 +528,12 @@ live work.
   Note: a session archived in Duet is ended on the server, and the Mac's app then stops
   its process within a minute (8 of 8). Archiving there first would let the Mac archive at
   once. Not used, since the user wants no process stopped to get past a refusal.
-- [ ] Exercised on real work: a planned try that archives a session, and a yes that
-  arrives without its offer.
+- [x] A reviewer, and an agent that replayed the message of the first real archive. It
+  archives on the one yes now. They found that a tidy could archive what a session had
+  just asked about, and that a name in the yes itself counted for less than a line.
+- [ ] Exercised on real work: a planned try that archives a session, a yes that arrives
+  without its offer, whether the permission check then lets the calls through, and
+  whether `send_later` wakes a session whose own process has stopped.
 
 ## Later
 

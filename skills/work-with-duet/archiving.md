@@ -15,7 +15,8 @@ on the Mac to archive them right then, with its offer and the yes attached.
    the attached offer names; when their words pick some or keep some, go by those.
    When the app attached the yes without the offer, take the names from the lines
    ("When the yes comes without its offer" below).
-2. **Find each one:** `get_session` takes the id Duet knows it by and gives the
+2. **Find each one,** with the `ccd_session_mgmt` tools here and below, since others
+   have the same names: `get_session` takes the id Duet knows it by and gives the
    `sessionId` that `archive_session` needs. Go by the title when that finds nothing.
    Titles repeat, so when several have it, take none and say so.
 3. **Check that it can go:** no turn runs in it, its questions were answered or
@@ -37,14 +38,20 @@ would replace the summary of your own work. When you were in the middle of somet
 carry on with it. A user who asks for it in this session has given the same yes.
 
 **When the yes comes without its offer,** the app's wrapper says that a short yes
-approves nothing you can see. For archiving, which can be undone, the "To archive:"
-lines say what it covers, since the channel writes them from the offer the user
-answered. Read "Status" in the tab of each session Duet names, and take a session when
-its line quotes the attached yes, word for word, with a time within a few minutes of
-the one on the yes. A name with no such line isn't in the yes, also when Duet's note
-gives it: leave it, and say so. When the yes gives a number, as "all three" does, and
-the lines that match are more or fewer, archive none, and ask the user which ones, each
-by its title. With no yes of the user's attached, the lines wait for the tidy.
+approves nothing you can see. The user has settled that for archiving too, since it can
+be undone:
+
+- **A yes that names sessions** covers exactly those; the lines only give their ids.
+- **A yes that names none** covers the sessions whose "To archive:" line quotes it, word
+  for word, from the same date and, when the line gives a time, within a few minutes of
+  the time on the yes. The channel writes those lines from the offer the user answered.
+  Look under "Status" in the tab of each session that Duet's message names. One without
+  such a line isn't in the yes: leave it, and say so.
+- **When no line matches, or the yes gives a number** ("all three") and the lines that
+  match are more or fewer, archive none. Ask here which ones they mean, each by its
+  title, and put the same question under "Waits on the user" in the "Everything" tab as
+  the tidy words it (step 5 there), so no tidy archives them before the answer.
+- **With no yes of the user's attached,** the lines wait for the tidy.
 
 **When a question card is open in one,** a message waits behind the card and you
 can't stop the session. Ask the user to answer the card, any answer will do, after
@@ -53,7 +60,8 @@ still running, tell it with `SendMessage` that it is done and where its question
 were answered, and archive it once its turn has ended.
 
 **Its work is saved** when it has no uncommitted changes, unmerged branch or open
-PR, since archiving can remove its worktree. A branch that a newer session carries on
+PR, and its worktree holds no git-ignored file worth keeping, since archiving can
+remove the worktree. A branch that a newer session carries on
 in a worktree of its own counts as saved. When the newer one works in the old
 session's worktree, leave the old one until that work is merged.
 
@@ -68,19 +76,20 @@ On the user's yes, try once more:
 
 1. **Plan the try** after the last archive call, one for all the refused ones: a message
    to yourself with `send_later` (the `claude-code-remote` tools), four hours and 15
-   minutes after the latest `lastActivityAt` among them, or in 15 minutes when that has
-   passed. Put in it each title and id, the user's yes with its date, and "follow 'When
-   the app says one has live work' in archiving.md". Without that tool, the tidy tries
-   them.
-2. **Tell the user** that these leave by themselves, and about when. They have nothing
-   to do.
-3. **When the message comes,** read each one's line again. Leave a session whose line is
-   gone, that a "Keep open:" line names, or that the user has given new work. Check that
-   the others can go, archive them and remove their lines, as steps 3 to 5 of "On the
-   user's yes" say. End with the result in this conversation, and send the channel no
+   minutes after the latest `lastActivityAt` among them. Put in it each title, Duet's id
+   and the `sessionId`, the user's yes with its date, and "follow 'When the app says one
+   has live work' in archiving.md". Without that tool, or when that time has passed,
+   plan nothing: the tidy tries them.
+2. **Tell the user** that you try these again and when, and that they have nothing to do.
+   For one that was idle for longer than that already, say that it can stay until the app
+   restarts, and that they can archive it from the app's sidebar.
+3. **When the message comes,** read each one's lines again. Leave a session whose "To
+   archive:" line is gone, that the user wants to keep (step 3 of the tidy), or that they
+   have given new work. Check that the others can go, archive them, and remove the lines
+   of those that went. End with the result in this conversation, and send the channel no
    message.
 4. **When the app refuses one again,** plan no further try: its line stays, and each
-   day's tidy tries it. Say that the user can also archive it from the app's sidebar.
+   day's tidy tries it. Say so, and that the user can archive it from the app's sidebar.
 
 ## The daily tidy
 
@@ -101,7 +110,8 @@ tidy for the end of the task.
    hold it. Three kinds are not yours to archive:
    - one that the tidy's open question names, since it waits for a new yes;
    - one that a "Keep open:" line names too: the later line counts, so remove the
-     other, and archive it only when the later one says "To archive:";
+     other, and archive it only when the later one says "To archive:". When the lines
+     don't show which is later, keep the session;
    - yourself (`get_session` with "self"): the list never shows you, so leave your
      line for another session's tidy.
 4. **Archive each other session that passes every test:**
@@ -124,7 +134,7 @@ tidy for the end of the task.
 
 Call `archive_session` alone in its response, one session per call. Give it the
 `label` from the list as `session`, and a `reason` with no double quotes in it, which
-says that the user OK'd it by name and when, if they did. Without either, the app
+says that the user OK'd it, when and in which words, if they did. Without either, the app
 rewrites the call and the check gives no verdict.
 
 A refused call can put an approval on the user's phone in two ways: when it is the
