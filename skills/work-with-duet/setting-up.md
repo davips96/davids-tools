@@ -25,7 +25,10 @@ its texts after an update. "The Doc" is the user's private notes Doc.
    Name the defaults there, which they get when they don't mind. "archive without
    asking" needs their own words, so write it only when they chose it: `Finished
    sessions: archive without asking (<name>, <date>, on "<the question>": "<their
-   words>")`.
+   words>")`. Say with it that a finished session leaves Duet right away and the Mac's
+   list with the daily tidy, and that the app's permission check may still refuse some
+   there, which then wait for a yes by name. Only the user can loosen that check, in
+   their own settings; don't change it for them.
 5. **Move the notes** when `context/` already holds some ("Move the notes").
 6. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
    mark `Choice: On (<the user's name>, <date>)`, and commit it in `context/`. Run

@@ -67,16 +67,20 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
-## 1.13.2 · 2026-12-28.3: sessions that are done with you say so, and can leave by themselves
+## 1.13.2 · 2026-12-28.3: finished sessions can leave without asking you
 
 **Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
 
 - An answer you give in Duet, even just "merged", goes to the session that asked right
   away, so its "needs you" mark clears.
-- Finished sessions can leave your lists without asking you, in Duet and on the Mac:
-  once its work is merged and saved and your questions are answered, a session archives
-  itself, and its channel says in one line which ones left. Say "archive finished
-  sessions without asking" to turn it on. Until then Duet asks each time, as before.
+- Finished sessions can leave your lists without asking you. Once a session's task is
+  done, everything is saved and nothing goes on in it, its channel archives it in Duet and
+  says so in one line; the Mac's list follows once a day. Questions it leaves, such as
+  whether to merge, wait in the notes, and another session takes your answer. Say
+  "archive finished sessions without asking" to turn it on. Until then Duet asks each
+  time, as before.
+- The Mac's permission check may still refuse some of those archives. They then wait for
+  your yes by name, as before.
 - A session that still has a job running in the background is no longer archived. The
   app's own list doesn't always show such a job, so the Mac now looks for it.
 - Duet offers you a new card for each channel.

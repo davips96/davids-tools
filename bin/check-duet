@@ -92,6 +92,11 @@ out=$(tidy idle "$with"); [ $? = 1 ] && want "duet-tidy idle: sees a background 
 out=$(tidy idle "$without") && want "duet-tidy idle: another child is none, status 0" "no command" "" "$out" || no "duet-tidy idle: another child is none, status 0" "$out"
 out=$(tidy idle "$without" "$with"); [ $? = 1 ] && ok "duet-tidy idle: one of two is busy, status 1" || no "duet-tidy idle: one of two is busy, status 1" "$out"
 tidy idle >/dev/null 2>&1; [ $? = 2 ] && ok "duet-tidy idle: no pid, status 2" || no "duet-tidy idle: no pid, status 2"
+tidy idle 99999999 >/dev/null 2>&1; [ $? = 2 ] && ok "duet-tidy idle: no such process, status 2" || no "duet-tidy idle: no such process, status 2"
+# A stand-in for a session: a process whose child shell came through a snapshot.
+own() { HOME="$tmp/home" sh -c "$1"'sh -c "$1 idle self; s=\$?; : /.claude/shell-snapshots/x; exit \$s"; s=$?; pkill -P $$; exit $s' x "$top/bin/duet-tidy" 2>/dev/null; }
+out=$(own "") && ok "duet-tidy idle self: its own shell is no job, status 0" || no "duet-tidy idle self: its own shell is no job, status 0" "$out"
+out=$(own 'sh -c "sleep 20; : /.claude/shell-snapshots/y" >/dev/null & '); [ $? = 1 ] && ok "duet-tidy idle self: sees its own background command, status 1" || no "duet-tidy idle self: sees its own background command, status 1" "$out"
 tidy idle local_x >/dev/null 2>&1; [ $? = 2 ] && ok "duet-tidy idle: not a pid, status 2" || no "duet-tidy idle: not a pid, status 2"
 for p in "$with" "$without"; do pkill -P "$p"; kill "$p"; wait "$p"; done 2>/dev/null
 sleep 20 | HOME="$tmp/home" DAVIDS_TOOLS="$tmp/seed" "$top/hooks/sync-toolkit.sh" duet >"$tmp/held" &

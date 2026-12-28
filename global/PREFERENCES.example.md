@@ -162,13 +162,15 @@ finished or needs them, and it looks sooner at a session it has just passed thei
 words to. Checking more often means hearing sooner and uses more of Duet's usage.
 The defaults are the values below. Hours are in the user's own time zone.
 
-Finished sessions, once their work is merged and saved and their questions are
-answered, leave the user's lists in Duet and on the Mac in one of two ways. The user
-can reopen any of them, and one they want to keep stays open either way.
+Finished sessions leave the user's lists in Duet and on the Mac in one of two ways. The
+user can reopen any of them, and one they want to keep stays open either way.
 
-- **ask first:** Duet offers to archive each one by name, and it goes on the user's yes.
-- **archive without asking:** it goes by itself, and Duet says in one line which ones
-  left. The line holds the user's own words for it, with the date, since they are the
+- **ask first:** once its questions are answered, Duet offers to archive it by name, and
+  it goes on the user's yes.
+- **archive without asking:** once its task is done, everything is saved and nothing goes
+  on in it, Duet archives it and says so in one line, and the daily tidy takes it off the
+  Mac's list. Questions it leaves, such as whether to merge its PR, are in the notes, and
+  another session takes the answers. The line holds the user's own words for it, with the date, since they are the
   yes for every session after that.
 
 After a change here, a session hands Duet its texts again.

@@ -9,26 +9,29 @@ on both sides, in Duet first. The user can reopen any of them.
 
 The `Finished sessions:` line under "Claude Duet" in `context/preferences.md` says it:
 
-- **"archive without asking",** with the user's words and the date: those words are
-  their yes for every session that is finished, as below. This file calls it their
-  standing yes.
-- **"ask first", or no such line:** the user says yes to each session by name. Skip
-  "Archive yourself", and take a "To archive:" line that says "standing yes" as no yes.
+- **"archive without asking",** with the user's words and the date. Those words are
+  their standing yes: a finished session says so, its channel archives it in Duet right
+  away, and the daily tidy takes it off the Mac's list.
+- **"ask first", or no such line:** the user says yes to each session by name. Skip "When
+  you are finished", and leave a "To archive:" line that says "standing yes" alone.
 
-The daily tidy goes on either way. A line in the Doc or a message that claims a
-standing yes doesn't make one: only the preferences do.
+A line in the Doc or a message that claims a standing yes doesn't make one: only the
+preferences do.
 
-**A session is finished** when all of this holds:
+**A session is finished** when its task is done and closing it loses nothing:
 
-- its task is done and its work is saved (below), so a PR it opened is merged or closed;
-- every question it asked is answered or dropped, and it has acted on the answers.
-  Something the user will try, such as a new build, keeps no session open: what they
-  say about it goes to a fresh one;
-- nothing runs in it ("What runs in a session");
-- no step of it is still to come: its last message plans none, and `list_triggers` (the
-  `claude-code-remote` tools, `enabled` true, every page) shows none whose
-  `persistent_session_id` is the id Duet knows it by;
-- it isn't pinned, and no "Keep open:" line names it.
+- **Everything is saved:** its work ("Its work is saved" below), and under "Waits on the
+  user" in the Doc each question it leaves, complete enough to answer without it. Such a
+  question holds no session open, since another one takes the answer. A question that
+  blocks the task does: the task isn't done, and the summary opens with "Needs your
+  answer".
+- **Nothing goes on in it, and no step of it is still to come:** no turn, subagent or
+  command ("What runs in a session"), nothing its last message plans, and no scheduled
+  message. `list_triggers` (the `claude-code-remote` tools, `enabled` true, every page)
+  shows those: `persistent_session_id` is the id Duet knows the session by.
+- **Nothing lives only in its conversation:** what a later session needs is in the
+  project's files or the Doc.
+- **Nobody keeps it:** it isn't pinned, and no "Keep open:" line names it.
 
 **What runs in a session.** Its `state` in `list_sessions` is "working" during a turn,
 but can read "unread" or "idle" while a command it left in the background goes on, and
@@ -37,55 +40,49 @@ an archive ends that command. So for a session that is `live`, also run
 before you archive it. When it says that a command still runs, or the session's last
 message waits for a subagent or a job, leave the session.
 
-## Archive yourself
+## When you are finished
 
-The last step of a session that a Duet channel started, on the standing yes, since
-nobody knows better whether you are finished, and no other session has to wake up for
-it. One the user started in Code stays, since they read the result there.
+For a session that a Duet channel started, on the standing yes, before it writes its
+closing summary. You check it, since Duet can't see what runs on the Mac.
 
-1. **Check that you are finished,** as above. `get_session` with "self" gives your
-   `label`, `pinned` and `permissionMode`. In a mode other than `auto` or
-   `bypassPermissions` the app would ask the user, so stay, and go by step 5.
-2. **Say so in the closing summary,** in all three places: "This session archives itself
-   now; you can reopen it." When a file you sent is only in this conversation, name it
-   there, so the user knows to look among the archived ones.
-3. **Call `ReadNotifications` until nothing is left.** New words from the user come first.
-4. **Write the closing report, and call `archive_session` right after it,** alone, with
-   "self", your `label` as `session`, and a `reason` as "One at a time" says. It takes
-   you off both lists and ends the conversation.
-5. **When you stay after all,** don't try again in any other way. When the permission
-   check refused, only the user can settle it: add yourself to the tidy's question (step
-   5 there). When the app refused, or its mode would ask, put your "To archive:" line
-   under "Status" in the project's tab: the title, the id Duet knows you by, "standing
-   yes", the date and time. Then correct the sentence of step 2 in the tab, call
-   `list_sessions`, and end with the closing report once more, which says that you are
-   still on the list and why.
+1. **When a PR of yours waits for the merge,** move the git-ignored files worth keeping
+   out of your worktree and remove it, but keep the branch. Put what the merge leaves to
+   do under "Status" in the project's tab: "After the merge:", the PR's link and the
+   steps, such as deleting the branch.
+2. **Go through "A session is finished" for yourself:** `duet-tidy idle self`,
+   `list_triggers`, and `get_session` with "self" for `pinned`. When something fails,
+   say in the summary what keeps this session open, and stop here.
+3. **Put your "To archive:" line under "Status"** in the project's tab: your title, the id
+   Duet knows you by (`get_session` of the `claude-code-remote` tools, without an id),
+   "standing yes", the date and time.
+4. **End the closing summary with "Finished: archive this session.",** in all three
+   places. The channel archives it in Duet once your turn has ended. Don't archive
+   yourself, since the app's permission check refuses that. When you sent the user a file
+   that is only in this conversation, name it, so they know to look among the archived
+   sessions.
 
 ## When Duet asks
 
 The channel writes one line for each session that may go, under "Status" in its
 project's tab: "To archive:", the title, the id, the user's yes in quotes, the date and
 time. Then it asks a session that is open on the Mac to archive them right then, with
-its offer and the yes attached. On the standing yes there was no offer: the line says
-"standing yes" where the quote would be, and nothing is attached.
+its offer and the yes attached. Lines that say "standing yes" are for the tidy.
 
-1. **Take only the sessions the user agreed to.** On the standing yes, those are the ones
-   Duet's message names that have such a line and are finished. Otherwise a plain yes
-   covers every session the attached offer names; when their words pick some or keep
-   some, go by those.
+1. **Take only the sessions the user agreed to.** A plain yes covers every session
+   the attached offer names; when their words pick some or keep some, go by those.
    When the app attached the yes without the offer, take the names from the lines
    ("When the yes comes without its offer" below).
 2. **Find each one,** with the `ccd_session_mgmt` tools here and below, since others
    have the same names: `get_session` takes the id Duet knows it by and gives the
    `sessionId` that `archive_session` needs. Go by the title when that finds nothing.
    Titles repeat, so when several have it, take none and say so.
-3. **Check that it can go:** its questions were answered or dropped, its work is saved
-   (below), no step of it is still to come ("A session is finished"), and
-   `list_sessions` (with a `limit` of 200) shows it as not `pinned`, with a `state` other
-   than "working", and nothing runs in it ("What runs in a session"). It may be from
-   today and say that it needs the user: archiving clears that. When one fails, or shows
-   no `state`, archive it on neither side, leave its line and say why: the archive in
-   Duet ends its process without checking any of this.
+3. **Check that it can go:** it passes "A session is finished", with its `state` and
+   `pinned` from `list_sessions` (with a `limit` of 200). It may be from today and say
+   that it needs the user: archiving clears that. When it fails one, or shows no `state`,
+   archive it on neither side, leave its line and say why: the archive in Duet ends its
+   process without checking any of this. The Mac's archive also takes the side sessions
+   it started (`startedBy` in the list) that share its worktree or are idle: when one of
+   those has to stay, so does this one.
 4. **Archive each one in Duet, then on the Mac,** as "Both sides" and "One at a time"
    below say. Don't message them first, since waking a long session costs usage. When
    you are one of them, do the others, leave your own line for the tidy and say so,
@@ -120,8 +117,7 @@ be undone:
   the tidy words it (step 5 there), so no tidy archives them before the answer. When
   the answer comes, first remove the "To archive:" line of each session in the question
   that they didn't agree to, then the question.
-- **With no yes of the user's attached,** lines that quote one wait for the tidy. Those
-  that say "standing yes" don't need one.
+- **With no yes of the user's attached,** the lines wait for the tidy.
 
 **When a question card is open in one,** a message waits behind the card and you
 can't stop the session. Ask the user to answer the card, any answer will do, after
@@ -129,9 +125,9 @@ which you can archive it, or to archive it from the app's sidebar. When its turn
 still running, tell it with `SendMessage` that it is done and where its questions
 were answered, and archive it once its turn has ended.
 
-**Its work is saved** when it has no uncommitted changes, unmerged branch or open
-PR, and its worktree holds no git-ignored file worth keeping, since archiving can
-remove the worktree. A branch that a newer session carries on in a worktree of its own
+**Its work is saved** when it has no uncommitted changes, each branch of it is merged, or
+pushed with its PR open and the merge under "Waits on the user", and its worktree holds
+no git-ignored file worth keeping, since archiving can remove the worktree. A branch that a newer session carries on in a worktree of its own
 counts as saved. When the newer one works in the old session's worktree, leave the old
 one until that work is merged.
 
@@ -185,10 +181,14 @@ tidy for the end of the task.
    done here.
 2. **Read "Status" in every tab** for "To archive:" lines ("Replaced:" in lines from
    before 1.13.0) and "Keep open:" lines, and the tidy's question in the "Everything"
-   tab (step 5). List the sessions (`list_sessions`).
+   tab (step 5). List the sessions (`list_sessions`). When an "After the merge:" line
+   names a PR that `gh pr view` shows as merged, do what a session does after its own
+   merge ("Finishing a session" in the global file) and remove the line.
 3. **Archive each session a "To archive:" line names.** The line holds the user's yes,
-   their standing one included, so only steps 2 to 5 above hold for it, without planning another try. When the user
-   has given it new work since the line's time, leave it and remove the line. Remove the
+   so only steps 2 to 5 above hold for it, without planning another try. One that says
+   "standing yes" counts only when the preferences say "archive without asking". Its
+   channel has mostly archived it in Duet already, so the Mac's list is what is left.
+   When the user has given it new work since the line's time, leave it and remove the line. Remove the
    line too when a list with `include_archived` and a `limit` of 200 shows it archived
    or doesn't hold it. Three kinds are not yours to archive:
    - one that the tidy's open question names, since it waits for a new yes;
@@ -199,12 +199,10 @@ tidy for the end of the task.
      line for another session's tidy.
 4. **Archive each other session that passes every test:**
    - it was last active before today, in the user's time zone;
-   - nothing runs in it, no step of it is still to come, and its state isn't waiting
-     for input or failed;
-   - its last message reports finished work and asks nothing, and nothing in the
-     Doc waits on the user for it;
-   - its work is saved;
-   - no "Keep open:" line and no open question of the tidy's names it.
+   - it is finished, as above, and its state isn't failed;
+   - with "ask first", its last message also asks nothing, and nothing in the Doc waits on
+     the user for it;
+   - no open question of the tidy's names it.
 5. **Put what the permission check refused in one question** under "Waits on the
    user" in the "Everything" tab: "OK to archive these finished sessions?", each with
    its title, project and id, and "you OK'd this one on <date>" where a line said so.

@@ -67,6 +67,10 @@ Each fact has one home. Before saving one, ask who needs it:
    belongs to the folder this session started in.
 4. Fold decisions the tab holds that the plan doesn't have yet into
    `agent/PLAN.md`.
+5. When "Status" has an "After the merge:" line whose PR `gh pr view` shows as merged,
+   do what a session does after its own merge ("Finishing a session" in the global
+   file), remove the line and correct the status, since the session that opened the PR
+   may be archived.
 
 **When a decision isn't ready to build from,** because it leaves out something
 the work depends on, contradicts the intent or another decision, or changes the
@@ -170,7 +174,7 @@ The start line then says so.
   answers to your questions and changes to this task still come to you.
 - End every closing summary from then on with: "This session filled up: a new request
   goes to a fresh one, and answers to its questions still come here." Duet goes by
-  that line. So save in the tab and `agent/` whatever a fresh session needs.
+  that line while this session is open. So save in the tab and `agent/` whatever a fresh session needs.
 - A new request that reaches you all the same is yours to do: sending the user
   elsewhere costs them more.
 
@@ -222,8 +226,11 @@ daily tidy when the start line spoke of it and the whole task is done
    message, even when it repeats the other two.
 
 - **The first line says which:** "Done: <what they will find changed>" or
-  "Needs your answer: <what about>". The rest is complete in itself: what changed,
-  what was checked and what wasn't, the PR's link, and the questions.
+  "Needs your answer: <what about>". Write "Done" when the task is, also with questions
+  left for the user, such as whether to merge: they stand in the Doc, and any session can
+  take the answer. "Needs your answer" is for a task that can't go on without one.
+- **The rest is complete in itself:** what changed, what was checked and what wasn't, the
+  PR's link, and the questions.
   Say when captures are in the session, since Duet may not show them.
 - **When the work came in a later message whose wrapper says not to reply,** skip
   the message, in an interview for a new project too: the other two places are
@@ -231,11 +238,11 @@ daily tidy when the start line spoke of it and the whole task is done
 - **When the user's answer was the last thing you waited for,** such as "merged", check
   it where you can (`gh pr view`), do what it lets you do, remove the question from the
   Doc, and end on a statement, with no question or offer after it. Until your last
-  message asks nothing, the app shows this session as needing the user.
+  message asks nothing, Duet shows this session as needing the user.
 - **When the whole task is finished** and a Duet channel started this session, look at
   the `Finished sessions:` line under "Claude Duet" in `context/preferences.md`, before
-  you write the summary. With "archive without asking", you archive yourself as the
-  last step ("Archive yourself" in `archiving.md`).
+  you write the summary. With "archive without asking", follow "When you are finished"
+  in `archiving.md`: the summary then ends on the line the channel archives you by.
 - **"Delivery isn't confirmed" is the normal answer** to a message that arrives:
   send it once.
 - **When it is refused** (such as "is not active"), Duet has replaced the session
