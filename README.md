@@ -312,9 +312,12 @@ session to "turn on Claude Duet in davids-tools", or say so during setup. Then:
   change it later, ask any session.
 - **Finished sessions leave your list.** When one is done, or a newer one has taken
   over from it, its channel offers to archive it, and on your yes a session on your
-  Mac does it right then. One that the app still holds is tried again a few hours
-  later. Once a day, a session that has finished
+  Mac does it right then. Or tell a session once that finished ones can go without
+  asking: each then leaves Duet once everything is saved, its channel says so in a line,
+  and its questions wait for you in the notes. One that the app still holds is tried again a few hours later. Once a day, a session that has finished
   its task also archives what is left from earlier days. You can reopen any of them.
+- **Your answers reach the session.** Whatever you answer in a channel, even just
+  "merged", goes to the session that asked, so it stops saying that it needs you.
 - **Long sessions stay fresh.** A session that has filled up says so, and your next
   request goes to a new one. While a session works, it looks for your messages
   between steps.

@@ -160,10 +160,23 @@ when sessions put it where Duet can see it.
 With it On, Duet looks at open sessions at set times and tells the user what
 finished or needs them, and it looks sooner at a session it has just passed their
 words to. Checking more often means hearing sooner and uses more of Duet's usage.
-The defaults are the two values below. Hours are in the user's own time zone.
+The defaults are the values below. Hours are in the user's own time zone.
+
+Finished sessions leave the user's lists in Duet and on the Mac in one of two ways. The
+user can reopen any of them, and one they want to keep stays open either way.
+
+- **ask first:** once its questions are answered, Duet offers to archive it by name, and
+  it goes on the user's yes.
+- **archive without asking:** once its task is done, everything is saved and nothing goes
+  on in it, Duet archives it and says so in one line, and the daily tidy takes it off the
+  Mac's list. Questions it leaves, such as whether to merge its PR, are in the notes, and
+  another session takes the answers. The line holds the user's own words for it, with the date, since they are the
+  yes for every session after that.
+
 After a change here, a session hands Duet its texts again.
 
 Choice: [Off | On]
 Doc: [the notes Doc's link, when On]
 Check times: every 3 hours, 7:47 AM-10:47 PM
 Follow-ups: 15, 45 and 90 min
+Finished sessions: ask first

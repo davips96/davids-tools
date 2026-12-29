@@ -17,11 +17,18 @@ its texts after an update. "The Doc" is the user's private notes Doc.
    once. When that line already holds a link, an earlier session began: use that
    Doc. The setting stays off until its choice is marked. A new user has no notes yet: make the "Everything" tab and one tab for each project
    they are working on now.
-4. **Ask when Duet should check,** both in one question, and write the answers on
-   the "Check times:" and "Follow-ups:" lines under "Claude Duet" in
+4. **Ask when Duet should check, and how finished sessions leave,** in one message, and
+   write the answers on the "Check times:", "Follow-ups:" and "Finished sessions:" lines
+   under "Claude Duet" in
    `context/preferences.md`: how often, and between which hours, it looks at open
    sessions; and how long after it passes on their words it looks at the session.
-   Name the defaults there, which they get when they don't mind.
+   Name the defaults there, which they get when they don't mind. "archive without
+   asking" needs their own words, so write it only when they chose it: `Finished
+   sessions: archive without asking (<name>, <date>, on "<the question>": "<their
+   words>")`. Say with it that a finished session leaves Duet right away and the Mac's
+   list with the daily tidy, and that the app's permission check may still refuse some
+   there, which then wait for a yes by name. Only the user can loosen that check, in
+   their own settings; don't change it for them.
 5. **Move the notes** when `context/` already holds some ("Move the notes").
 6. **Turn the setting on:** in `context/preferences.md`, under "Claude Duet",
    mark `Choice: On (<the user's name>, <date>)`, and commit it in `context/`. Run
@@ -133,6 +140,9 @@ Only Duet can apply them. The texts are in
    - one copy of the channel instructions for each channel, and one for each project
      with a tab whose channel isn't named, with the project's name for the channel's.
      A project that says "No Duet channel." gets none;
+   - the two lines for finished sessions, from "The lines for finished sessions" at the
+     end of `handover.md`, by the "Finished sessions:" line under "Claude Duet" in
+     `context/preferences.md`;
    - the check times and follow-ups, from "Claude Duet" in
      `context/preferences.md`, or its defaults when the lines are missing. When the
      user wants no follow-ups, leave out the words about them in both texts.
@@ -157,8 +167,8 @@ Only Duet can apply them. The texts are in
 
 An update hands them over again only when its `CHANGES.md` entry says the texts
 changed. A channel for a new project gets its text from the session that started
-the project (`new-project.md`). When the user changes their check times, write them
-in `context/preferences.md` and hand the texts over again.
+the project (`new-project.md`). When the user changes their check times or how finished
+sessions leave, write it in `context/preferences.md` and hand the texts over again.
 
 ## Turn it off
 

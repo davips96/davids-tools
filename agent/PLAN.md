@@ -60,7 +60,10 @@ Phase 19 (1.13.1) makes one yes enough to archive: the Mac takes the names from 
 notes when the app passes on only the yes, archives in Duet first so the app lets go of
 the session, and tries again later what the app still refused.
 
-Next: the user's first tries, listed in Phases 5 and 9 to 19. Otherwise
+Phase 20 (1.13.2) lets finished sessions leave without a yes each time, for users who
+choose that, and sends every answer given in Duet to the open session that asked.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 20. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -540,6 +543,45 @@ live work.
 - [ ] Exercised on real work: a planned try that archives a session, a yes that arrives
   without its offer, whether the permission check then lets the calls through, and
   whether `send_later` wakes a session whose own process has stopped.
+
+## Phase 20: finished sessions leave without asking (1.13.2)
+
+The user wants sessions that no longer need them to stop saying so, and finished ones to
+leave the lists without a yes each time. Finished means that everything is saved, nothing
+goes on, and nothing lives only in the session. A question it leaves for the user doesn't
+keep it, since another session takes the answer. A question that blocks its task does.
+
+- [x] A choice, `Finished sessions:` in the preferences: "ask first" (the default) or
+  "archive without asking", which holds the user's words. The texts for Duet have a
+  version for each, and `bin/check-duet` measures both.
+- [x] Duet sends every answer, even "merged", to the open session that asked, and settles
+  in the notes what an archived one asked. "After the merge:" lines hold what a merge
+  leaves to do, for the next session on the project or the tidy.
+- [x] The finished session checks itself and says "Finished: archive this session.", its
+  channel archives it in Duet, and the daily tidy archives it on the Mac.
+  Note: a session can't do it itself. In two throwaway sessions the app's permission check
+  refused the archive, with the standing yes in the preferences, and also with the request
+  in an opening prompt that another session wrote.
+  Note: archived in Duet, a session that showed as needing the user stopped doing so there
+  at once, without being woken, and its process ended within a minute. The Mac still
+  showed it as needing them.
+  Note: another session can archive it on the Mac. All four tries went through with no
+  approval asked: one on a yes by name, three on the standing yes, each with the user's
+  words and date in the `reason`. Two of them were live, and their processes ended within
+  25 seconds of the archive in Duet.
+  Note: a message that ended another one's question cleared its mark in Duet too, once it
+  closed on a statement. The Mac's list kept the mark, so only the Mac's archive clears it
+  there.
+- [x] The running-job check of 1.13.1 was wrong: `list_sessions` can show "unread" for a
+  session with a command still running in the background. `bin/duet-tidy idle` looks for
+  the commands themselves. Seen for real on a session at work, and tested in
+  `bin/check-duet`. A pinned session does show as pinned.
+- [x] A reviewer. It found that the new check could look at the asking session instead of
+  the one asked about, that nobody did a project's own steps after a merge, and that a
+  turn waiting on a question card no longer counted as one.
+- [ ] Exercised on real work: a channel that archives on the closing line, a tidy that
+  archives on a standing yes, an "After the merge:" line taken by another session, a
+  subagent left running in the background.
 
 ## Later
 

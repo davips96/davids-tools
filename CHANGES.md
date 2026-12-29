@@ -67,6 +67,36 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.13.2 · 2026-12-28.3: finished sessions can leave without asking you
+
+**Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
+
+- An answer you give in Duet, even just "merged", goes to the session that asked right
+  away, so its "needs you" mark clears.
+- Finished sessions can leave your lists without asking you. Once a session's task is
+  done, everything is saved and nothing goes on in it, its channel archives it in Duet and
+  says so in one line; the Mac's list follows once a day. Questions it leaves, such as
+  whether to merge, wait in the notes, and another session takes your answer. Say
+  "archive finished sessions without asking" to turn it on. Until then Duet asks each
+  time, as before.
+- The Mac's permission check may still refuse some of those archives. They then wait for
+  your yes by name, as before.
+- A session that still has a job running in the background is no longer archived. The
+  app's own list doesn't always show such a job, so the Mac now looks for it.
+- Duet offers you a new card for each channel.
+
+**Steps,** each skipped when already done:
+
+1. When Claude Duet is On and `context/preferences.md` has no "Finished sessions:" line
+   under "Claude Duet", add `Finished sessions: ask first` under the "Follow-ups:" line,
+   and copy the explanation from `global/PREFERENCES.example.md`.
+2. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"): both the channel
+   instructions and the notes changed. When the toolkit's tab already holds the 1.13.2
+   texts, only see that its status says the version is merged, and that the line about
+   the cards is under "Waits on the user" in the "Everything" tab. Skip the step when
+   that status says they are in place.
+
 ## 1.13.1 · 2026-12-28.2: one yes is enough to archive
 
 **Tell the user** (with "Claude Duet" Off, only that nothing changes for them):

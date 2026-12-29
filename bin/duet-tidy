@@ -4,14 +4,25 @@
 #
 #   bin/duet-tidy          take today's tidy: says "yours", or why it isn't
 #   bin/duet-tidy done     count today's tidy as done
+#   bin/duet-tidy idle <pid>... | self
+#                          say whether a background command still runs in the
+#                          session with that process (`pid` in list_sessions), or
+#                          in the one that asks
 #
 # A day's tidy counts only once it is done. Until then every session that
 # starts hears of it (hooks/sync-toolkit.sh), and the first one to finish its
 # task takes it. A session that takes it and stops halfway holds it for an hour.
 # One that ends after midnight counts for the day it was taken.
 #
+# "idle" is there because the app lists a session as "unread" or "idle" once its turn
+# has ended, also while a command it left in the background goes on, and archiving it
+# ends that command. Claude Code starts each command as a child of the session's
+# process, through a file in .claude/shell-snapshots.
+#
 # Exit status: 0 when the tidy is yours or now counts as done, 1 when it isn't
-# yours, 2 on a wrong argument.
+# yours, 2 on a wrong argument. "idle": 0 when nothing runs in any of them, 1 when
+# something does, 2 on a wrong argument, a pid with no process, or when the
+# processes can't be read.
 
 dir="$HOME/.cache/davids-tools" stamp="$HOME/.cache/davids-tools/duet-tidy"
 claim="$stamp.claim" today=$(date +%F)
@@ -24,7 +35,34 @@ case $1 in
     rm -rf "$claim"
     echo "Today's tidy is done."
     exit 0 ;;
-  *) echo "usage: duet-tidy [done]" >&2; exit 2 ;;
+  idle)
+    shift
+    [ "$*" != self ] || own=1
+    case "$own$*" in 1self) ;; "" | *[!0-9\ ]*) echo "usage: duet-tidy idle <pid>... | self" >&2; exit 2 ;; esac
+    all=$(ps -axo pid=,ppid=,etime=,command=) && [ -n "$all" ] || { echo "Can't read the processes." >&2; exit 2; }
+    # The shells above this run belong to the session that asks, and aren't a job of it.
+    above=" " up=$$
+    while [ "${up:-0}" -gt 1 ]; do
+      above="$above$up "
+      line=$(printf '%s\n' "$all" | awk -v p="$up" '$1 == p { print $2, index($0, "/.claude/shell-snapshots/"); exit }')
+      up=${line%% *}
+      [ -z "$own" ] || case $line in "" | *" 0") ;; *) set -- "$up"; own="" ;; esac
+    done
+    [ -z "$own" ] || { echo "Run by no session, so there is no self." >&2; exit 2; }
+    busy=0
+    for pid in "$@"; do
+      printf '%s\n' "$all" | awk -v p="$pid" '$1 == p { found = 1 } END { exit !found }' ||
+        { echo "$pid: no such process." >&2; exit 2; }
+      ran=$(printf '%s\n' "$all" | awk -v p="$pid" -v above="$above" '$2 == p && !index(above, " " $1 " ") && index($0, "/.claude/shell-snapshots/") { print $3; exit }')
+      if [ -n "$ran" ]; then
+        echo "$pid: a command still runs in it, for $ran so far."
+        busy=1
+      else
+        echo "$pid: no command runs in it."
+      fi
+    done
+    exit $busy ;;
+  *) echo "usage: duet-tidy [done | idle <pid>... | idle self]" >&2; exit 2 ;;
 esac
 
 if [ "$(cat "$stamp" 2>/dev/null)" = "$today" ]; then

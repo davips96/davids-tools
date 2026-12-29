@@ -16,8 +16,9 @@ where notes go, who hears the result, when a reminder leaves, and how a new
 project's conversation is held. Three files in this skill's folder hold what one
 situation needs:
 
-- `archiving.md`, when the user OKs archiving sessions, or the start line says that
-  today's tidy isn't done yet;
+- `archiving.md`, when your task is finished and a Duet channel started this session,
+  when Duet asks to archive sessions, or when the start line says that today's tidy
+  isn't done yet;
 - `new-project.md`, when the opening prompt asks to start a new project, to carry
   on a new one, or to take over its build;
 - `setting-up.md`, to turn the setting on or off, or to hand Duet its texts.
@@ -66,6 +67,10 @@ Each fact has one home. Before saving one, ask who needs it:
    belongs to the folder this session started in.
 4. Fold decisions the tab holds that the plan doesn't have yet into
    `agent/PLAN.md`.
+5. When "Status" has an "After the merge:" line, look at its PR with `gh pr view`, since
+   the session that opened it may be archived. Merged: do the steps on the line, then
+   remove it and correct the status. Closed without a merge: remove it, and ask under
+   "Waits on the user" what becomes of the branch.
 
 **When a decision isn't ready to build from,** because it leaves out something
 the work depends on, contradicts the intent or another decision, or changes the
@@ -169,7 +174,8 @@ The start line then says so.
   answers to your questions and changes to this task still come to you.
 - End every closing summary from then on with: "This session filled up: a new request
   goes to a fresh one, and answers to its questions still come here." Duet goes by
-  that line. So save in the tab and `agent/` whatever a fresh session needs.
+  that line while this session is open. Leave it out when you end on "Finished: archive
+  this session.". So save in the tab and `agent/` whatever a fresh session needs.
 - A new request that reaches you all the same is yours to do: sending the user
   elsewhere costs them more.
 
@@ -211,7 +217,7 @@ daily tidy when the start line spoke of it and the whole task is done
    "Needs your answer", the date and time, then what changed, what was checked and
    what wasn't, and the PR's link, in a few lines. It replaces this session's
    earlier one, and any older than a day once the status holds what still matters;
-   "To archive:", "Replaced:" and "Keep open:" lines stay (`archiving.md`).
+   "To archive:", "Replaced:", "Keep open:" and "After the merge:" lines stay.
    The questions go under "Waits on the user". Work that belongs to no one project
    has both in the "Everything" tab, the summary right above "Waits on the user".
 2. **A message to the channel,** when a Duet channel started this session: the
@@ -221,12 +227,29 @@ daily tidy when the start line spoke of it and the whole task is done
    message, even when it repeats the other two.
 
 - **The first line says which:** "Done: <what they will find changed>" or
-  "Needs your answer: <what about>". The rest is complete in itself: what changed,
-  what was checked and what wasn't, the PR's link, and the questions.
+  "Needs your answer: <what about>". Write "Done" when the task is, also with questions
+  left for the user, such as whether to merge: they stand in the Doc, and any session can
+  take the answer. "Needs your answer" is for a task that can't go on without one.
+- **The rest is complete in itself:** what changed, what was checked and what wasn't, the
+  PR's link, and the questions.
   Say when captures are in the session, since Duet may not show them.
+- **When you leave a PR for the user to merge,** put what the merge leaves to do under
+  "Status": "After the merge:", the PR's link and each step, such as deleting the branch
+  or a deploy. You do them when you hear of the merge, and another session does when this
+  one is archived by then. Move
+  the git-ignored files worth keeping out of your worktree and remove it, but keep the
+  branch.
 - **When the work came in a later message whose wrapper says not to reply,** skip
   the message, in an interview for a new project too: the other two places are
   enough.
+- **When the user's answer was the last thing you waited for,** such as "merged", check
+  it where you can (`gh pr view`), do what it lets you do, such as the steps on your "After
+  the merge:" line, remove that line and the question from the Doc, and end on a statement, with no question or offer after it. Until your last
+  message asks nothing, Duet shows this session as needing the user.
+- **When the whole task is finished** and a Duet channel started this session, look at
+  the `Finished sessions:` line under "Claude Duet" in `context/preferences.md`, before
+  you write the summary. With "archive without asking", follow "When you are finished"
+  in `archiving.md`: the summary then ends on the line the channel archives you by.
 - **"Delivery isn't confirmed" is the normal answer** to a message that arrives:
   send it once.
 - **When it is refused** (such as "is not active"), Duet has replaced the session
