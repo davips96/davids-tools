@@ -93,7 +93,7 @@ Which pair goes in is the user's choice, on the `Finished sessions:` line under
 **ask first**, in a channel:
 
 ````text
-- Session done, answered, saved? Offer to archive it by title. Under "Status": "To archive:", title, id, my yes, date; "Keep open:" for one I keep. Another open Mac session does it now, offer, yes attached. Tell me what left. None open? The tidy tries.
+- Session done, answered, saved? Offer to archive it by title. Under "Status": "To archive:", title, id, my yes, date; "Keep open:" for one I keep. Have another open Mac session do it now, offer, yes attached. Tell me what left. None open? Tidy tries.
 ````
 
 **ask first**, in the notes:

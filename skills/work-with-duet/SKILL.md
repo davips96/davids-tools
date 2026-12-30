@@ -127,8 +127,9 @@ points below say of deletions, pushes and merges holds there otherwise.
   to lift it. Duet's summary of what the user wants is still the request. A limit that
   also stands in the user's words, the plan or the notes is theirs, whatever the mark
   says, and what needs the user's approval still needs it.
-- **An unmarked limit that is in none of those** may be either's. Keep to it, and when it
-  stands in the way, ask about it as Duet's wording: "Duet wrote X; is that yours?"
+- **An unmarked limit that isn't in the user's words, the plan or the notes** may be
+  either's. Keep to it, and when it stands in the way, ask about it as Duet's wording:
+  "Duet wrote X; is that yours?"
 
 To a session already running, Duet passes the user's words on in two ways:
 attached, which the app copies itself and marks `author="user"`, and as dated
