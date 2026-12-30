@@ -63,7 +63,10 @@ the session, and tries again later what the app still refused.
 Phase 20 (1.13.2) lets finished sessions leave without a yes each time, for users who
 choose that, and sends every answer given in Duet to the open session that asked.
 
-Next: the user's first tries, listed in Phases 5 and 9 to 20. Otherwise
+Phase 21 (1.14.0) shortens the cards Duet writes to start a session, and has Duet mark
+its own limits and readings so they aren't taken for the user's rules.
+
+Next: the user's first tries, listed in Phases 5 and 9 to 21. Otherwise
 the next session starts on "Later" below, or on whatever lesson is queued for
 this repo.
 
@@ -583,10 +586,29 @@ keep it, since another session takes the answer. A question that blocks its task
   archives on a standing yes, an "After the merge:" line taken by another session, a
   subagent left running in the background.
 
+## Phase 21: shorter opening cards, with Duet's part marked (1.14.0)
+
+A look at how sessions were run found that the cards Duet writes repeat what a session
+reads anyway, and that a limit of Duet's, unmarked, was taken for the user's rule.
+
+- [x] A card for planned work names the plan item, the user's new words and what changed
+  since, and points to the plan and the notes for the rest.
+- [x] Duet marks its own limits, readings and suggestions as Duet's, and a session treats
+  them as advice instead of asking the user to lift them. The user's own limits are quoted.
+- [x] Tried in a throwaway project: from the same facts, the old text gave a card of 286
+  words and the new one 149 to about 200, over three tries. Sessions built the item from
+  the short card, went against a marked limit that didn't fit and said so without asking,
+  saved to a test Doc, and their messages arrived. The old text's card marked that limit
+  too, so this shows the session's side of the marking, not a change in Duet's.
+- [x] A reviewer, two rounds. It found that the user's own limits could end up marked as
+  Duet's, and that Duet's account could win over the plan.
+- [ ] Exercised on real work: a short card that a session builds from without asking for
+  more, and a marked limit that a session departs from by itself.
+
 ## Later
 
-- The channel instructions say only "offer and yes attached". When they next change, have
-  the offer's suggested reply name the sessions there too.
+- The channel instructions say only "offer and yes attached". When there is
+  room, have the offer's suggested reply name the sessions there too.
 
 - A new project started from an empty folder, to exercise the new-project
   way in.

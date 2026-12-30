@@ -67,6 +67,27 @@ in the entry, the PR and its title. Several
 entries can share a version when they ship in one release. The toolkit
 had no versions before 1.0.0, the first release with this file.
 
+## 1.14.0 · 2026-12-30.1: shorter cards from Duet, with its own ideas marked
+
+**Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
+
+- The cards Duet writes to start a session are shorter. For work that is already in the
+  plan, a card names the plan item, your new words and what changed since, and the
+  session reads the rest in the plan and the notes.
+- Duet marks its own limits, readings and suggestions as Duet's. A session can then tell
+  them from your rules, and decides about them itself instead of asking you. What needs
+  your approval is still asked.
+- Duet offers you a new card for each channel.
+
+**Steps,** each skipped when already done:
+
+1. When Claude Duet is On, hand Duet its texts again
+   (`skills/work-with-duet/setting-up.md`, "Hand Duet its texts"): both the channel
+   instructions and the notes changed. When the toolkit's tab already holds the 1.14.0
+   texts, only see that its status says the version is merged and the texts are handed to
+   Duet, and that the line about the cards is under "Waits on the user" in the
+   "Everything" tab. Skip the step when that status says they are in place.
+
 ## 1.13.2 · 2026-12-28.3: finished sessions can leave without asking you
 
 **Tell the user** (with "Claude Duet" Off, only that nothing changes for them):
