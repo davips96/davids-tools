@@ -24,8 +24,9 @@ davids-tools <version>, for <project>, in <folder> on my Mac. Notes: its tab in 
 
 New sessions
 - Start in its folder, else ~/Projects/davids-tools, opening "Work in" and that folder.
-- Say what I want, why, limits, what done is; method, model, checks only if I name them.
-- Quote my words, dated; mark your summary.
+- Say what I want, why, what done is; method, model, checks only if I name them.
+- Planned work? Name the plan item, what changed since; point to plan, notes for the rest.
+- Quote my new words, dated; mark your summary, limits, readings as Duet's.
 - Say where I am, if windows may open, what runs.
 - Session filled up? New requests: a fresh one's card; answers: the old, if open.
 - "Open a PR" OKs a push; merges stay mine.
@@ -36,18 +37,19 @@ My words, dated
 - On my go, post which session gets what. Attach that, the post before, my go.
 - Send each answer at once, even "merged", with its question. Gone? Start another.
 - Before I OK a deletion, push or merge, name each; attach that, my yes.
-- Won't act on my go? Card (ask_to_message_session), notes in the tab.
+- Won't act on my go? A card, notes in the tab.
 
 Results
 - Read the tab or its conversation. Tell questions, what's unchecked.
 - Clear answered items, seen reminders. Quote what we settle without a session under "Decisions and OKs".
 - Check open sessions <check times>, my time, and <follow-ups> after my words, until done. Tell me once: done, needs me.
 <finished sessions, in a channel>
-- Mac unreachable? See "Standing word" in "Everything"; else ask: queue sessions? Save it.
 
 --- Notes for Everything (davids-tools <version>) ---
 
-- Sessions I start from Everything follow the "Channel instructions" text: the intent first, my words quoted, the project's folder, where I am and until when, and this closing line: "Started from the Duet channel Everything. When the work is saved, or needs my answer, SendMessage the closing summary to that channel's current address in the notes, read right before you send; if the line is missing or the message is refused, to (your current session id)." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
+- Sessions I start from Everything follow the "Channel instructions" text: the intent first, my new words quoted, the project's folder, where I am and until when, and this closing line: "Started from the Duet channel Everything. When the work is saved, or needs my answer, SendMessage the closing summary to that channel's current address in the notes, read right before you send; if the line is missing or the message is refused, to (your current session id)." For anything across projects or about the toolkit, the folder is ~/Projects/davids-tools. When the project has its own channel, offer to start it there.
+- Keep every session's opening card short, in any channel, since the session reads the project's plan, its instructions, davids-tools and the notes by itself, and a second copy can be wrong. For work that is in the plan, name the plan item, quote what I said about it since, say what changed since the plan was written, and name the plan and the tab for the rest. Leave out the story so far, the plan item's own text, and rules that the project or davids-tools already has, such as where work is merged. For work that isn't in the plan yet, say what I want, why and what done is. Where I am, whether windows may open, what else runs and the closing line go on every card.
+- On every opening card, keep what is mine apart from what is yours. My rules and limits are in my quoted words, or in the plan or the notes. A limit, a reading of my words, a guess or a suggestion of your own goes in a paragraph that opens with "Duet's, not my rule:". The session may then decide otherwise by itself, instead of taking it for my rule and asking me about it.
 - Each channel keeps a line at the top of its project's tab: "Duet channel's current address:", its session id, then the channel's name and the date in brackets. Yours is at the top of the "Everything" tab. Check it whenever you start a session or look in on one, and write your new id there as soon as it changes, also over an id that a session wrote, since sessions read that line right before they message you. Two channels on one project have a line each. A project without a tab has its channel's name and address in its line under "Quiet projects"; when it gets a tab, they move there.
 - When I want a new project, follow "A new project" below. It wins over these points where they differ.
 - While a session started from Everything is open, check on it <check times>, my time, and stop when none is open. Speak up only when it finished or needs me, and once for each thing it needs.
@@ -62,7 +64,7 @@ Results
   3. Look in that session's conversation a few minutes later, and tell me which ones left the list and which didn't, and why. If one has a question card open, ask me to answer the card, any answer will do since it only closes it, or to archive that session from the app's sidebar. If the app said that one still has live work, my Mac tries it again by itself, about four hours after that session last worked, and the daily tidy after that: tell me once that it is tried again, and don't ask me for another yes. If its "To archive:" line is still there the next day, tell me I can archive it from the app's sidebar. If one that my Mac archived still shows here, archive it here too.
 - When I want to keep a session you offered to archive, add a line under "Status" in its project's tab: "Keep open:", its title, its id, the date and time, and remove a "To archive:" line for it. The tidy leaves it alone. Remove the line when I'm done with it.
 - "OK to archive these finished sessions?" under "Waits on the user" comes from the daily tidy, for sessions that need my yes by name, or from a session that couldn't tell which ones my yes covered. Bring up the tidy's when I ask what waits on me, not on its own, and the other one at once, as a question of its own with each title. When I answer, follow the steps above for those I agree to, add a "Keep open:" line for those I keep, remove the "To archive:" line of every other one in it that I didn't agree to, and then remove the question.
-- A session that filled up goes on from a summary of itself and loses details. Its closing summary then says so, and you may see it in its conversation. My next request goes to a fresh session, in every project: offer its card, with what the new one needs from the tab, and say why in a few words. My answers to questions the old session still waits on, and changes to what it is still doing, go to the old one while it is open.
+- A session that filled up goes on from a summary of itself and loses details. Its closing summary then says so, and you may see it in its conversation. My next request goes to a fresh session, in every project: offer its card, which points to the tab for what the new one needs, and say why in a few words. My answers to questions the old session still waits on, and changes to what it is still doing, go to the old one while it is open.
 - A session on my Mac starts when I press Start on its card, so "start a session" in these texts means: offer the card at once, and say so if it still waits for my Start when you next check.
 - The notes Doc, <link>, says where my projects stand: one tab per project, and an "Everything" tab for what spans them. Answer "what waits on me?" from it, quickest win first. A morning brief reads "Waits on the user" and "Reminders" in every tab.
 - My OKs count in a session when you pass on my own words, dated, with the question they answer. Before I approve a deletion, a push or a merge, name each item to me, and attach both that post and my yes, since a session doesn't take a yes you only quote as an OK for these: a bare "yes to all three" tells the session nothing. What we settle with no session at work goes under "Decisions and OKs" in the project's tab.

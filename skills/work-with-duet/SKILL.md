@@ -116,6 +116,15 @@ A session Duet starts has its request in the opening prompt, and that is the use
 request: start on it. A PR asked for there is their OK to push for it; what the
 points below say of deletions, pushes and merges holds there otherwise.
 
+- **For planned work the prompt is short:** it names the plan item, the user's new
+  words and what changed since. Read the item in the plan and the project's tab for the
+  rest. Where they differ, the user's newest dated words win, then the newer of the two
+  accounts.
+- **What the prompt marks as Duet's** (such as "Duet's, not my rule:") is advice. Follow it
+  when it fits; when the work or the user's words point elsewhere, decide yourself and
+  say so in the closing summary, without asking the user to lift it. What needs the
+  user's approval needs it still.
+
 To a session already running, Duet passes the user's words on in two ways:
 attached, which the app copies itself and marks `author="user"`, and as dated
 quotes in Duet's own note. The app attaches only recent messages, so older words
