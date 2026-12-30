@@ -596,12 +596,12 @@ reads anyway, and that a limit of Duet's, unmarked, was taken for the user's rul
 - [x] Duet marks its own limits, readings and suggestions as Duet's, and a session treats
   them as advice instead of asking the user to lift them. The user's own limits are quoted.
 - [x] Tried in a throwaway project: from the same facts, the old text gave a card of 286
-  words and the new one 149. A session built the item from the short card, went against a
-  marked limit that the plan contradicted, and said so without asking. It saved to a test
-  Doc and its message arrived. The old text's card marked that limit too, so the try shows
-  the session's side of the marking, not a change in Duet's.
-- [x] A reviewer. It found that the user's own limits could end up marked as Duet's, and
-  that Duet's account could win over the plan.
+  words and the new one 149 to about 200, over three tries. Sessions built the item from
+  the short card, went against a marked limit that didn't fit and said so without asking,
+  saved to a test Doc, and their messages arrived. The old text's card marked that limit
+  too, so this shows the session's side of the marking, not a change in Duet's.
+- [x] A reviewer, two rounds. It found that the user's own limits could end up marked as
+  Duet's, and that Duet's account could win over the plan.
 - [ ] Exercised on real work: a short card that a session builds from without asking for
   more, and a marked limit that a session departs from by itself.
 
