@@ -75,7 +75,8 @@ had no versions before 1.0.0, the first release with this file.
   plan, a card names the plan item, your new words and what changed since, and the
   session reads the rest in the plan and the notes.
 - Duet marks its own limits, readings and suggestions as Duet's. A session can then tell
-  them from your rules, and decides about them itself instead of asking you.
+  them from your rules, and decides about them itself instead of asking you. What needs
+  your approval is still asked.
 - Duet offers you a new card for each channel.
 
 **Steps,** each skipped when already done:

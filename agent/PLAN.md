@@ -593,17 +593,22 @@ reads anyway, and that a limit of Duet's, unmarked, was taken for the user's rul
 
 - [x] A card for planned work names the plan item, the user's new words and what changed
   since, and points to the plan and the notes for the rest.
-- [x] Duet marks its own summary, limits and readings as Duet's, and a session treats them
-  as advice instead of asking the user to lift them.
-- [x] Room in the channel text: the line on an unreachable Mac is only in the notes for
-  Everything now, which already held it in full.
+- [x] Duet marks its own limits, readings and suggestions as Duet's, and a session treats
+  them as advice instead of asking the user to lift them. The user's own limits are quoted.
+- [x] Tried in a throwaway project: from the same facts, the old text gave a card of 286
+  words and the new one 149. A session built the item from the short card, went against a
+  marked limit that the plan contradicted, and said so without asking. It saved to a test
+  Doc and its message arrived. The old text's card marked that limit too, so the try shows
+  the session's side of the marking, not a change in Duet's.
+- [x] A reviewer. It found that the user's own limits could end up marked as Duet's, and
+  that Duet's account could win over the plan.
 - [ ] Exercised on real work: a short card that a session builds from without asking for
   more, and a marked limit that a session departs from by itself.
 
 ## Later
 
-- The channel instructions say only "offer and yes attached". When they next change, have
-  the offer's suggested reply name the sessions there too.
+- The channel instructions say only "offer and yes attached". When there is
+  room, have the offer's suggested reply name the sessions there too.
 
 - A new project started from an empty folder, to exercise the new-project
   way in.
